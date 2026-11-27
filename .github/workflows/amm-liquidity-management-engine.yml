@@ -1,0 +1,54 @@
+name: AMM Liquidity Management Engine CI
+
+on:
+  push:
+    paths:
+      - "amm-liquidity-management-engine/**"
+      - ".github/workflows/amm-liquidity-management-engine.yml"
+  pull_request:
+    paths:
+      - "amm-liquidity-management-engine/**"
+      - ".github/workflows/amm-liquidity-management-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: amm-liquidity-management-engine
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit, integration, boundary, and CLI tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate canonical fixtures
+        env:
+          PYTHONPATH: src
+        run: |
+          python3 -m amm_engine.cli validate --fixture data/fixtures/reference_hand_calculated.json
+          python3 -m amm_engine.cli validate --fixture data/fixtures/boundary_crossing_swaps.json
+          python3 -m amm_engine.cli validate --fixture data/fixtures/zero_fee_no_price_change.json
+          python3 -m amm_engine.cli validate --fixture data/fixtures/decimal_precision_edge.json
+          python3 -m amm_engine.cli validate --fixture data/fixtures/policy_comparison_path.json
+
+      - name: Verify bit-exact replay determinism
+        env:
+          PYTHONPATH: src
+        run: python3 -m amm_engine.cli verify-replay --config config/default_simulation.json
+
+      - name: Smoke-test end-to-end demo script
+        run: python3 scripts/run_demo.py

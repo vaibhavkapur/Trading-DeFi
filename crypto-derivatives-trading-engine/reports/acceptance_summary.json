@@ -1,0 +1,32 @@
+{
+  "acceptance_checks": {
+    "all_required_tests_pass": true,
+    "funding_and_ledger_reconcile": true,
+    "liquidation_triggers_match_policy": true,
+    "replay_deterministic": true
+  },
+  "benchmark_observed": {
+    "elapsed_ms": 18.31,
+    "events_per_second": 30967.5,
+    "ledger_entries_generated": 69,
+    "reconciliation_passed": true,
+    "seed": 7,
+    "total_events": 567
+  },
+  "config_path": "config/default.json",
+  "engine_version": "0.1.0",
+  "report_type": "acceptance_summary",
+  "runtime_env": {
+    "machine": "arm64",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python_version": "3.9.6"
+  },
+  "schema_version": "1.0.0",
+  "tests": {
+    "all_passed": true,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests_run": 14
+  }
+}

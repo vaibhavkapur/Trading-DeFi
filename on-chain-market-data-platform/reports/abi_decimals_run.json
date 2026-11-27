@@ -1,0 +1,136 @@
+{
+  "run_type": "ingest",
+  "source_id": "fixture:data/fixtures/abi_mismatch_and_decimals.json@1.0.0",
+  "runtime": {
+    "go_version": "go1.27.1",
+    "goos": "darwin",
+    "goarch": "arm64",
+    "config_version": "1.0.0",
+    "schema_version": "1.0.0"
+  },
+  "checkpoint": {
+    "chain_id": 1,
+    "has_head": true,
+    "first_block_number": 300,
+    "last_block_number": 302,
+    "last_block_hash": "0x000000000000000000000000000000000000000000000000000000000000302a",
+    "safe_block": 300,
+    "finalized_block": 0,
+    "next_ingested_seq": 5,
+    "schema_version": "1.0.0"
+  },
+  "freshness": {
+    "chain_id": 1,
+    "canonical_head_number": 302,
+    "canonical_head_hash": "0x000000000000000000000000000000000000000000000000000000000000302a",
+    "safe_block_number": 300,
+    "finalized_block_number": 0,
+    "source_latest_block": 302,
+    "block_lag": 0,
+    "time_lag_seconds": 0,
+    "expected_canonical_span": 3,
+    "indexed_canonical_count": 3,
+    "completeness_ratio": 1,
+    "blocks_per_second": 272.72727272727275,
+    "events_per_second": 90.90909090909092,
+    "elapsed_milliseconds": 11
+  },
+  "diagnostics": {
+    "blocks_processed": 3,
+    "canonical_blocks": 3,
+    "orphaned_blocks": 0,
+    "logs_seen": 3,
+    "duplicate_logs_skipped": 0,
+    "duplicate_blocks_skipped": 0,
+    "canonical_swaps": 1,
+    "orphaned_swaps": 0,
+    "canonical_liquidity_events": 0,
+    "orphaned_liquidity_events": 0,
+    "reorg_count": 0,
+    "missing_block_gaps": 0,
+    "decode_errors": 2,
+    "abi_mismatch_errors": 2,
+    "decimal_errors": 0
+  },
+  "pool_aggregates": {
+    "0x2000000000000000000000000000000000000002": {
+      "pool_address": "0x2000000000000000000000000000000000000002",
+      "swap_count": 1,
+      "mint_count": 0,
+      "burn_count": 0,
+      "token0_volume_raw": "42",
+      "token1_volume_raw": "1000000000000000000000001",
+      "token0_net_liquidity_raw": "0",
+      "token1_net_liquidity_raw": "0"
+    }
+  },
+  "reorgs": [],
+  "canonical_swaps": [
+    {
+      "event_id": "1:0x000000000000000000000000000000000000000000000000000000000000300a:0x000000000000000000000000000000000000000000000000000000000000cc01:0:1.0.0",
+      "pool_address": "0x2000000000000000000000000000000000000002",
+      "sender": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+      "recipient": "0x1111111111111111111111111111111111111111",
+      "token_in_address": "0x1000000000000000000000000000000000000001",
+      "token_in_symbol": "ZDEC",
+      "token_in_decimals": 0,
+      "amount_in_raw": "42",
+      "amount_in_decimal": "42",
+      "token_out_address": "0x1000000000000000000000000000000000000024",
+      "token_out_symbol": "HI24",
+      "token_out_decimals": 24,
+      "amount_out_raw": "1000000000000000000000001",
+      "amount_out_decimal": "1.000000000000000000000001",
+      "provenance": {
+        "chain_id": 1,
+        "block_number": 300,
+        "block_hash": "0x000000000000000000000000000000000000000000000000000000000000300a",
+        "block_timestamp": 1700002000,
+        "tx_hash": "0x000000000000000000000000000000000000000000000000000000000000cc01",
+        "tx_index": 0,
+        "log_index": 0,
+        "contract_address": "0x2000000000000000000000000000000000000002",
+        "protocol": "uniswap_v2",
+        "abi_version": "uniswap-v2-pair@1.0.0",
+        "finality_status": "SAFE",
+        "is_canonical": true,
+        "source_id": "fixture:abi_mismatch_and_decimals@1.0.0",
+        "schema_version": "1.0.0",
+        "ingested_seq": 1
+      }
+    }
+  ],
+  "canonical_liquidity_events": [],
+  "block_results": [
+    {
+      "block_number": 300,
+      "block_hash": "0x000000000000000000000000000000000000000000000000000000000000300a",
+      "action": "INITIALIZED",
+      "swaps_added": 1,
+      "liquidity_added": 0,
+      "duplicates_skipped": 0
+    },
+    {
+      "block_number": 301,
+      "block_hash": "0x000000000000000000000000000000000000000000000000000000000000301a",
+      "action": "EXTENDED",
+      "swaps_added": 0,
+      "liquidity_added": 0,
+      "duplicates_skipped": 0,
+      "warnings": [
+        "ABI_VERSION_MISMATCH (block=301 tx=0x000000000000000000000000000000000000000000000000000000000000cc02 log=0): log declares abi_version \"uniswap-v3-pool@1.0.0\" but pool 0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc is registered as \"uniswap-v2-pair@1.0.0\": abi version or payload mismatch"
+      ]
+    },
+    {
+      "block_number": 302,
+      "block_hash": "0x000000000000000000000000000000000000000000000000000000000000302a",
+      "action": "EXTENDED",
+      "swaps_added": 0,
+      "liquidity_added": 0,
+      "duplicates_skipped": 0,
+      "warnings": [
+        "PAYLOAD_LENGTH_MISMATCH (block=302 tx=0x000000000000000000000000000000000000000000000000000000000000cc03 log=0): v2 Swap expects 128 data bytes, got 64: abi version or payload mismatch"
+      ]
+    }
+  ]
+}

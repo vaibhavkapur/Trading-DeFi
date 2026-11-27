@@ -1,0 +1,40 @@
+name: CEX-DEX Execution Simulator CI
+
+on:
+  push:
+    paths:
+      - "cex-dex-execution-simulator/**"
+      - ".github/workflows/cex-dex-execution-simulator.yml"
+  pull_request:
+    paths:
+      - "cex-dex-execution-simulator/**"
+      - ".github/workflows/cex-dex-execution-simulator.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cex-dex-execution-simulator
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, integration, and boundary tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Run CLI validation on reference fixture
+        run: |
+          PYTHONPATH=src python3 -m cex_dex_sim validate \
+            --fixture data/fixtures/valid/reference_atomic_arb.json \
+            --config config/default.json
+      - name: Run end-to-end demo and acceptance verification
+        run: |
+          python3 scripts/run_demo.py
+          python3 scripts/run_acceptance.py

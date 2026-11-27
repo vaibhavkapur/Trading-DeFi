@@ -1,0 +1,16 @@
+{
+  "canonical_liquidity": 4,
+  "canonical_swaps": 3,
+  "duplicate_blocks_skipped": 2,
+  "final_head_block": 104,
+  "matches_clean_run": true,
+  "part1_head_block": 101,
+  "part2_resumed_from_disk": true,
+  "runtime": {
+    "go_version": "go1.27.1",
+    "goos": "darwin",
+    "goarch": "arm64",
+    "config_version": "1.0.0",
+    "schema_version": "1.0.0"
+  }
+}

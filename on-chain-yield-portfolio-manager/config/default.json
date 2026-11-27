@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "config_id": "default-balanced-v1",
+  "description": "Balanced institutional paper-research lending constraints for offline simulation.",
+  "horizon_days": 30,
+  "compounding_periods_per_year": 365,
+  "seed": 20260401,
+  "execution_mode": "PAPER_ONLY",
+  "approver_signoffs_required": 2,
+  "constraints": {
+    "max_protocol_weight_bps": 4500,
+    "max_market_weight_bps": 3500,
+    "min_idle_reserve_bps": 1000,
+    "max_idle_reserve_bps": 5000,
+    "max_pool_share_bps": 1000,
+    "max_utilization_bps": 9000,
+    "max_risk_tier": 3,
+    "min_allocation_units": 5000000000,
+    "require_finalized": true,
+    "allow_paused_markets": false,
+    "max_oracle_staleness_sec": 3600,
+    "min_net_apy_bps": 50
+  }
+}

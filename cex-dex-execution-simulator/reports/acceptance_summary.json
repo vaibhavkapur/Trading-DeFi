@@ -1,0 +1,45 @@
+{
+  "all_legs_reconciled_or_explicitly_unresolved": true,
+  "deterministic_rerun_match": true,
+  "error_guards": {
+    "decimal_mismatch": {
+      "error_code": "DECIMAL_MISMATCH",
+      "message": "Decimal mismatch for USDC in dex_pool:dex_uniswap_v2_mock:dm-pool-1: expected 6, got 18",
+      "passed": true
+    },
+    "missing_config": {
+      "error_code": "CONFIG_ERROR",
+      "message": "Configuration file not found: config/nonexistent.json",
+      "passed": true
+    },
+    "negative_initial_inventory": {
+      "error_code": "INSUFFICIENT_INVENTORY",
+      "message": "Negative initial available inventory not allowed for (cex_binance_mock, USDC): -1000000",
+      "passed": true
+    },
+    "unsupported_venue": {
+      "error_code": "UNSUPPORTED_INPUT",
+      "message": "Unsupported or unconfigured CEX venue: 'cex_unknown_exchange'",
+      "passed": true
+    }
+  },
+  "no_negative_available_inventory": true,
+  "oracle_exact_match": true,
+  "package_version": "0.1.0",
+  "runtime": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "polars_installed": false,
+    "python_version": "3.9.6",
+    "simpy_installed": false
+  },
+  "scenario_count": 7,
+  "schema_version": "1.0.0",
+  "stochastic_seed_match": true,
+  "unit_tests": {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "skipped": 0,
+    "tests_run": 21
+  }
+}

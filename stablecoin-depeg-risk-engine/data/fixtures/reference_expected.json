@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "reference_minimal_v1",
+  "tolerance": {
+    "price_usd": 1e-9,
+    "bps": 1e-4,
+    "ratio": 1e-6,
+    "score": 1e-4,
+    "usd": 1e-2
+  },
+  "expected": {
+    "stablecoin": "USDC",
+    "consensus_price_usd": 0.9973,
+    "median_price_usd": 0.9975,
+    "peg_deviation_bps": -27.0,
+    "abs_peg_deviation_bps": 27.0,
+    "median_deviation_bps": -25.0,
+    "venue_spread_bps": 20.0,
+    "venue_mad_bps": 5.0,
+    "fresh_venue_count": 4,
+    "expected_venue_count": 4,
+    "missing_venues": [],
+    "stale_venues": [],
+    "quarantined_venues": [],
+    "venue_coverage_ratio": 1.0,
+    "aggregate_depth_usd": 96000000.0,
+    "depth_drawdown_pct": 20.0,
+    "max_pool_imbalance_ratio": 0.6,
+    "slippage_proxy_bps": 2.083333,
+    "backing_ratio": 1.005,
+    "liquid_reserve_ratio": 0.9,
+    "attestation_age_days": 10.5,
+    "deviation_score": 13.5,
+    "depth_liquidity_score": 24.285714,
+    "dispersion_score": 9.333333,
+    "reserve_transparency_score": 7.666667,
+    "composite_risk_score": 14.488095,
+    "risk_regime": "NORMAL"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "config_version": "2026.11.1",
+  "environment": "offline-simulation",
+  "seed": 20261127,
+  "freshness": {
+    "max_price_age_seconds": 60,
+    "max_pool_age_seconds": 120,
+    "max_attestation_age_days": 45,
+    "require_finalized_onchain": true
+  },
+  "consensus": {
+    "min_fresh_venues": 2,
+    "outlier_mad_multiplier": 6.0,
+    "outlier_abs_bps_floor": 75.0,
+    "reference_trade_usd": 1000000.0
+  },
+  "risk_weights": {
+    "deviation": 0.40,
+    "depth_liquidity": 0.25,
+    "venue_dispersion": 0.20,
+    "reserve_transparency": 0.15
+  },
+  "risk_thresholds": {
+    "elevated_score": 25.0,
+    "warning_score": 50.0,
+    "critical_score": 75.0,
+    "deviation_critical_bps": 200.0,
+    "dispersion_critical_bps": 150.0,
+    "imbalance_critical_ratio": 0.85,
+    "min_healthy_depth_usd": 25000000.0
+  },
+  "stablecoins": {
+    "USDC": {
+      "peg_target_usd": "1.000000",
+      "decimals": 6,
+      "expected_venues": ["coinbase_spot", "curve_3pool", "uniswap_v3_usdc_usdt", "chainlink_oracle"],
+      "baseline_depth_usd": 120000000.0
+    },
+    "USDT": {
+      "peg_target_usd": "1.000000",
+      "decimals": 6,
+      "expected_venues": ["kraken_spot", "curve_3pool", "uniswap_v3_usdc_usdt", "chainlink_oracle"],
+      "baseline_depth_usd": 150000000.0
+    },
+    "DAI": {
+      "peg_target_usd": "1.000000",
+      "decimals": 18,
+      "expected_venues": ["coinbase_spot", "curve_3pool", "chainlink_oracle"],
+      "baseline_depth_usd": 60000000.0
+    }
+  },
+  "stress_defaults": {
+    "monte_carlo_trials": 200,
+    "horizon_days": 5,
+    "volatility_scale": 0.15
+  }
+}

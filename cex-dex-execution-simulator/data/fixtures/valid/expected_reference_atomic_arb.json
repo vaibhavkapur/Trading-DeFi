@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "reference_atomic_arb",
+  "oracle_method": "Exact hand-calculated integer Uniswap V2 & L2 orderbook arithmetic (zero tolerance).",
+  "tolerance_atomic": 0,
+  "expected_reconciliation": {
+    "intent_id": "intent-ref-001",
+    "status": "RECONCILED",
+    "net_base_residual_atomic": 0,
+    "net_quote_pnl_atomic": 5802390,
+    "net_execution_shortfall_quote_atomic": -5802390,
+    "total_fee_quote_atomic": 7999590,
+    "total_gas_quote_atomic": 6000000,
+    "settlement_delay_ms": 36000,
+    "reference_mid_price_e8": 199950000000,
+    "cex_leg": {
+      "status": "FILLED",
+      "filled_base_atomic": 1000000000000000000,
+      "gross_quote_atomic": 2000000000,
+      "fee_quote_atomic": 2000000,
+      "net_quote_atomic": 2002000000,
+      "executed_at_ms": 1520,
+      "settled_at_ms": 1520
+    },
+    "dex_leg": {
+      "status": "FILLED",
+      "finality_state": "FINALIZED",
+      "confirmations": 3,
+      "filled_base_atomic": 1000000000000000000,
+      "gross_quote_atomic": 2013802390,
+      "fee_quote_atomic": 5999590,
+      "gas_cost_native_atomic": 3000000000000000,
+      "gas_cost_quote_atomic": 6000000,
+      "net_quote_atomic": 2007802390,
+      "executed_at_ms": 13500,
+      "settled_at_ms": 37500
+    }
+  },
+  "expected_final_available_balances": {
+    "cex_binance_mock": {
+      "ETH": 6000000000000000000,
+      "USDC": 17998000000
+    },
+    "dex_uniswap_v2_mock": {
+      "ETH": 3997000000000000000,
+      "USDC": 22013802390
+    }
+  }
+}

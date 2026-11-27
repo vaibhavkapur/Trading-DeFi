@@ -1,0 +1,76 @@
+"""Pure domain layer: models, precision, validation, and perpetual accounting engine."""
+
+from __future__ import annotations
+
+from .config import EngineConfig, PolicyConfig, PrecisionConfig, SimulationConfig, load_config
+from .engine import PerpetualEngine
+from .errors import (
+    ConfigurationError,
+    ContractError,
+    DomainError,
+    InsufficientMarginError,
+    ReconciliationError,
+    SchemaValidationError,
+    TimestampOrderError,
+    UnsupportedFeatureError,
+)
+from .models import (
+    AccountSnapshot,
+    AccountState,
+    AccountStatus,
+    CollateralTransfer,
+    ContractSpec,
+    DiagnosticCounters,
+    FinalityState,
+    FundingRateEvent,
+    LedgerEntry,
+    LedgerEntryType,
+    LiquidationRecord,
+    Position,
+    PriceTick,
+    ReconciliationReport,
+    Side,
+    SimulationResult,
+    TradeFill,
+)
+from .precision import TokenAmount, dec_to_str, parse_decimal, quantize, stable_hash, stable_id
+
+__all__ = [
+    "AccountSnapshot",
+    "AccountState",
+    "AccountStatus",
+    "CollateralTransfer",
+    "ConfigurationError",
+    "ContractError",
+    "ContractSpec",
+    "DiagnosticCounters",
+    "DomainError",
+    "EngineConfig",
+    "FinalityState",
+    "FundingRateEvent",
+    "InsufficientMarginError",
+    "LedgerEntry",
+    "LedgerEntryType",
+    "LiquidationRecord",
+    "PerpetualEngine",
+    "PolicyConfig",
+    "Position",
+    "PrecisionConfig",
+    "PriceTick",
+    "ReconciliationError",
+    "ReconciliationReport",
+    "SchemaValidationError",
+    "Side",
+    "SimulationConfig",
+    "SimulationResult",
+    "TimestampOrderError",
+    "TokenAmount",
+    "TradeFill",
+    "UnsupportedFeatureError",
+    "dec_to_str",
+    "load_config",
+    "parse_decimal",
+    "quantize",
+    "stable_hash",
+    "stable_id",
+]

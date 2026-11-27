@@ -1,0 +1,166 @@
+{
+  "report": {
+    "f1_score": 1.0,
+    "false_alert_rate": 0.0,
+    "false_discovery_rate": 0.0,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "fixture_id": "labelled_backtest_v1",
+    "precision": 1.0,
+    "recall": 1.0,
+    "report_id": "bt_001892fe86c446f6",
+    "suppressed_transient_count": 6,
+    "total_windows": 12,
+    "true_negatives": 9,
+    "true_positives": 3,
+    "window_results": [
+      {
+        "abs_peg_deviation_bps": 1.33333,
+        "alert_triggered": false,
+        "classification": "TN",
+        "evaluation_timestamp": "2026-11-27T14:00:00Z",
+        "ground_truth_depeg": false,
+        "regime_note": "Calm trading at peg",
+        "risk_regime": "NORMAL",
+        "triggered_rule_ids": [],
+        "window_id": "bt_01"
+      },
+      {
+        "abs_peg_deviation_bps": 3.44444,
+        "alert_triggered": false,
+        "classification": "TN",
+        "evaluation_timestamp": "2026-11-27T14:01:00Z",
+        "ground_truth_depeg": false,
+        "regime_note": "Single-venue manipulated spike (should be quarantined)",
+        "risk_regime": "NORMAL",
+        "triggered_rule_ids": [],
+        "window_id": "bt_02"
+      },
+      {
+        "abs_peg_deviation_bps": 67.39815,
+        "alert_triggered": false,
+        "classification": "TN",
+        "evaluation_timestamp": "2026-11-27T14:02:00Z",
+        "ground_truth_depeg": false,
+        "regime_note": "Transient 1-window broad dip (should be suppressed by persistence)",
+        "risk_regime": "NORMAL",
+        "triggered_rule_ids": [],
+        "window_id": "bt_03"
+      },
+      {
+        "abs_peg_deviation_bps": 5.91453,
+        "alert_triggered": false,
+        "classification": "TN",
+        "evaluation_timestamp": "2026-11-27T14:03:00Z",
+        "ground_truth_depeg": false,
+        "regime_note": "Mean reversion back to peg",
+        "risk_regime": "NORMAL",
+        "triggered_rule_ids": [],
+        "window_id": "bt_04"
+      },
+      {
+        "abs_peg_deviation_bps": 4.88889,
+        "alert_triggered": false,
+        "classification": "TN",
+        "evaluation_timestamp": "2026-11-27T14:04:00Z",
+        "ground_truth_depeg": false,
+        "regime_note": "Stale bad feed ignored while fresh venues stay at peg",
+        "risk_regime": "NORMAL",
+        "triggered_rule_ids": [],
+        "window_id": "bt_05"
+      },
+      {
+        "abs_peg_deviation_bps": 24.77876,
+        "alert_triggered": false,
+        "classification": "TN",
+        "evaluation_timestamp": "2026-11-27T14:05:00Z",
+        "ground_truth_depeg": false,
+        "regime_note": "Minor volatility within normal band (~25 bps)",
+        "risk_regime": "NORMAL",
+        "triggered_rule_ids": [],
+        "window_id": "bt_06"
+      },
+      {
+        "abs_peg_deviation_bps": 100.05747,
+        "alert_triggered": false,
+        "classification": "TN",
+        "evaluation_timestamp": "2026-11-27T14:06:00Z",
+        "ground_truth_depeg": false,
+        "regime_note": "Depeg onset tick 1 (not yet persistent; building breach)",
+        "risk_regime": "ELEVATED",
+        "triggered_rule_ids": [],
+        "window_id": "bt_07"
+      },
+      {
+        "abs_peg_deviation_bps": 204.02778,
+        "alert_triggered": true,
+        "classification": "TP",
+        "evaluation_timestamp": "2026-11-27T14:07:00Z",
+        "ground_truth_depeg": true,
+        "regime_note": "Confirmed sustained depeg (2nd consecutive window >= 50 bps)",
+        "risk_regime": "WARNING",
+        "triggered_rule_ids": [
+          "PEG_DEVIATION_WARNING"
+        ],
+        "window_id": "bt_08"
+      },
+      {
+        "abs_peg_deviation_bps": 307.7193,
+        "alert_triggered": true,
+        "classification": "TP",
+        "evaluation_timestamp": "2026-11-27T14:08:00Z",
+        "ground_truth_depeg": true,
+        "regime_note": "Severe sustained depeg",
+        "risk_regime": "WARNING",
+        "triggered_rule_ids": [
+          "PEG_DEVIATION_WARNING",
+          "PEG_DEVIATION_CRITICAL",
+          "VENUE_DISPERSION_ELEVATED",
+          "POOL_IMBALANCE_STRESS",
+          "DEPTH_DRAWDOWN_SEVERE"
+        ],
+        "window_id": "bt_09"
+      },
+      {
+        "abs_peg_deviation_bps": 184.12698,
+        "alert_triggered": true,
+        "classification": "TP",
+        "evaluation_timestamp": "2026-11-27T14:09:00Z",
+        "ground_truth_depeg": true,
+        "regime_note": "Continued depeg under liquidity stress",
+        "risk_regime": "WARNING",
+        "triggered_rule_ids": [
+          "PEG_DEVIATION_WARNING",
+          "PEG_DEVIATION_CRITICAL",
+          "POOL_IMBALANCE_STRESS",
+          "DEPTH_DRAWDOWN_SEVERE"
+        ],
+        "window_id": "bt_10"
+      },
+      {
+        "abs_peg_deviation_bps": 27.40594,
+        "alert_triggered": false,
+        "classification": "TN",
+        "evaluation_timestamp": "2026-11-27T14:10:00Z",
+        "ground_truth_depeg": false,
+        "regime_note": "Stabilization back within peg tolerance",
+        "risk_regime": "NORMAL",
+        "triggered_rule_ids": [],
+        "window_id": "bt_11"
+      },
+      {
+        "abs_peg_deviation_bps": 2.33333,
+        "alert_triggered": false,
+        "classification": "TN",
+        "evaluation_timestamp": "2026-11-27T14:11:00Z",
+        "ground_truth_depeg": false,
+        "regime_note": "Full peg recovery",
+        "risk_regime": "NORMAL",
+        "triggered_rule_ids": [],
+        "window_id": "bt_12"
+      }
+    ]
+  },
+  "run_id": "run_8bf4211b258c2e7e",
+  "schema_version": "1.0.0"
+}

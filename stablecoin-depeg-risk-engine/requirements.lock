@@ -1,0 +1,15 @@
+# Stablecoin Depeg Risk Engine — Dependency Lock & License Manifest
+#
+# Core Runtime (verified offline):
+#   Python standard library only (PSF-2.0 License)
+#   Modules used: sqlite3, decimal, dataclasses, json, csv, hashlib,
+#   statistics, random, http.server, urllib, argparse, logging, unittest
+#
+# Optional Acceleration / API Extras (install with `pip install -e ".[full]"`):
+#   polars==1.12.0       # MIT License
+#   fastapi==0.115.6     # MIT License
+#   starlette==0.41.3    # BSD-3-Clause License
+#   pydantic==2.10.3     # MIT License
+#   uvicorn==0.34.0      # BSD-3-Clause License
+#   pytest==8.3.4        # MIT License
+#   httpx==0.28.1        # BSD-3-Clause License

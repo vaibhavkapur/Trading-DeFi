@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "reference_hand_calc",
+  "description": "Hand-calculated deterministic linear perpetual reference scenario verifying position accounting, fee debiting, long/short funding symmetry, unrealized P&L, and zero-discrepancy reconciliation.",
+  "contracts": [
+    {
+      "symbol": "BTC-USD-PERP",
+      "contract_type": "linear_perpetual",
+      "base_asset": "BTC",
+      "quote_asset": "USD",
+      "settlement_asset": "USDC",
+      "settlement_decimals": 6,
+      "contract_multiplier": "1",
+      "tick_size": "0.01",
+      "lot_size": "0.001",
+      "initial_margin_rate": "0.10",
+      "maintenance_margin_rate": "0.05",
+      "maker_fee_rate": "0.0002",
+      "taker_fee_rate": "0.0005",
+      "liquidation_fee_rate": "0.005",
+      "funding_interval_ms": 28800000,
+      "max_funding_rate": "0.0075"
+    }
+  ],
+  "events": [
+    {
+      "event_type": "collateral_transfer",
+      "event_id": "ref-dep-alice",
+      "timestamp_ms": 1704067200000,
+      "account_id": "acct_alice",
+      "direction": "DEPOSIT",
+      "asset": "USDC",
+      "raw_units": 10000000000,
+      "decimals": 6,
+      "finality": "FINALIZED",
+      "chain_id": "sim-chain-1",
+      "block_number": 1000,
+      "tx_hash": "0xrefalice001"
+    },
+    {
+      "event_type": "collateral_transfer",
+      "event_id": "ref-dep-bob",
+      "timestamp_ms": 1704067200000,
+      "account_id": "acct_bob",
+      "direction": "DEPOSIT",
+      "asset": "USDC",
+      "raw_units": 10000000000,
+      "decimals": 6,
+      "finality": "FINALIZED",
+      "chain_id": "sim-chain-1",
+      "block_number": 1000,
+      "tx_hash": "0xrefbob001"
+    },
+    {
+      "event_type": "price_tick",
+      "event_id": "ref-tick-1",
+      "timestamp_ms": 1704067201000,
+      "symbol": "BTC-USD-PERP",
+      "mark_price": "50000.00",
+      "index_price": "50000.00"
+    },
+    {
+      "event_type": "trade_fill",
+      "event_id": "ref-fill-alice",
+      "timestamp_ms": 1704067202000,
+      "account_id": "acct_alice",
+      "symbol": "BTC-USD-PERP",
+      "side": "BUY",
+      "quantity": "1.000",
+      "price": "50000.00",
+      "is_maker": false
+    },
+    {
+      "event_type": "trade_fill",
+      "event_id": "ref-fill-bob",
+      "timestamp_ms": 1704067202000,
+      "account_id": "acct_bob",
+      "symbol": "BTC-USD-PERP",
+      "side": "SELL",
+      "quantity": "1.000",
+      "price": "50000.00",
+      "is_maker": true
+    },
+    {
+      "event_type": "price_tick",
+      "event_id": "ref-tick-2",
+      "timestamp_ms": 1704096000000,
+      "symbol": "BTC-USD-PERP",
+      "mark_price": "52000.00",
+      "index_price": "51950.00"
+    },
+    {
+      "event_type": "funding_rate",
+      "event_id": "ref-fund-1",
+      "timestamp_ms": 1704096000000,
+      "symbol": "BTC-USD-PERP",
+      "funding_rate": "0.0001",
+      "mark_price": "52000.00",
+      "index_price": "51950.00"
+    }
+  ],
+  "expected": {
+    "acct_alice": {
+      "status": "HEALTHY",
+      "wallet_balance": "9969.80000000",
+      "unrealized_pnl": "2000.00000000",
+      "equity": "11969.80000000",
+      "maintenance_margin_required": "2600.00000000",
+      "funding_payment": "-5.20000000"
+    },
+    "acct_bob": {
+      "status": "HEALTHY",
+      "wallet_balance": "9995.20000000",
+      "unrealized_pnl": "-2000.00000000",
+      "equity": "7995.20000000",
+      "maintenance_margin_required": "2600.00000000",
+      "funding_payment": "5.20000000"
+    },
+    "net_funding": "0.00000000",
+    "liquidations_count": 0
+  }
+}

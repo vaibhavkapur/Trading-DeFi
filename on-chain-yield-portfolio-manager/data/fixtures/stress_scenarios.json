@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "stress-scenarios-v1",
+  "provenance": "Synthetic stress scenarios covering rate shock, paused withdrawals, missing oracle, and severe liquidity crunch.",
+  "scenarios": [
+    {
+      "scenario_id": "rate-shock-downside",
+      "name": "Rate Shock (-250 bps across pools, utilization +1200 bps)",
+      "description": "Sharp borrow-demand contraction and utilization dislocation compressing net lending yields while increasing gas 2.5x.",
+      "seed": 20260401,
+      "horizon_days": 30,
+      "compounding_periods_per_year": 365,
+      "redemption_demand_bps": 3500,
+      "rate_shocks_bps": {
+        "*": -250
+      },
+      "utilization_shocks_bps": {
+        "aave-v3-eth-usdc": 1200,
+        "comp-v3-eth-usdc": 1000,
+        "morpho-steakhouse-usdc": 1100
+      },
+      "liquidity_haircuts_bps": {
+        "*": 3500
+      },
+      "paused_markets": [],
+      "missing_oracle_markets": [],
+      "gas_multiplier_bps": 25000,
+      "principal_loss_bps": {}
+    },
+    {
+      "scenario_id": "paused-withdrawal-liquidity-run",
+      "name": "Paused Withdrawal + 60% Redemption Run",
+      "description": "Morpho vault pauses withdrawals during a 60% portfolio redemption wave while Aave liquidity drops 95%.",
+      "seed": 20260402,
+      "horizon_days": 30,
+      "compounding_periods_per_year": 365,
+      "redemption_demand_bps": 6000,
+      "rate_shocks_bps": {
+        "*": -100
+      },
+      "utilization_shocks_bps": {
+        "aave-v3-eth-usdc": 1900,
+        "comp-v3-eth-usdc": 2200
+      },
+      "liquidity_haircuts_bps": {
+        "aave-v3-eth-usdc": 9800,
+        "comp-v3-eth-usdc": 9700,
+        "spark-eth-usdc": 9500
+      },
+      "paused_markets": [
+        "morpho-steakhouse-usdc"
+      ],
+      "missing_oracle_markets": [],
+      "gas_multiplier_bps": 40000,
+      "principal_loss_bps": {}
+    },
+    {
+      "scenario_id": "missing-oracle-freeze",
+      "name": "Missing Oracle Feed on Compound v3",
+      "description": "Primary price oracle for Compound v3 becomes unavailable during a 50% redemption request, freezing automated withdrawals.",
+      "seed": 20260403,
+      "horizon_days": 30,
+      "compounding_periods_per_year": 365,
+      "redemption_demand_bps": 5000,
+      "rate_shocks_bps": {},
+      "utilization_shocks_bps": {},
+      "liquidity_haircuts_bps": {
+        "aave-v3-eth-usdc": 9900
+      },
+      "paused_markets": [],
+      "missing_oracle_markets": [
+        "comp-v3-eth-usdc"
+      ],
+      "gas_multiplier_bps": 20000,
+      "principal_loss_bps": {}
+    },
+    {
+      "scenario_id": "severe-protocol-tail-event",
+      "name": "Severe Tail Event (Pause + Oracle Outage + 2% Bad Debt)",
+      "description": "Combined extreme stress: 75% redemption demand, Morpho paused with 200 bps bad-debt haircut, Aave Prime oracle outage, 5x gas.",
+      "seed": 20260404,
+      "horizon_days": 30,
+      "compounding_periods_per_year": 365,
+      "redemption_demand_bps": 7500,
+      "rate_shocks_bps": {
+        "*": -300
+      },
+      "utilization_shocks_bps": {
+        "*": 1500
+      },
+      "liquidity_haircuts_bps": {
+        "*": 9600
+      },
+      "paused_markets": [
+        "morpho-steakhouse-usdc"
+      ],
+      "missing_oracle_markets": [
+        "aave-v3-prime-usdc"
+      ],
+      "gas_multiplier_bps": 50000,
+      "principal_loss_bps": {
+        "morpho-steakhouse-usdc": 200
+      }
+    }
+  ]
+}

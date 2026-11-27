@@ -1,0 +1,255 @@
+{
+  "metadata": {
+    "crate_name": "dex-aggregation-engine",
+    "crate_version": "0.1.0",
+    "schema_version": "1.0.0",
+    "target_os": "macos",
+    "target_arch": "aarch64",
+    "offline_mode": true
+  },
+  "fixture_id": "small-graph-oracle-v1",
+  "config": {
+    "schema_version": "1.0.0",
+    "max_hops": 3,
+    "max_candidate_paths": 32,
+    "max_splits": 3,
+    "split_granularity": 10,
+    "max_staleness_ms": 15000,
+    "max_block_lag": 3,
+    "min_finality": "latest",
+    "allow_partial_fill": false,
+    "quote_ttl_ms": 30000,
+    "quote_ttl_blocks": 2,
+    "seed": 42
+  },
+  "quote": {
+    "schema_version": "1.0.0",
+    "quote_id": "qt-7283f2da35b949a5",
+    "request_id": "req-oracle-001",
+    "token_in": "USDC",
+    "token_out": "WETH",
+    "token_in_decimals": 6,
+    "token_out_decimals": 18,
+    "amount_in": 150000000000,
+    "gross_amount_out": 71019780896957387329,
+    "gas_cost_out_units": 10100000000000000,
+    "net_amount_out": 71009680896957387329,
+    "min_amount_out": 70664681992472600392,
+    "spot_amount_out": 74887518749999999999,
+    "price_impact_bps": 516,
+    "gas_summary": {
+      "base_tx_gas": 55000,
+      "swap_gas": 450000,
+      "total_gas_units": 505000,
+      "gas_price_wei": 20000000000,
+      "gas_cost_native_wei": "10100000000000000",
+      "gas_cost_out_units": 10100000000000000,
+      "native_token_decimals": 18,
+      "native_token_price_in_out_e18": 1000000000000000000
+    },
+    "quoted_at_ms": 1730005000000,
+    "quoted_at_block": 21000000,
+    "valid_until_ms": 1730005030000,
+    "valid_until_block": 21000002,
+    "legs": [
+      {
+        "weight_bps": 2000,
+        "amount_in": 30000000000,
+        "amount_out": 14244892127446778111,
+        "spot_amount_out": 14955000000000000000,
+        "price_impact_bps": 474,
+        "gas_used": 95000,
+        "hops": [
+          {
+            "pool_id": "v2-direct-a",
+            "venue": "uniswap_v2_mock",
+            "pool_kind": "constant_product",
+            "token_in": "USDC",
+            "token_out": "WETH",
+            "amount_in": 30000000000,
+            "amount_out": 14244892127446778111,
+            "fee_amount": 90000000,
+            "spot_amount_out": 14955000000000000000,
+            "price_impact_bps": 474,
+            "gas_used": 95000,
+            "ticks_crossed": 0
+          }
+        ]
+      },
+      {
+        "weight_bps": 2000,
+        "amount_in": 30000000000,
+        "amount_out": 14011058082564102391,
+        "spot_amount_out": 14955018749999999999,
+        "price_impact_bps": 631,
+        "gas_used": 187000,
+        "hops": [
+          {
+            "pool_id": "v2-usdc-dai",
+            "venue": "uniswap_v2_mock",
+            "pool_kind": "constant_product",
+            "token_in": "USDC",
+            "token_out": "DAI",
+            "amount_in": 30000000000,
+            "amount_out": 29112074447686131351427,
+            "fee_amount": 15000000,
+            "spot_amount_out": 29985000000000000000000,
+            "price_impact_bps": 291,
+            "gas_used": 92000,
+            "ticks_crossed": 0
+          },
+          {
+            "pool_id": "v2-dai-weth",
+            "venue": "uniswap_v2_mock",
+            "pool_kind": "constant_product",
+            "token_in": "DAI",
+            "token_out": "WETH",
+            "amount_in": 29112074447686131351427,
+            "amount_out": 14011058082564102391,
+            "fee_amount": 72780186119215328379,
+            "spot_amount_out": 14519647130783458011,
+            "price_impact_bps": 350,
+            "gas_used": 95000,
+            "ticks_crossed": 0
+          }
+        ]
+      },
+      {
+        "weight_bps": 6000,
+        "amount_in": 90000000000,
+        "amount_out": 42763830686946506827,
+        "spot_amount_out": 44977500000000000000,
+        "price_impact_bps": 492,
+        "gas_used": 155000,
+        "hops": [
+          {
+            "pool_id": "v3-direct-b",
+            "venue": "uniswap_v3_mock",
+            "pool_kind": "concentrated_liquidity",
+            "token_in": "USDC",
+            "token_out": "WETH",
+            "amount_in": 90000000000,
+            "amount_out": 42763830686946506827,
+            "fee_amount": 45000001,
+            "spot_amount_out": 44977500000000000000,
+            "price_impact_bps": 492,
+            "gas_used": 155000,
+            "ticks_crossed": 1
+          }
+        ]
+      }
+    ],
+    "diagnostics": {
+      "pools_total": 6,
+      "pools_eligible": 6,
+      "pools_skipped_stale": 0,
+      "pools_skipped_finality": 0,
+      "pools_skipped_depleted": 0,
+      "candidate_paths_discovered": 4,
+      "candidate_paths_quoted": 4,
+      "candidate_paths_failed": 0,
+      "split_plans_evaluated": 64,
+      "events": []
+    },
+    "pool_state_checksum": "b5d994a8d12c1a0f3a357967e2752f3d2605d32f1828422807595f41329fc99d"
+  },
+  "execution": {
+    "schema_version": "1.0.0",
+    "execution_id": "ex-7fc33963ffeb7c29",
+    "quote_id": "qt-7283f2da35b949a5",
+    "request_id": "req-oracle-001",
+    "executed_at_ms": 1730005000000,
+    "executed_at_block": 21000000,
+    "finality": "finalized",
+    "amount_in": 150000000000,
+    "quoted_gross_out": 71019780896957387329,
+    "realized_gross_out": 71019780896957387329,
+    "min_amount_out": 70664681992472600392,
+    "realized_gas_units": 505000,
+    "realized_gas_cost_out": 10100000000000000,
+    "realized_net_out": 71009680896957387329,
+    "slippage_vs_quote_bps": 0,
+    "pre_state_checksum": "b5d994a8d12c1a0f3a357967e2752f3d2605d32f1828422807595f41329fc99d",
+    "post_state_checksum": "f86293c3666c17aee74d1f76141255f699fd85c9b66dd4896c33e1bf37e98c73",
+    "legs": [
+      {
+        "leg_index": 0,
+        "amount_in": 30000000000,
+        "amount_out": 14244892127446778111,
+        "gas_used": 95000,
+        "hops": [
+          {
+            "pool_id": "v2-direct-a",
+            "token_in": "USDC",
+            "token_out": "WETH",
+            "amount_in": 30000000000,
+            "amount_out": 14244892127446778111,
+            "gas_used": 95000,
+            "ticks_crossed": 0
+          }
+        ]
+      },
+      {
+        "leg_index": 1,
+        "amount_in": 30000000000,
+        "amount_out": 14011058082564102391,
+        "gas_used": 187000,
+        "hops": [
+          {
+            "pool_id": "v2-usdc-dai",
+            "token_in": "USDC",
+            "token_out": "DAI",
+            "amount_in": 30000000000,
+            "amount_out": 29112074447686131351427,
+            "gas_used": 92000,
+            "ticks_crossed": 0
+          },
+          {
+            "pool_id": "v2-dai-weth",
+            "token_in": "DAI",
+            "token_out": "WETH",
+            "amount_in": 29112074447686131351427,
+            "amount_out": 14011058082564102391,
+            "gas_used": 95000,
+            "ticks_crossed": 0
+          }
+        ]
+      },
+      {
+        "leg_index": 2,
+        "amount_in": 90000000000,
+        "amount_out": 42763830686946506827,
+        "gas_used": 155000,
+        "hops": [
+          {
+            "pool_id": "v3-direct-b",
+            "token_in": "USDC",
+            "token_out": "WETH",
+            "amount_in": 90000000000,
+            "amount_out": 42763830686946506827,
+            "gas_used": 155000,
+            "ticks_crossed": 1
+          }
+        ]
+      }
+    ]
+  },
+  "oracle_comparison": {
+    "router_quote_id": "qt-7283f2da35b949a5",
+    "router_net_amount_out": 71009680896957387329,
+    "oracle_net_amount_out": 71009680896957387329,
+    "net_out_shortfall_units": 0,
+    "net_out_shortfall_bps": 0,
+    "tolerance_bps": 1,
+    "within_tolerance": true,
+    "oracle_summary": {
+      "paths_enumerated": 4,
+      "allocations_evaluated": 202,
+      "best_plan_key": "v2-direct-a(USDC->WETH):2+v2-usdc-dai(USDC->DAI)|v2-dai-weth(DAI->WETH):2+v3-direct-b(USDC->WETH):6",
+      "best_gross_amount_out": 71019780896957387329,
+      "best_gas_cost_out_units": 10100000000000000,
+      "best_net_amount_out": 71009680896957387329,
+      "best_total_gas_units": 505000
+    }
+  }
+}

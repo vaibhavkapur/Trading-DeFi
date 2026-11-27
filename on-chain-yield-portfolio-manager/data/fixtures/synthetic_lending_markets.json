@@ -1,0 +1,380 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "synthetic-lending-markets-v1",
+  "provenance": "Synthetic multi-protocol lending snapshot for offline paper research (no live on-chain data or credentials).",
+  "as_of_utc": "2026-04-01T12:00:00Z",
+  "portfolio": {
+    "portfolio_id": "paper-treasury-1m-usdc",
+    "as_of_utc": "2026-04-01T12:00:00Z",
+    "base_asset": {
+      "symbol": "USDC",
+      "decimals": 6,
+      "contract_address": "0x0000000000000000000000000000000000000001"
+    },
+    "idle_units": 250000000000,
+    "positions": [
+      {
+        "market_id": "aave-v3-eth-usdc",
+        "principal_units": 350000000000,
+        "accrued_yield_units": 1250000000,
+        "locked_until_utc": null
+      },
+      {
+        "market_id": "comp-v3-eth-usdc",
+        "principal_units": 250000000000,
+        "accrued_yield_units": 750000000,
+        "locked_until_utc": null
+      },
+      {
+        "market_id": "morpho-steakhouse-usdc",
+        "principal_units": 148000000000,
+        "accrued_yield_units": 0,
+        "locked_until_utc": null
+      }
+    ]
+  },
+  "markets": [
+    {
+      "market_id": "aave-v3-eth-usdc",
+      "protocol_id": "aave-v3",
+      "venue_type": "lending_pool",
+      "asset": {
+        "symbol": "USDC",
+        "decimals": 6,
+        "contract_address": "0x0000000000000000000000000000000000000001"
+      },
+      "chain": {
+        "chain_id": 1,
+        "chain_name": "ethereum-sim",
+        "block_number": 21005400,
+        "block_timestamp_utc": "2026-04-01T11:58:00Z",
+        "finality": "finalized"
+      },
+      "supply_apr_bps": 540,
+      "reward_apr_bps": 25,
+      "protocol_fee_bps": 1000,
+      "utilization_bps": 7800,
+      "kink_utilization_bps": 8500,
+      "slope1_bps": 450,
+      "slope2_bps": 6500,
+      "total_supply_units": 45000000000000,
+      "total_borrow_units": 35100000000000,
+      "reserve_units": 900000000000,
+      "supply_cap_units": 60000000000000,
+      "entry_gas_units_quote": 18000000,
+      "exit_gas_units_quote": 20000000,
+      "rebalance_gas_units_quote": 22000000,
+      "compound_gas_units_quote": 15000000,
+      "withdrawal": {
+        "paused": false,
+        "available_liquidity_units": 9900000000000,
+        "max_withdrawal_per_tx_units": null,
+        "max_withdrawal_per_epoch_units": null,
+        "epoch_duration_sec": 86400,
+        "cooldown_sec": 0,
+        "exit_fee_bps": 0
+      },
+      "risk": {
+        "protocol_id": "aave-v3",
+        "risk_tier": 1,
+        "risk_score_bps": 45,
+        "audit_status": "multi_audited",
+        "smart_contract_haircut_bps": 40,
+        "depeg_sensitivity_bps": 15
+      },
+      "oracle": {
+        "asset_symbol": "USDC",
+        "price_usd_e8": 99990000,
+        "timestamp_utc": "2026-04-01T11:55:00Z",
+        "source": "synthetic-chainlink",
+        "max_staleness_sec": 3600,
+        "is_available": true
+      }
+    },
+    {
+      "market_id": "comp-v3-eth-usdc",
+      "protocol_id": "compound-v3",
+      "venue_type": "lending_pool",
+      "asset": {
+        "symbol": "USDC",
+        "decimals": 6,
+        "contract_address": "0x0000000000000000000000000000000000000001"
+      },
+      "chain": {
+        "chain_id": 1,
+        "chain_name": "ethereum-sim",
+        "block_number": 21005400,
+        "block_timestamp_utc": "2026-04-01T11:58:00Z",
+        "finality": "finalized"
+      },
+      "supply_apr_bps": 485,
+      "reward_apr_bps": 45,
+      "protocol_fee_bps": 800,
+      "utilization_bps": 7400,
+      "kink_utilization_bps": 8500,
+      "slope1_bps": 400,
+      "slope2_bps": 5500,
+      "total_supply_units": 32000000000000,
+      "total_borrow_units": 23680000000000,
+      "reserve_units": 600000000000,
+      "supply_cap_units": 45000000000000,
+      "entry_gas_units_quote": 16000000,
+      "exit_gas_units_quote": 18000000,
+      "rebalance_gas_units_quote": 20000000,
+      "compound_gas_units_quote": 14000000,
+      "withdrawal": {
+        "paused": false,
+        "available_liquidity_units": 8320000000000,
+        "max_withdrawal_per_tx_units": null,
+        "max_withdrawal_per_epoch_units": null,
+        "epoch_duration_sec": 86400,
+        "cooldown_sec": 0,
+        "exit_fee_bps": 0
+      },
+      "risk": {
+        "protocol_id": "compound-v3",
+        "risk_tier": 1,
+        "risk_score_bps": 50,
+        "audit_status": "multi_audited",
+        "smart_contract_haircut_bps": 45,
+        "depeg_sensitivity_bps": 15
+      },
+      "oracle": {
+        "asset_symbol": "USDC",
+        "price_usd_e8": 99990000,
+        "timestamp_utc": "2026-04-01T11:56:00Z",
+        "source": "synthetic-chainlink",
+        "max_staleness_sec": 3600,
+        "is_available": true
+      }
+    },
+    {
+      "market_id": "morpho-steakhouse-usdc",
+      "protocol_id": "morpho-blue",
+      "venue_type": "curated_vault",
+      "asset": {
+        "symbol": "USDC",
+        "decimals": 6,
+        "contract_address": "0x0000000000000000000000000000000000000001"
+      },
+      "chain": {
+        "chain_id": 1,
+        "chain_name": "ethereum-sim",
+        "block_number": 21005400,
+        "block_timestamp_utc": "2026-04-01T11:58:00Z",
+        "finality": "finalized"
+      },
+      "supply_apr_bps": 720,
+      "reward_apr_bps": 80,
+      "protocol_fee_bps": 1200,
+      "utilization_bps": 8400,
+      "kink_utilization_bps": 9000,
+      "slope1_bps": 500,
+      "slope2_bps": 8000,
+      "total_supply_units": 8500000000000,
+      "total_borrow_units": 7140000000000,
+      "reserve_units": 120000000000,
+      "supply_cap_units": 10000000000000,
+      "entry_gas_units_quote": 25000000,
+      "exit_gas_units_quote": 28000000,
+      "rebalance_gas_units_quote": 30000000,
+      "compound_gas_units_quote": 18000000,
+      "withdrawal": {
+        "paused": false,
+        "available_liquidity_units": 1360000000000,
+        "max_withdrawal_per_tx_units": 300000000000,
+        "max_withdrawal_per_epoch_units": 500000000000,
+        "epoch_duration_sec": 86400,
+        "cooldown_sec": 0,
+        "exit_fee_bps": 5
+      },
+      "risk": {
+        "protocol_id": "morpho-blue",
+        "risk_tier": 2,
+        "risk_score_bps": 110,
+        "audit_status": "audited",
+        "smart_contract_haircut_bps": 95,
+        "depeg_sensitivity_bps": 25
+      },
+      "oracle": {
+        "asset_symbol": "USDC",
+        "price_usd_e8": 99990000,
+        "timestamp_utc": "2026-04-01T11:57:00Z",
+        "source": "synthetic-redstone",
+        "max_staleness_sec": 3600,
+        "is_available": true
+      }
+    },
+    {
+      "market_id": "spark-eth-usdc",
+      "protocol_id": "spark-lend",
+      "venue_type": "lending_pool",
+      "asset": {
+        "symbol": "USDC",
+        "decimals": 6,
+        "contract_address": "0x0000000000000000000000000000000000000001"
+      },
+      "chain": {
+        "chain_id": 1,
+        "chain_name": "ethereum-sim",
+        "block_number": 21005400,
+        "block_timestamp_utc": "2026-04-01T11:58:00Z",
+        "finality": "finalized"
+      },
+      "supply_apr_bps": 510,
+      "reward_apr_bps": 15,
+      "protocol_fee_bps": 1000,
+      "utilization_bps": 7100,
+      "kink_utilization_bps": 8000,
+      "slope1_bps": 400,
+      "slope2_bps": 6000,
+      "total_supply_units": 18000000000000,
+      "total_borrow_units": 12780000000000,
+      "reserve_units": 300000000000,
+      "supply_cap_units": 25000000000000,
+      "entry_gas_units_quote": 17000000,
+      "exit_gas_units_quote": 19000000,
+      "rebalance_gas_units_quote": 21000000,
+      "compound_gas_units_quote": 14000000,
+      "withdrawal": {
+        "paused": false,
+        "available_liquidity_units": 5220000000000,
+        "max_withdrawal_per_tx_units": null,
+        "max_withdrawal_per_epoch_units": null,
+        "epoch_duration_sec": 86400,
+        "cooldown_sec": 0,
+        "exit_fee_bps": 0
+      },
+      "risk": {
+        "protocol_id": "spark-lend",
+        "risk_tier": 2,
+        "risk_score_bps": 70,
+        "audit_status": "multi_audited",
+        "smart_contract_haircut_bps": 60,
+        "depeg_sensitivity_bps": 20
+      },
+      "oracle": {
+        "asset_symbol": "USDC",
+        "price_usd_e8": 99990000,
+        "timestamp_utc": "2026-04-01T11:55:30Z",
+        "source": "synthetic-chainlink",
+        "max_staleness_sec": 3600,
+        "is_available": true
+      }
+    },
+    {
+      "market_id": "aave-v3-prime-usdc",
+      "protocol_id": "aave-v3",
+      "venue_type": "lending_pool",
+      "asset": {
+        "symbol": "USDC",
+        "decimals": 6,
+        "contract_address": "0x0000000000000000000000000000000000000001"
+      },
+      "chain": {
+        "chain_id": 1,
+        "chain_name": "ethereum-sim",
+        "block_number": 21005400,
+        "block_timestamp_utc": "2026-04-01T11:58:00Z",
+        "finality": "finalized"
+      },
+      "supply_apr_bps": 615,
+      "reward_apr_bps": 0,
+      "protocol_fee_bps": 1000,
+      "utilization_bps": 8200,
+      "kink_utilization_bps": 8800,
+      "slope1_bps": 460,
+      "slope2_bps": 7000,
+      "total_supply_units": 3000000000000,
+      "total_borrow_units": 2460000000000,
+      "reserve_units": 60000000000,
+      "supply_cap_units": 4000000000000,
+      "entry_gas_units_quote": 19000000,
+      "exit_gas_units_quote": 21000000,
+      "rebalance_gas_units_quote": 23000000,
+      "compound_gas_units_quote": 15000000,
+      "withdrawal": {
+        "paused": false,
+        "available_liquidity_units": 540000000000,
+        "max_withdrawal_per_tx_units": null,
+        "max_withdrawal_per_epoch_units": null,
+        "epoch_duration_sec": 86400,
+        "cooldown_sec": 0,
+        "exit_fee_bps": 0
+      },
+      "risk": {
+        "protocol_id": "aave-v3",
+        "risk_tier": 1,
+        "risk_score_bps": 60,
+        "audit_status": "multi_audited",
+        "smart_contract_haircut_bps": 50,
+        "depeg_sensitivity_bps": 15
+      },
+      "oracle": {
+        "asset_symbol": "USDC",
+        "price_usd_e8": 99990000,
+        "timestamp_utc": "2026-04-01T11:55:00Z",
+        "source": "synthetic-chainlink",
+        "max_staleness_sec": 3600,
+        "is_available": true
+      }
+    },
+    {
+      "market_id": "euler-frontier-usdc",
+      "protocol_id": "euler-v2",
+      "venue_type": "isolated_vault",
+      "asset": {
+        "symbol": "USDC",
+        "decimals": 6,
+        "contract_address": "0x0000000000000000000000000000000000000001"
+      },
+      "chain": {
+        "chain_id": 1,
+        "chain_name": "ethereum-sim",
+        "block_number": 21005400,
+        "block_timestamp_utc": "2026-04-01T11:58:00Z",
+        "finality": "finalized"
+      },
+      "supply_apr_bps": 1120,
+      "reward_apr_bps": 150,
+      "protocol_fee_bps": 1500,
+      "utilization_bps": 9300,
+      "kink_utilization_bps": 9000,
+      "slope1_bps": 600,
+      "slope2_bps": 12000,
+      "total_supply_units": 2000000000000,
+      "total_borrow_units": 1860000000000,
+      "reserve_units": 30000000000,
+      "supply_cap_units": 2500000000000,
+      "entry_gas_units_quote": 30000000,
+      "exit_gas_units_quote": 35000000,
+      "rebalance_gas_units_quote": 35000000,
+      "compound_gas_units_quote": 20000000,
+      "withdrawal": {
+        "paused": true,
+        "available_liquidity_units": 140000000000,
+        "max_withdrawal_per_tx_units": 50000000000,
+        "max_withdrawal_per_epoch_units": 100000000000,
+        "epoch_duration_sec": 86400,
+        "cooldown_sec": 43200,
+        "exit_fee_bps": 25
+      },
+      "risk": {
+        "protocol_id": "euler-v2",
+        "risk_tier": 4,
+        "risk_score_bps": 320,
+        "audit_status": "single_audit",
+        "smart_contract_haircut_bps": 280,
+        "depeg_sensitivity_bps": 40
+      },
+      "oracle": {
+        "asset_symbol": "USDC",
+        "price_usd_e8": 99990000,
+        "timestamp_utc": "2026-04-01T11:54:00Z",
+        "source": "synthetic-pyth",
+        "max_staleness_sec": 3600,
+        "is_available": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "boundary_zero_available_inventory",
+  "description": "Boundary fixture: two sequential intents compete for 1.5 ETH available on DEX; first intent succeeds, second intent must reject cleanly with INSUFFICIENT_INVENTORY while available >= 0 holds.",
+  "tokens": {
+    "ETH": {"decimals": 18, "chain_id": 1},
+    "USDC": {"decimals": 6, "chain_id": 1}
+  },
+  "initial_balances": {
+    "cex_binance_mock": {
+      "ETH": 5000000000000000000,
+      "USDC": 20000000000
+    },
+    "dex_uniswap_v2_mock": {
+      "ETH": 1500000000000000000,
+      "USDC": 20000000000
+    }
+  },
+  "events": [
+    {
+      "event_id": "zi-book-1",
+      "event_type": "cex_book",
+      "venue": "cex_binance_mock",
+      "timestamp_ms": 1000,
+      "sequence_no": 1,
+      "payload": {
+        "base_symbol": "ETH",
+        "quote_symbol": "USDC",
+        "base_decimals": 18,
+        "quote_decimals": 6,
+        "bids": [{"price": "1999.00", "size_base_atomic": 5000000000000000000}],
+        "asks": [{"price": "2000.00", "size_base_atomic": 5000000000000000000}]
+      }
+    },
+    {
+      "event_id": "zi-pool-1",
+      "event_type": "dex_pool",
+      "venue": "dex_uniswap_v2_mock",
+      "timestamp_ms": 1000,
+      "sequence_no": 2,
+      "payload": {
+        "pool_id": "pool_eth_usdc_v2",
+        "chain_id": 1,
+        "block_number": 21000600,
+        "base_symbol": "ETH",
+        "quote_symbol": "USDC",
+        "base_decimals": 18,
+        "quote_decimals": 6,
+        "reserve_base_atomic": 100000000000000000000,
+        "reserve_quote_atomic": 204000000000,
+        "lp_fee_bps": 30
+      }
+    },
+    {
+      "event_id": "zi-gas-1",
+      "event_type": "gas_update",
+      "venue": "dex_uniswap_v2_mock",
+      "timestamp_ms": 1000,
+      "sequence_no": 3,
+      "payload": {
+        "chain_id": 1,
+        "native_symbol": "ETH",
+        "native_decimals": 18,
+        "quote_symbol": "USDC",
+        "quote_decimals": 6,
+        "gas_price_wei": 20000000000,
+        "native_price_quote": "2000.00"
+      }
+    },
+    {
+      "event_id": "zi-intent-1",
+      "event_type": "intent",
+      "venue": "system",
+      "timestamp_ms": 1200,
+      "sequence_no": 4,
+      "payload": {
+        "intent_id": "intent-first-ok",
+        "base_symbol": "ETH",
+        "quote_symbol": "USDC",
+        "base_qty_atomic": 1000000000000000000,
+        "cex_venue": "cex_binance_mock",
+        "cex_side": "BUY",
+        "dex_venue": "dex_uniswap_v2_mock",
+        "dex_side": "SELL"
+      }
+    },
+    {
+      "event_id": "zi-intent-2",
+      "event_type": "intent",
+      "venue": "system",
+      "timestamp_ms": 1300,
+      "sequence_no": 5,
+      "payload": {
+        "intent_id": "intent-second-insufficient",
+        "base_symbol": "ETH",
+        "quote_symbol": "USDC",
+        "base_qty_atomic": 1000000000000000000,
+        "cex_venue": "cex_binance_mock",
+        "cex_side": "BUY",
+        "dex_venue": "dex_uniswap_v2_mock",
+        "dex_side": "SELL"
+      }
+    }
+  ]
+}

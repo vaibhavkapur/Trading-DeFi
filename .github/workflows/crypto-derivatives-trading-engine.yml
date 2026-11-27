@@ -1,0 +1,53 @@
+name: Crypto Derivatives Trading Engine CI
+
+on:
+  push:
+    paths:
+      - "crypto-derivatives-trading-engine/**"
+      - ".github/workflows/crypto-derivatives-trading-engine.yml"
+  pull_request:
+    paths:
+      - "crypto-derivatives-trading-engine/**"
+      - ".github/workflows/crypto-derivatives-trading-engine.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: crypto-derivatives-trading-engine
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit, integration, boundary, and operational tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run reproducible offline demo with SQLite replay
+        run: python3 scripts/run_demo.py
+
+      - name: Generate and verify acceptance reports
+        run: python3 scripts/generate_reports.py
+
+      - name: Verify CLI error handling fails loudly on missing config
+        run: |
+          set +e
+          PYTHONPATH=src python3 -m crypto_derivatives.cli run \
+            --fixture data/fixtures/reference_hand_calc.json \
+            --config config/nonexistent.json
+          rc=$?
+          set -e
+          test "$rc" -eq 1

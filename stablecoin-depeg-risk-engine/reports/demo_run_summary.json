@@ -1,0 +1,52 @@
+{
+  "alerts_emitted": 9,
+  "backtest_false_alert_rate": 0.0,
+  "backtest_precision": 1.0,
+  "backtest_recall": 1.0,
+  "baseline_within_tolerance": true,
+  "config_version": "2026.11.1",
+  "diagnostic_counters": {
+    "alerts_emitted": 28,
+    "attestations_ingested": 25,
+    "manipulated_outliers_quarantined": 1,
+    "missing_venues_detected": 2,
+    "pools_ingested": 26,
+    "prices_ingested": 100,
+    "quorum_failures": 0,
+    "replays_executed": 1,
+    "snapshots_computed": 25,
+    "stale_pools_rejected": 0,
+    "stale_prices_rejected": 1,
+    "stress_scenarios_executed": 3,
+    "transient_spikes_suppressed": 18,
+    "unfinalized_rejected": 0
+  },
+  "reference_run_id": "run_1cd511f86f311109",
+  "replay_exact_match": true,
+  "runtime_metadata": {
+    "api_backend": "stdlib-http",
+    "config": {
+      "config_version": "2026.11.1",
+      "environment": "offline-simulation",
+      "max_pool_age_seconds": 120,
+      "max_price_age_seconds": 60,
+      "min_fresh_venues": 2,
+      "require_finalized_onchain": true,
+      "schema_version": "1.0.0",
+      "seed": 20261127,
+      "supported_stablecoins": [
+        "DAI",
+        "USDC",
+        "USDT"
+      ]
+    },
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python_version": "3.9.6",
+    "tabular_backend": "stdlib-csv"
+  },
+  "schema_version": "1.0.0",
+  "stress_scenarios_count": 3,
+  "timeline_run_id": "run_8bf4211b258c2e7e",
+  "timeline_windows": 6,
+  "transient_spikes_suppressed": 6
+}

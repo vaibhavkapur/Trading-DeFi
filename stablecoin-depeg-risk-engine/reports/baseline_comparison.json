@@ -1,0 +1,183 @@
+{
+  "all_within_tolerance": true,
+  "comparisons": {
+    "abs_peg_deviation_bps": {
+      "abs_diff": 0.0,
+      "actual": 27.0,
+      "expected": 27.0,
+      "tolerance": 0.0001,
+      "within_tolerance": true
+    },
+    "aggregate_depth_usd": {
+      "abs_diff": 0.0,
+      "actual": 96000000.0,
+      "expected": 96000000.0,
+      "tolerance": 0.01,
+      "within_tolerance": true
+    },
+    "attestation_age_days": {
+      "abs_diff": 0.0,
+      "actual": 10.5,
+      "expected": 10.5,
+      "tolerance": 1e-06,
+      "within_tolerance": true
+    },
+    "backing_ratio": {
+      "abs_diff": 0.0,
+      "actual": 1.005,
+      "expected": 1.005,
+      "tolerance": 1e-06,
+      "within_tolerance": true
+    },
+    "composite_risk_score": {
+      "abs_diff": 0.0,
+      "actual": 14.488095,
+      "expected": 14.488095,
+      "tolerance": 0.0001,
+      "within_tolerance": true
+    },
+    "consensus_price_usd": {
+      "abs_diff": 0.0,
+      "actual": 0.9973,
+      "expected": 0.9973,
+      "tolerance": 1e-09,
+      "within_tolerance": true
+    },
+    "depth_drawdown_pct": {
+      "abs_diff": 0.0,
+      "actual": 20.0,
+      "expected": 20.0,
+      "tolerance": 1e-06,
+      "within_tolerance": true
+    },
+    "depth_liquidity_score": {
+      "abs_diff": 0.0,
+      "actual": 24.285714,
+      "expected": 24.285714,
+      "tolerance": 0.0001,
+      "within_tolerance": true
+    },
+    "deviation_score": {
+      "abs_diff": 0.0,
+      "actual": 13.5,
+      "expected": 13.5,
+      "tolerance": 0.0001,
+      "within_tolerance": true
+    },
+    "dispersion_score": {
+      "abs_diff": 0.0,
+      "actual": 9.333333,
+      "expected": 9.333333,
+      "tolerance": 0.0001,
+      "within_tolerance": true
+    },
+    "expected_venue_count": {
+      "actual": 4,
+      "expected": 4,
+      "within_tolerance": true
+    },
+    "fresh_venue_count": {
+      "actual": 4,
+      "expected": 4,
+      "within_tolerance": true
+    },
+    "liquid_reserve_ratio": {
+      "abs_diff": 0.0,
+      "actual": 0.9,
+      "expected": 0.9,
+      "tolerance": 1e-06,
+      "within_tolerance": true
+    },
+    "max_pool_imbalance_ratio": {
+      "abs_diff": 0.0,
+      "actual": 0.6,
+      "expected": 0.6,
+      "tolerance": 1e-06,
+      "within_tolerance": true
+    },
+    "median_deviation_bps": {
+      "abs_diff": 0.0,
+      "actual": -25.0,
+      "expected": -25.0,
+      "tolerance": 0.0001,
+      "within_tolerance": true
+    },
+    "median_price_usd": {
+      "abs_diff": 0.0,
+      "actual": 0.9975,
+      "expected": 0.9975,
+      "tolerance": 1e-09,
+      "within_tolerance": true
+    },
+    "missing_venues": {
+      "actual": [],
+      "expected": [],
+      "within_tolerance": true
+    },
+    "peg_deviation_bps": {
+      "abs_diff": 0.0,
+      "actual": -27.0,
+      "expected": -27.0,
+      "tolerance": 0.0001,
+      "within_tolerance": true
+    },
+    "quarantined_venues": {
+      "actual": [],
+      "expected": [],
+      "within_tolerance": true
+    },
+    "reserve_transparency_score": {
+      "abs_diff": 0.0,
+      "actual": 7.666667,
+      "expected": 7.666667,
+      "tolerance": 0.0001,
+      "within_tolerance": true
+    },
+    "risk_regime": {
+      "actual": "NORMAL",
+      "expected": "NORMAL",
+      "within_tolerance": true
+    },
+    "slippage_proxy_bps": {
+      "abs_diff": 0.0,
+      "actual": 2.083333,
+      "expected": 2.083333,
+      "tolerance": 0.0001,
+      "within_tolerance": true
+    },
+    "stablecoin": {
+      "actual": "USDC",
+      "expected": "USDC",
+      "within_tolerance": true
+    },
+    "stale_venues": {
+      "actual": [],
+      "expected": [],
+      "within_tolerance": true
+    },
+    "venue_coverage_ratio": {
+      "abs_diff": 0.0,
+      "actual": 1.0,
+      "expected": 1.0,
+      "tolerance": 1e-06,
+      "within_tolerance": true
+    },
+    "venue_mad_bps": {
+      "abs_diff": 0.0,
+      "actual": 5.0,
+      "expected": 5.0,
+      "tolerance": 0.0001,
+      "within_tolerance": true
+    },
+    "venue_spread_bps": {
+      "abs_diff": 0.0,
+      "actual": 20.0,
+      "expected": 20.0,
+      "tolerance": 0.0001,
+      "within_tolerance": true
+    }
+  },
+  "config_version": "2026.11.1",
+  "reference_run_id": "run_1cd511f86f311109",
+  "schema_version": "1.0.0"
+}

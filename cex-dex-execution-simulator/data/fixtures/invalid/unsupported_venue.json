@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "invalid_unsupported_venue",
+  "description": "Invalid fixture: references an unconfigured venue; must raise UnsupportedInputError.",
+  "tokens": {
+    "ETH": {"decimals": 18, "chain_id": 1},
+    "USDC": {"decimals": 6, "chain_id": 1}
+  },
+  "initial_balances": {
+    "cex_unknown_exchange": {"ETH": 1000000000000000000, "USDC": 5000000000}
+  },
+  "events": [
+    {
+      "event_id": "uv-book-1",
+      "event_type": "cex_book",
+      "venue": "cex_unknown_exchange",
+      "timestamp_ms": 1000,
+      "sequence_no": 1,
+      "payload": {
+        "base_symbol": "ETH",
+        "quote_symbol": "USDC",
+        "base_decimals": 18,
+        "quote_decimals": 6,
+        "bids": [],
+        "asks": []
+      }
+    }
+  ]
+}

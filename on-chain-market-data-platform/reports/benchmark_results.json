@@ -1,0 +1,61 @@
+{
+  "benchmark_type": "synthetic_offline_in_memory",
+  "blocks": 1000,
+  "diagnostics": {
+    "blocks_processed": 1000,
+    "canonical_blocks": 1000,
+    "orphaned_blocks": 0,
+    "logs_seen": 10000,
+    "duplicate_logs_skipped": 0,
+    "duplicate_blocks_skipped": 0,
+    "canonical_swaps": 10000,
+    "orphaned_swaps": 0,
+    "canonical_liquidity_events": 0,
+    "orphaned_liquidity_events": 0,
+    "reorg_count": 0,
+    "missing_block_gaps": 0,
+    "decode_errors": 0,
+    "abi_mismatch_errors": 0,
+    "decimal_errors": 0
+  },
+  "elapsed_ms": 78.057958,
+  "elapsed_ns": 78057958,
+  "events_per_block": 10,
+  "freshness": {
+    "chain_id": 1,
+    "canonical_head_number": 1999,
+    "canonical_head_hash": "0x00000000000000000000000000000000000000000000000000000000001003e7",
+    "safe_block_number": 1997,
+    "finalized_block_number": 1987,
+    "source_latest_block": 1999,
+    "block_lag": 0,
+    "time_lag_seconds": 0,
+    "expected_canonical_span": 1000,
+    "indexed_canonical_count": 1000,
+    "completeness_ratio": 1,
+    "blocks_per_second": 12810.993595297485,
+    "events_per_second": 128109.93595297485,
+    "elapsed_milliseconds": 78
+  },
+  "pool_aggregates": {
+    "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc": {
+      "pool_address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+      "swap_count": 10000,
+      "mint_count": 0,
+      "burn_count": 0,
+      "token0_volume_raw": "257848941877",
+      "token1_volume_raw": "55346236000000000000",
+      "token0_net_liquidity_raw": "0",
+      "token1_net_liquidity_raw": "0"
+    }
+  },
+  "runtime": {
+    "go_version": "go1.27.1",
+    "goos": "darwin",
+    "goarch": "arm64",
+    "config_version": "benchmark",
+    "schema_version": "1.0.0"
+  },
+  "seed": 42,
+  "total_events": 10000
+}

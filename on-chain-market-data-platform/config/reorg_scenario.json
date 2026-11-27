@@ -1,0 +1,16 @@
+{
+  "config_version": "1.0.0",
+  "chain_id": 1,
+  "chain_name": "ethereum-synthetic-reorg",
+  "source_type": "fixture",
+  "fixture_path": "data/fixtures/reorg_scenario.json",
+  "state_path": "reports/.state/reorg_checkpoint.json",
+  "schema_version": "1.0.0",
+  "safe_confirmations": 2,
+  "finalized_confirmations": 5,
+  "max_reorg_depth": 6,
+  "strict_abi": true,
+  "http_listen_addr": "127.0.0.1:8081",
+  "kafka_enabled": false,
+  "postgres_enabled": false
+}

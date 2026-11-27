@@ -1,0 +1,43 @@
+name: DEX Aggregation Engine CI
+
+on:
+  push:
+    paths:
+      - "dex-aggregation-engine/**"
+      - ".github/workflows/dex-aggregation-engine.yml"
+  pull_request:
+    paths:
+      - "dex-aggregation-engine/**"
+      - ".github/workflows/dex-aggregation-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dex-aggregation-engine
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy lints
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Run unit, integration, oracle, and CLI tests
+        run: cargo test --locked
+
+      - name: Build release binary and run reproducible demo + Python verifier
+        run: |
+          cargo build --release --locked
+          ./scripts/run_demo.sh

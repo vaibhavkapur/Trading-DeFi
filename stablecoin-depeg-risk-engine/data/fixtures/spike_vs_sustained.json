@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "spike_vs_sustained_v1",
+  "description": "Integration scenario testing temporary single-window price spike suppression vs sustained multi-window depeg alerting.",
+  "attestations": [
+    {
+      "attestation_id": "att_int_usdc_01",
+      "stablecoin": "USDC",
+      "issuer": "Synthetic Reserve Trust (Mock)",
+      "auditor": "Independent Mock Assurance LLP",
+      "report_timestamp": "2026-11-20T00:00:00Z",
+      "published_timestamp": "2026-11-22T12:00:00Z",
+      "token_decimals": 6,
+      "circulating_supply_units": 40000000000000000,
+      "attested_reserves_usd_cents": 4010000000000,
+      "liquid_reserves_usd_cents": 3500000000000,
+      "scope_note": "Synthetic fixture snapshot."
+    }
+  ],
+  "windows": [
+    {
+      "window_id": "w01_normal",
+      "evaluation_timestamp": "2026-11-27T13:00:00Z",
+      "label": "normal",
+      "prices": [
+        {"observation_id": "s1_p1", "stablecoin": "USDC", "venue": "coinbase_spot", "venue_type": "cex", "price_micro_usd": 999800, "quote_depth_usd_cents": 5000000000, "source_timestamp": "2026-11-27T12:59:50Z", "ingest_timestamp": "2026-11-27T12:59:51Z", "chain_id": "offchain", "finality": "finalized", "block_number": null},
+        {"observation_id": "s1_p2", "stablecoin": "USDC", "venue": "curve_3pool", "venue_type": "dex", "price_micro_usd": 999600, "quote_depth_usd_cents": 4000000000, "source_timestamp": "2026-11-27T12:59:48Z", "ingest_timestamp": "2026-11-27T12:59:49Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001000},
+        {"observation_id": "s1_p3", "stablecoin": "USDC", "venue": "uniswap_v3_usdc_usdt", "venue_type": "dex", "price_micro_usd": 999700, "quote_depth_usd_cents": 3000000000, "source_timestamp": "2026-11-27T12:59:45Z", "ingest_timestamp": "2026-11-27T12:59:46Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001000},
+        {"observation_id": "s1_p4", "stablecoin": "USDC", "venue": "chainlink_oracle", "venue_type": "oracle", "price_micro_usd": 999800, "quote_depth_usd_cents": 0, "source_timestamp": "2026-11-27T12:59:52Z", "ingest_timestamp": "2026-11-27T12:59:53Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001001}
+      ],
+      "pools": [
+        {"observation_id": "s1_pool1", "stablecoin": "USDC", "venue": "curve_3pool", "pool_id": "curve_3pool", "stablecoin_decimals": 6, "counter_decimals": 6, "stablecoin_reserve_units": 52000000000000, "counter_reserve_units": 48000000000000, "usable_depth_2pct_usd_cents": 11000000000, "source_timestamp": "2026-11-27T12:59:48Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001000}
+      ]
+    },
+    {
+      "window_id": "w02_temporary_spike",
+      "evaluation_timestamp": "2026-11-27T13:01:00Z",
+      "label": "transient_spike",
+      "prices": [
+        {"observation_id": "s2_p1", "stablecoin": "USDC", "venue": "coinbase_spot", "venue_type": "cex", "price_micro_usd": 992000, "quote_depth_usd_cents": 4000000000, "source_timestamp": "2026-11-27T13:00:50Z", "ingest_timestamp": "2026-11-27T13:00:51Z", "chain_id": "offchain", "finality": "finalized", "block_number": null},
+        {"observation_id": "s2_p2", "stablecoin": "USDC", "venue": "curve_3pool", "venue_type": "dex", "price_micro_usd": 991500, "quote_depth_usd_cents": 3500000000, "source_timestamp": "2026-11-27T13:00:48Z", "ingest_timestamp": "2026-11-27T13:00:49Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001005},
+        {"observation_id": "s2_p3", "stablecoin": "USDC", "venue": "uniswap_v3_usdc_usdt", "venue_type": "dex", "price_micro_usd": 992500, "quote_depth_usd_cents": 2500000000, "source_timestamp": "2026-11-27T13:00:46Z", "ingest_timestamp": "2026-11-27T13:00:47Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001005},
+        {"observation_id": "s2_p4", "stablecoin": "USDC", "venue": "chainlink_oracle", "venue_type": "oracle", "price_micro_usd": 992200, "quote_depth_usd_cents": 0, "source_timestamp": "2026-11-27T13:00:52Z", "ingest_timestamp": "2026-11-27T13:00:53Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001005}
+      ],
+      "pools": [
+        {"observation_id": "s2_pool1", "stablecoin": "USDC", "venue": "curve_3pool", "pool_id": "curve_3pool", "stablecoin_decimals": 6, "counter_decimals": 6, "stablecoin_reserve_units": 62000000000000, "counter_reserve_units": 38000000000000, "usable_depth_2pct_usd_cents": 9000000000, "source_timestamp": "2026-11-27T13:00:48Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001005}
+      ]
+    },
+    {
+      "window_id": "w03_recovery",
+      "evaluation_timestamp": "2026-11-27T13:02:00Z",
+      "label": "normal",
+      "prices": [
+        {"observation_id": "s3_p1", "stablecoin": "USDC", "venue": "coinbase_spot", "venue_type": "cex", "price_micro_usd": 999400, "quote_depth_usd_cents": 4800000000, "source_timestamp": "2026-11-27T13:01:50Z", "ingest_timestamp": "2026-11-27T13:01:51Z", "chain_id": "offchain", "finality": "finalized", "block_number": null},
+        {"observation_id": "s3_p2", "stablecoin": "USDC", "venue": "curve_3pool", "venue_type": "dex", "price_micro_usd": 999200, "quote_depth_usd_cents": 3800000000, "source_timestamp": "2026-11-27T13:01:48Z", "ingest_timestamp": "2026-11-27T13:01:49Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001010},
+        {"observation_id": "s3_p3", "stablecoin": "USDC", "venue": "uniswap_v3_usdc_usdt", "venue_type": "dex", "price_micro_usd": 999300, "quote_depth_usd_cents": 2800000000, "source_timestamp": "2026-11-27T13:01:47Z", "ingest_timestamp": "2026-11-27T13:01:48Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001010},
+        {"observation_id": "s3_p4", "stablecoin": "USDC", "venue": "chainlink_oracle", "venue_type": "oracle", "price_micro_usd": 999500, "quote_depth_usd_cents": 0, "source_timestamp": "2026-11-27T13:01:52Z", "ingest_timestamp": "2026-11-27T13:01:53Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001010}
+      ],
+      "pools": [
+        {"observation_id": "s3_pool1", "stablecoin": "USDC", "venue": "curve_3pool", "pool_id": "curve_3pool", "stablecoin_decimals": 6, "counter_decimals": 6, "stablecoin_reserve_units": 54000000000000, "counter_reserve_units": 46000000000000, "usable_depth_2pct_usd_cents": 10800000000, "source_timestamp": "2026-11-27T13:01:48Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001010}
+      ]
+    },
+    {
+      "window_id": "w04_sustained_onset",
+      "evaluation_timestamp": "2026-11-27T13:03:00Z",
+      "label": "sustained_depeg_onset",
+      "prices": [
+        {"observation_id": "s4_p1", "stablecoin": "USDC", "venue": "coinbase_spot", "venue_type": "cex", "price_micro_usd": 989000, "quote_depth_usd_cents": 3500000000, "source_timestamp": "2026-11-27T13:02:50Z", "ingest_timestamp": "2026-11-27T13:02:51Z", "chain_id": "offchain", "finality": "finalized", "block_number": null},
+        {"observation_id": "s4_p2", "stablecoin": "USDC", "venue": "curve_3pool", "venue_type": "dex", "price_micro_usd": 984000, "quote_depth_usd_cents": 2500000000, "source_timestamp": "2026-11-27T13:02:48Z", "ingest_timestamp": "2026-11-27T13:02:49Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001015},
+        {"observation_id": "s4_p3", "stablecoin": "USDC", "venue": "uniswap_v3_usdc_usdt", "venue_type": "dex", "price_micro_usd": 985500, "quote_depth_usd_cents": 2000000000, "source_timestamp": "2026-11-27T13:02:46Z", "ingest_timestamp": "2026-11-27T13:02:47Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001015},
+        {"observation_id": "s4_p4", "stablecoin": "USDC", "venue": "chainlink_oracle", "venue_type": "oracle", "price_micro_usd": 987000, "quote_depth_usd_cents": 0, "source_timestamp": "2026-11-27T13:02:52Z", "ingest_timestamp": "2026-11-27T13:02:53Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001015}
+      ],
+      "pools": [
+        {"observation_id": "s4_pool1", "stablecoin": "USDC", "venue": "curve_3pool", "pool_id": "curve_3pool", "stablecoin_decimals": 6, "counter_decimals": 6, "stablecoin_reserve_units": 82000000000000, "counter_reserve_units": 18000000000000, "usable_depth_2pct_usd_cents": 5200000000, "source_timestamp": "2026-11-27T13:02:48Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001015}
+      ]
+    },
+    {
+      "window_id": "w05_sustained_confirmed",
+      "evaluation_timestamp": "2026-11-27T13:04:00Z",
+      "label": "sustained_depeg",
+      "prices": [
+        {"observation_id": "s5_p1", "stablecoin": "USDC", "venue": "coinbase_spot", "venue_type": "cex", "price_micro_usd": 980000, "quote_depth_usd_cents": 3000000000, "source_timestamp": "2026-11-27T13:03:50Z", "ingest_timestamp": "2026-11-27T13:03:51Z", "chain_id": "offchain", "finality": "finalized", "block_number": null},
+        {"observation_id": "s5_p2", "stablecoin": "USDC", "venue": "curve_3pool", "venue_type": "dex", "price_micro_usd": 974000, "quote_depth_usd_cents": 2000000000, "source_timestamp": "2026-11-27T13:03:48Z", "ingest_timestamp": "2026-11-27T13:03:49Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001020},
+        {"observation_id": "s5_p3", "stablecoin": "USDC", "venue": "uniswap_v3_usdc_usdt", "venue_type": "dex", "price_micro_usd": 976000, "quote_depth_usd_cents": 1500000000, "source_timestamp": "2026-11-27T13:03:46Z", "ingest_timestamp": "2026-11-27T13:03:47Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001020},
+        {"observation_id": "s5_p4", "stablecoin": "USDC", "venue": "chainlink_oracle", "venue_type": "oracle", "price_micro_usd": 977000, "quote_depth_usd_cents": 0, "source_timestamp": "2026-11-27T13:03:52Z", "ingest_timestamp": "2026-11-27T13:03:53Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001020}
+      ],
+      "pools": [
+        {"observation_id": "s5_pool1", "stablecoin": "USDC", "venue": "curve_3pool", "pool_id": "curve_3pool", "stablecoin_decimals": 6, "counter_decimals": 6, "stablecoin_reserve_units": 86000000000000, "counter_reserve_units": 14000000000000, "usable_depth_2pct_usd_cents": 4500000000, "source_timestamp": "2026-11-27T13:03:48Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001020}
+      ]
+    },
+    {
+      "window_id": "w06_sustained_deepening",
+      "evaluation_timestamp": "2026-11-27T13:05:00Z",
+      "label": "sustained_depeg",
+      "prices": [
+        {"observation_id": "s6_p1", "stablecoin": "USDC", "venue": "coinbase_spot", "venue_type": "cex", "price_micro_usd": 975000, "quote_depth_usd_cents": 2500000000, "source_timestamp": "2026-11-27T13:04:50Z", "ingest_timestamp": "2026-11-27T13:04:51Z", "chain_id": "offchain", "finality": "finalized", "block_number": null},
+        {"observation_id": "s6_p2", "stablecoin": "USDC", "venue": "curve_3pool", "venue_type": "dex", "price_micro_usd": 968000, "quote_depth_usd_cents": 1500000000, "source_timestamp": "2026-11-27T13:04:48Z", "ingest_timestamp": "2026-11-27T13:04:49Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001025},
+        {"observation_id": "s6_p3", "stablecoin": "USDC", "venue": "uniswap_v3_usdc_usdt", "venue_type": "dex", "price_micro_usd": 970000, "quote_depth_usd_cents": 1200000000, "source_timestamp": "2026-11-27T13:04:46Z", "ingest_timestamp": "2026-11-27T13:04:47Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001025},
+        {"observation_id": "s6_p4", "stablecoin": "USDC", "venue": "chainlink_oracle", "venue_type": "oracle", "price_micro_usd": 972000, "quote_depth_usd_cents": 0, "source_timestamp": "2026-11-27T13:04:52Z", "ingest_timestamp": "2026-11-27T13:04:53Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001025}
+      ],
+      "pools": [
+        {"observation_id": "s6_pool1", "stablecoin": "USDC", "venue": "curve_3pool", "pool_id": "curve_3pool", "stablecoin_decimals": 6, "counter_decimals": 6, "stablecoin_reserve_units": 89000000000000, "counter_reserve_units": 11000000000000, "usable_depth_2pct_usd_cents": 3800000000, "source_timestamp": "2026-11-27T13:04:48Z", "chain_id": "ethereum-mainnet", "finality": "finalized", "block_number": 21001025}
+      ]
+    }
+  ]
+}

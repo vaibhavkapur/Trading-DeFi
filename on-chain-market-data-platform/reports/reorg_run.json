@@ -1,0 +1,289 @@
+{
+  "run_type": "ingest",
+  "source_id": "fixture:data/fixtures/reorg_scenario.json@1.0.0",
+  "runtime": {
+    "go_version": "go1.27.1",
+    "goos": "darwin",
+    "goarch": "arm64",
+    "config_version": "1.0.0",
+    "schema_version": "1.0.0"
+  },
+  "checkpoint": {
+    "chain_id": 1,
+    "has_head": true,
+    "first_block_number": 200,
+    "last_block_number": 203,
+    "last_block_hash": "0x000000000000000000000000000000000000000000000000000000000000203b",
+    "safe_block": 201,
+    "finalized_block": 0,
+    "next_ingested_seq": 14,
+    "schema_version": "1.0.0"
+  },
+  "freshness": {
+    "chain_id": 1,
+    "canonical_head_number": 203,
+    "canonical_head_hash": "0x000000000000000000000000000000000000000000000000000000000000203b",
+    "safe_block_number": 201,
+    "finalized_block_number": 0,
+    "source_latest_block": 203,
+    "block_lag": 0,
+    "time_lag_seconds": 0,
+    "expected_canonical_span": 4,
+    "indexed_canonical_count": 4,
+    "completeness_ratio": 1,
+    "blocks_per_second": 240,
+    "events_per_second": 240,
+    "elapsed_milliseconds": 25
+  },
+  "diagnostics": {
+    "blocks_processed": 6,
+    "canonical_blocks": 4,
+    "orphaned_blocks": 2,
+    "logs_seen": 7,
+    "duplicate_logs_skipped": 1,
+    "duplicate_blocks_skipped": 0,
+    "canonical_swaps": 3,
+    "orphaned_swaps": 2,
+    "canonical_liquidity_events": 1,
+    "orphaned_liquidity_events": 0,
+    "reorg_count": 1,
+    "missing_block_gaps": 0,
+    "decode_errors": 0,
+    "abi_mismatch_errors": 0,
+    "decimal_errors": 0
+  },
+  "pool_aggregates": {
+    "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc": {
+      "pool_address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+      "swap_count": 3,
+      "mint_count": 1,
+      "burn_count": 0,
+      "token0_volume_raw": "4000000000",
+      "token1_volume_raw": "2000000000000000000",
+      "token0_net_liquidity_raw": "5000000000",
+      "token1_net_liquidity_raw": "2500000000000000000"
+    }
+  },
+  "reorgs": [
+    {
+      "reorg_id": "reorg:1:200:0x00000000-\u003e0x00000000",
+      "chain_id": 1,
+      "common_ancestor_number": 200,
+      "common_ancestor_hash": "0x000000000000000000000000000000000000000000000000000000000000200a",
+      "old_head_number": 202,
+      "old_head_hash": "0x000000000000000000000000000000000000000000000000000000000000202a",
+      "new_head_number": 201,
+      "new_head_hash": "0x000000000000000000000000000000000000000000000000000000000000201b",
+      "rolled_back_blocks": 2,
+      "rolled_back_events": 2,
+      "orphaned_block_hashes": [
+        "0x000000000000000000000000000000000000000000000000000000000000202a",
+        "0x000000000000000000000000000000000000000000000000000000000000201a"
+      ],
+      "recorded_seq": 8
+    }
+  ],
+  "canonical_swaps": [
+    {
+      "event_id": "1:0x000000000000000000000000000000000000000000000000000000000000200a:0x000000000000000000000000000000000000000000000000000000000000bb00:0:1.0.0",
+      "pool_address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+      "sender": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+      "recipient": "0x1111111111111111111111111111111111111111",
+      "token_in_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token_in_symbol": "USDC",
+      "token_in_decimals": 6,
+      "amount_in_raw": "1000000000",
+      "amount_in_decimal": "1000.000000",
+      "token_out_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_out_symbol": "WETH",
+      "token_out_decimals": 18,
+      "amount_out_raw": "500000000000000000",
+      "amount_out_decimal": "0.500000000000000000",
+      "provenance": {
+        "chain_id": 1,
+        "block_number": 200,
+        "block_hash": "0x000000000000000000000000000000000000000000000000000000000000200a",
+        "block_timestamp": 1700001000,
+        "tx_hash": "0x000000000000000000000000000000000000000000000000000000000000bb00",
+        "tx_index": 0,
+        "log_index": 0,
+        "contract_address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+        "protocol": "uniswap_v2",
+        "abi_version": "uniswap-v2-pair@1.0.0",
+        "finality_status": "SAFE",
+        "is_canonical": true,
+        "source_id": "fixture:reorg_scenario@1.0.0",
+        "schema_version": "1.0.0",
+        "ingested_seq": 1
+      }
+    },
+    {
+      "event_id": "1:0x000000000000000000000000000000000000000000000000000000000000201b:0x000000000000000000000000000000000000000000000000000000000000bb11:0:1.0.0",
+      "pool_address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+      "sender": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+      "recipient": "0x1111111111111111111111111111111111111111",
+      "token_in_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token_in_symbol": "USDC",
+      "token_in_decimals": 6,
+      "amount_in_raw": "2500000000",
+      "amount_in_decimal": "2500.000000",
+      "token_out_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_out_symbol": "WETH",
+      "token_out_decimals": 18,
+      "amount_out_raw": "1250000000000000000",
+      "amount_out_decimal": "1.250000000000000000",
+      "provenance": {
+        "chain_id": 1,
+        "block_number": 201,
+        "block_hash": "0x000000000000000000000000000000000000000000000000000000000000201b",
+        "block_timestamp": 1700001013,
+        "tx_hash": "0x000000000000000000000000000000000000000000000000000000000000bb11",
+        "tx_index": 0,
+        "log_index": 0,
+        "contract_address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+        "protocol": "uniswap_v2",
+        "abi_version": "uniswap-v2-pair@1.0.0",
+        "finality_status": "SAFE",
+        "is_canonical": true,
+        "source_id": "fixture:reorg_scenario@1.0.0",
+        "schema_version": "1.0.0",
+        "ingested_seq": 7
+      }
+    },
+    {
+      "event_id": "1:0x000000000000000000000000000000000000000000000000000000000000203b:0x000000000000000000000000000000000000000000000000000000000000bb13:0:1.0.0",
+      "pool_address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+      "sender": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+      "recipient": "0x1111111111111111111111111111111111111111",
+      "token_in_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_in_symbol": "WETH",
+      "token_in_decimals": 18,
+      "amount_in_raw": "250000000000000000",
+      "amount_in_decimal": "0.250000000000000000",
+      "token_out_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token_out_symbol": "USDC",
+      "token_out_decimals": 6,
+      "amount_out_raw": "500000000",
+      "amount_out_decimal": "500.000000",
+      "provenance": {
+        "chain_id": 1,
+        "block_number": 203,
+        "block_hash": "0x000000000000000000000000000000000000000000000000000000000000203b",
+        "block_timestamp": 1700001037,
+        "tx_hash": "0x000000000000000000000000000000000000000000000000000000000000bb13",
+        "tx_index": 0,
+        "log_index": 0,
+        "contract_address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+        "protocol": "uniswap_v2",
+        "abi_version": "uniswap-v2-pair@1.0.0",
+        "finality_status": "PROVISIONAL",
+        "is_canonical": true,
+        "source_id": "fixture:reorg_scenario@1.0.0",
+        "schema_version": "1.0.0",
+        "ingested_seq": 12
+      }
+    }
+  ],
+  "canonical_liquidity_events": [
+    {
+      "event_id": "1:0x000000000000000000000000000000000000000000000000000000000000202b:0x000000000000000000000000000000000000000000000000000000000000bb12:0:1.0.0",
+      "pool_address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+      "action": "MINT",
+      "owner": "0x3333333333333333333333333333333333333333",
+      "token0_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token0_symbol": "USDC",
+      "token0_decimals": 6,
+      "amount0_raw": "5000000000",
+      "amount0_decimal": "5000.000000",
+      "token1_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token1_symbol": "WETH",
+      "token1_decimals": 18,
+      "amount1_raw": "2500000000000000000",
+      "amount1_decimal": "2.500000000000000000",
+      "provenance": {
+        "chain_id": 1,
+        "block_number": 202,
+        "block_hash": "0x000000000000000000000000000000000000000000000000000000000000202b",
+        "block_timestamp": 1700001025,
+        "tx_hash": "0x000000000000000000000000000000000000000000000000000000000000bb12",
+        "tx_index": 0,
+        "log_index": 0,
+        "contract_address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+        "protocol": "uniswap_v2",
+        "abi_version": "uniswap-v2-pair@1.0.0",
+        "finality_status": "PROVISIONAL",
+        "is_canonical": true,
+        "source_id": "fixture:reorg_scenario@1.0.0",
+        "schema_version": "1.0.0",
+        "ingested_seq": 10
+      }
+    }
+  ],
+  "block_results": [
+    {
+      "block_number": 200,
+      "block_hash": "0x000000000000000000000000000000000000000000000000000000000000200a",
+      "action": "INITIALIZED",
+      "swaps_added": 1,
+      "liquidity_added": 0,
+      "duplicates_skipped": 0
+    },
+    {
+      "block_number": 201,
+      "block_hash": "0x000000000000000000000000000000000000000000000000000000000000201a",
+      "action": "EXTENDED",
+      "swaps_added": 1,
+      "liquidity_added": 0,
+      "duplicates_skipped": 0
+    },
+    {
+      "block_number": 202,
+      "block_hash": "0x000000000000000000000000000000000000000000000000000000000000202a",
+      "action": "EXTENDED",
+      "swaps_added": 1,
+      "liquidity_added": 0,
+      "duplicates_skipped": 0
+    },
+    {
+      "block_number": 201,
+      "block_hash": "0x000000000000000000000000000000000000000000000000000000000000201b",
+      "action": "REORGED",
+      "swaps_added": 1,
+      "liquidity_added": 0,
+      "duplicates_skipped": 1,
+      "reorg": {
+        "reorg_id": "reorg:1:200:0x00000000-\u003e0x00000000",
+        "chain_id": 1,
+        "common_ancestor_number": 200,
+        "common_ancestor_hash": "0x000000000000000000000000000000000000000000000000000000000000200a",
+        "old_head_number": 202,
+        "old_head_hash": "0x000000000000000000000000000000000000000000000000000000000000202a",
+        "new_head_number": 201,
+        "new_head_hash": "0x000000000000000000000000000000000000000000000000000000000000201b",
+        "rolled_back_blocks": 2,
+        "rolled_back_events": 2,
+        "orphaned_block_hashes": [
+          "0x000000000000000000000000000000000000000000000000000000000000202a",
+          "0x000000000000000000000000000000000000000000000000000000000000201a"
+        ],
+        "recorded_seq": 8
+      }
+    },
+    {
+      "block_number": 202,
+      "block_hash": "0x000000000000000000000000000000000000000000000000000000000000202b",
+      "action": "EXTENDED",
+      "swaps_added": 0,
+      "liquidity_added": 1,
+      "duplicates_skipped": 0
+    },
+    {
+      "block_number": 203,
+      "block_hash": "0x000000000000000000000000000000000000000000000000000000000000203b",
+      "action": "EXTENDED",
+      "swaps_added": 1,
+      "liquidity_added": 0,
+      "duplicates_skipped": 0
+    }
+  ]
+}

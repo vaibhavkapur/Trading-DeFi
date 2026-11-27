@@ -1,0 +1,43 @@
+name: Stablecoin Depeg Risk Engine CI
+
+on:
+  push:
+    paths:
+      - "stablecoin-depeg-risk-engine/**"
+      - ".github/workflows/stablecoin-depeg-risk-engine.yml"
+  pull_request:
+    paths:
+      - "stablecoin-depeg-risk-engine/**"
+      - ".github/workflows/stablecoin-depeg-risk-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: stablecoin-depeg-risk-engine
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run offline validation, test suite, and determinism check
+        run: bash scripts/validate.sh
+
+      - name: Verify SQLite replay determinism
+        env:
+          PYTHONPATH: src
+        run: |
+          RUN_ID=$(python3 -c 'import json; print(json.load(open("reports/demo_run_summary.json"))["timeline_run_id"])')
+          python3 -m stablecoin_depeg_risk.cli replay --run-id "$RUN_ID"

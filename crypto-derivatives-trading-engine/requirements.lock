@@ -1,0 +1,10 @@
+# Runtime dependency lockfile
+# This project intentionally uses ONLY the Python >=3.9 standard library at runtime
+# to guarantee offline reproducibility, zero supply-chain drift, and exact Decimal/SQLite determinism.
+#
+# Verified runtime environment baseline:
+# - Python 3.9.6+ (PSF License 2.0)
+# - Standard library modules: decimal, sqlite3, dataclasses, json, hashlib, logging, argparse, unittest, pathlib, typing
+#
+# Optional development/test runner:
+# pytest (MIT License) -- tests also run natively via `python3 -m unittest discover -s tests`

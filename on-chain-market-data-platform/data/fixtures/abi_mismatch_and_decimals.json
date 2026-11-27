@@ -1,0 +1,156 @@
+{
+  "fixture_version": "1.0.0",
+  "description": "Edge decimals (0 and 24 decimals) and ABI version/payload mismatch fixtures",
+  "chain_id": 1,
+  "tokens": [
+    {
+      "chain_id": 1,
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "symbol": "USDC",
+      "name": "USD Coin (Synthetic)",
+      "decimals": 6,
+      "metadata_version": "1.0.0"
+    },
+    {
+      "chain_id": 1,
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "symbol": "WETH",
+      "name": "Wrapped Ether (Synthetic)",
+      "decimals": 18,
+      "metadata_version": "1.0.0"
+    },
+    {
+      "chain_id": 1,
+      "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "symbol": "WBTC",
+      "name": "Wrapped BTC (Synthetic)",
+      "decimals": 8,
+      "metadata_version": "1.0.0"
+    },
+    {
+      "chain_id": 1,
+      "address": "0x1000000000000000000000000000000000000001",
+      "symbol": "ZDEC",
+      "name": "Zero Decimal Synthetic Token",
+      "decimals": 0,
+      "metadata_version": "1.0.0"
+    },
+    {
+      "chain_id": 1,
+      "address": "0x1000000000000000000000000000000000000024",
+      "symbol": "HI24",
+      "name": "24-Decimal Synthetic Token",
+      "decimals": 24,
+      "metadata_version": "1.0.0"
+    }
+  ],
+  "pools": [
+    {
+      "chain_id": 1,
+      "address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+      "protocol": "uniswap_v2",
+      "abi_version": "uniswap-v2-pair@1.0.0",
+      "token0_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token1_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "fee_tier_bps": 30
+    },
+    {
+      "chain_id": 1,
+      "address": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed",
+      "protocol": "uniswap_v3",
+      "abi_version": "uniswap-v3-pool@1.0.0",
+      "token0_address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "token1_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "fee_tier_bps": 30
+    },
+    {
+      "chain_id": 1,
+      "address": "0x2000000000000000000000000000000000000002",
+      "protocol": "uniswap_v2",
+      "abi_version": "uniswap-v2-pair@1.0.0",
+      "token0_address": "0x1000000000000000000000000000000000000001",
+      "token1_address": "0x1000000000000000000000000000000000000024",
+      "fee_tier_bps": 5
+    }
+  ],
+  "blocks": [
+    {
+      "chain_id": 1,
+      "number": 300,
+      "hash": "0x000000000000000000000000000000000000000000000000000000000000300a",
+      "parent_hash": "0x0000000000000000000000000000000000000000000000000000000000000299",
+      "timestamp": 1700002000,
+      "source_id": "fixture:abi_mismatch_and_decimals@1.0.0",
+      "logs": [
+        {
+          "chain_id": 1,
+          "block_number": 300,
+          "block_hash": "0x000000000000000000000000000000000000000000000000000000000000300a",
+          "transaction_hash": "0x000000000000000000000000000000000000000000000000000000000000cc01",
+          "transaction_index": 0,
+          "log_index": 0,
+          "address": "0x2000000000000000000000000000000000000002",
+          "topics": [
+            "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+            "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d",
+            "0x0000000000000000000000001111111111111111111111111111111111111111"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000000000002a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d3c21bcecceda1000001",
+          "abi_version": "uniswap-v2-pair@1.0.0"
+        }
+      ]
+    },
+    {
+      "chain_id": 1,
+      "number": 301,
+      "hash": "0x000000000000000000000000000000000000000000000000000000000000301a",
+      "parent_hash": "0x000000000000000000000000000000000000000000000000000000000000300a",
+      "timestamp": 1700002012,
+      "source_id": "fixture:abi_mismatch_and_decimals@1.0.0",
+      "logs": [
+        {
+          "chain_id": 1,
+          "block_number": 301,
+          "block_hash": "0x000000000000000000000000000000000000000000000000000000000000301a",
+          "transaction_hash": "0x000000000000000000000000000000000000000000000000000000000000cc02",
+          "transaction_index": 0,
+          "log_index": 0,
+          "address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+          "topics": [
+            "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+            "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d",
+            "0x0000000000000000000000001111111111111111111111111111111111111111"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000000000002a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d3c21bcecceda1000001",
+          "abi_version": "uniswap-v3-pool@1.0.0"
+        }
+      ]
+    },
+    {
+      "chain_id": 1,
+      "number": 302,
+      "hash": "0x000000000000000000000000000000000000000000000000000000000000302a",
+      "parent_hash": "0x000000000000000000000000000000000000000000000000000000000000301a",
+      "timestamp": 1700002024,
+      "source_id": "fixture:abi_mismatch_and_decimals@1.0.0",
+      "logs": [
+        {
+          "chain_id": 1,
+          "block_number": 302,
+          "block_hash": "0x000000000000000000000000000000000000000000000000000000000000302a",
+          "transaction_hash": "0x000000000000000000000000000000000000000000000000000000000000cc03",
+          "transaction_index": 0,
+          "log_index": 0,
+          "address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+          "topics": [
+            "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+            "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d",
+            "0x0000000000000000000000001111111111111111111111111111111111111111"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000000",
+          "abi_version": "uniswap-v2-pair@1.0.0"
+        }
+      ]
+    }
+  ]
+}

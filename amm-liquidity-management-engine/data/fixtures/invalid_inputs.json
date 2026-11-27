@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "invalid-inputs-collection-v1",
+  "description": "Negative validation fixtures verifying explicit rejection and stable error codes.",
+  "cases": [
+    {
+      "case_id": "inverted_tick_range",
+      "expected_error_code": "INVALID_TICK_ORDER",
+      "kind": "tick_range",
+      "tick_spacing": 60,
+      "payload": {"tick_lower": 600, "tick_upper": -600}
+    },
+    {
+      "case_id": "misaligned_tick_spacing",
+      "expected_error_code": "TICK_SPACING_MISALIGNED",
+      "kind": "tick_range",
+      "tick_spacing": 60,
+      "payload": {"tick_lower": -100, "tick_upper": 120}
+    },
+    {
+      "case_id": "tick_out_of_bounds",
+      "expected_error_code": "TICK_OUT_OF_BOUNDS",
+      "kind": "tick_range",
+      "tick_spacing": 1,
+      "payload": {"tick_lower": -900000, "tick_upper": 100}
+    },
+    {
+      "case_id": "unsupported_venue",
+      "expected_error_code": "UNSUPPORTED_VENUE",
+      "kind": "pool",
+      "payload": {
+        "pool_id": "bad-venue",
+        "chain_id": 1,
+        "venue": "live_mainnet_rpc",
+        "token0": {"symbol": "WETH", "decimals": 18},
+        "token1": {"symbol": "USDC", "decimals": 6},
+        "fee_pips": 500,
+        "tick_spacing": 10,
+        "initial_price": "2000"
+      }
+    },
+    {
+      "case_id": "invalid_fee_pips_100pct",
+      "expected_error_code": "INVALID_FEE_PIPS",
+      "kind": "pool",
+      "payload": {
+        "pool_id": "bad-fee",
+        "chain_id": 1,
+        "venue": "uniswap_v3_sim",
+        "token0": {"symbol": "WETH", "decimals": 18},
+        "token1": {"symbol": "USDC", "decimals": 6},
+        "fee_pips": 1000000,
+        "tick_spacing": 10,
+        "initial_price": "2000"
+      }
+    },
+    {
+      "case_id": "unfinalized_swap_rejected",
+      "expected_error_code": "UNFINALIZED_EVENT",
+      "kind": "swap",
+      "require_finalized": true,
+      "payload": {
+        "event_id": "pending-tx-1",
+        "timestamp_s": 1700000100,
+        "block_number": 18500010,
+        "zero_for_one": true,
+        "amount_in": "1000000000000000000",
+        "finality": "pending"
+      }
+    },
+    {
+      "case_id": "negative_swap_amount",
+      "expected_error_code": "INVALID_SWAP_AMOUNT",
+      "kind": "swap",
+      "require_finalized": true,
+      "payload": {
+        "event_id": "neg-tx-1",
+        "timestamp_s": 1700000100,
+        "block_number": 18500010,
+        "zero_for_one": true,
+        "amount_in": "-500",
+        "finality": "finalized"
+      }
+    },
+    {
+      "case_id": "excessive_token_decimals",
+      "expected_error_code": "TOKEN_DECIMALS_OUT_OF_RANGE",
+      "kind": "pool",
+      "payload": {
+        "pool_id": "bad-dec",
+        "chain_id": 1,
+        "venue": "uniswap_v3_sim",
+        "token0": {"symbol": "WEIRD", "decimals": 36},
+        "token1": {"symbol": "USDC", "decimals": 6},
+        "fee_pips": 500,
+        "tick_spacing": 10,
+        "initial_price": "2000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "rules": [
+    {
+      "rule_id": "PEG_DEVIATION_WARNING",
+      "description": "Sustained peg deviation exceeding 50 bps across fresh consensus venues.",
+      "metric": "abs_peg_deviation_bps",
+      "operator": ">=",
+      "threshold": 50.0,
+      "min_consecutive_windows": 2,
+      "severity": "WARNING",
+      "cooldown_windows": 0
+    },
+    {
+      "rule_id": "PEG_DEVIATION_CRITICAL",
+      "description": "Sustained severe peg deviation exceeding 150 bps across fresh consensus venues.",
+      "metric": "abs_peg_deviation_bps",
+      "operator": ">=",
+      "threshold": 150.0,
+      "min_consecutive_windows": 2,
+      "severity": "CRITICAL",
+      "cooldown_windows": 0
+    },
+    {
+      "rule_id": "VENUE_DISPERSION_ELEVATED",
+      "description": "Sustained cross-venue price dispersion exceeding 40 bps across fresh venues.",
+      "metric": "venue_spread_bps",
+      "operator": ">=",
+      "threshold": 40.0,
+      "min_consecutive_windows": 2,
+      "severity": "WARNING",
+      "cooldown_windows": 0
+    },
+    {
+      "rule_id": "POOL_IMBALANCE_STRESS",
+      "description": "AMM pool stablecoin concentration exceeds 80%, indicating one-sided sell pressure.",
+      "metric": "max_pool_imbalance_ratio",
+      "operator": ">=",
+      "threshold": 0.80,
+      "min_consecutive_windows": 2,
+      "severity": "WARNING",
+      "cooldown_windows": 0
+    },
+    {
+      "rule_id": "DEPTH_DRAWDOWN_SEVERE",
+      "description": "Aggregate fresh usable liquidity dropped by at least 50% relative to baseline.",
+      "metric": "depth_drawdown_pct",
+      "operator": ">=",
+      "threshold": 50.0,
+      "min_consecutive_windows": 2,
+      "severity": "CRITICAL",
+      "cooldown_windows": 0
+    },
+    {
+      "rule_id": "INSUFFICIENT_FRESH_QUORUM",
+      "description": "Fewer than required minimum fresh venues available; stale data never treated as fresh.",
+      "metric": "fresh_venue_count",
+      "operator": "<",
+      "threshold": 2.0,
+      "min_consecutive_windows": 1,
+      "severity": "CRITICAL",
+      "cooldown_windows": 0
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "metadata": {
+    "crate_name": "dex-aggregation-engine",
+    "crate_version": "0.1.0",
+    "schema_version": "1.0.0",
+    "target_os": "macos",
+    "target_arch": "aarch64",
+    "offline_mode": true
+  },
+  "fixture_id": "reference-v2-v3-split-v1",
+  "config": {
+    "schema_version": "1.0.0",
+    "max_hops": 3,
+    "max_candidate_paths": 32,
+    "max_splits": 4,
+    "split_granularity": 20,
+    "max_staleness_ms": 15000,
+    "max_block_lag": 3,
+    "min_finality": "latest",
+    "allow_partial_fill": false,
+    "quote_ttl_ms": 30000,
+    "quote_ttl_blocks": 2,
+    "seed": 42
+  },
+  "quote": {
+    "schema_version": "1.0.0",
+    "quote_id": "qt-aeac7960b23ab0a8",
+    "request_id": "req-ref-001",
+    "token_in": "USDC",
+    "token_out": "WETH",
+    "token_in_decimals": 6,
+    "token_out_decimals": 18,
+    "amount_in": 200000000000,
+    "gross_amount_out": 97440511986468120339,
+    "gas_cost_out_units": 11590000000000000,
+    "net_amount_out": 97428921986468120339,
+    "min_amount_out": 96953309426535779737,
+    "spot_amount_out": 99775037499999999999,
+    "price_impact_bps": 233,
+    "gas_summary": {
+      "base_tx_gas": 55000,
+      "swap_gas": 524500,
+      "total_gas_units": 579500,
+      "gas_price_wei": 20000000000,
+      "gas_cost_native_wei": "11590000000000000",
+      "gas_cost_out_units": 11590000000000000,
+      "native_token_decimals": 18,
+      "native_token_price_in_out_e18": 1000000000000000000
+    },
+    "quoted_at_ms": 1730000000000,
+    "quoted_at_block": 20000000,
+    "valid_until_ms": 1730000030000,
+    "valid_until_block": 20000002,
+    "legs": [
+      {
+        "weight_bps": 1500,
+        "amount_in": 30000000000,
+        "amount_out": 14662627213365492087,
+        "spot_amount_out": 14955000000000000000,
+        "price_impact_bps": 195,
+        "gas_used": 98000,
+        "hops": [
+          {
+            "pool_id": "sushi-usdc-weth",
+            "venue": "sushiswap_mock",
+            "pool_kind": "constant_product",
+            "token_in": "USDC",
+            "token_out": "WETH",
+            "amount_in": 30000000000,
+            "amount_out": 14662627213365492087,
+            "fee_amount": 90000000,
+            "spot_amount_out": 14955000000000000000,
+            "price_impact_bps": 195,
+            "gas_used": 98000,
+            "ticks_crossed": 0
+          }
+        ]
+      },
+      {
+        "weight_bps": 2500,
+        "amount_in": 50000000000,
+        "amount_out": 24365501086870258724,
+        "spot_amount_out": 24912537499999999999,
+        "price_impact_bps": 219,
+        "gas_used": 187000,
+        "hops": [
+          {
+            "pool_id": "univ2-usdc-dai",
+            "venue": "uniswap_v2_mock",
+            "pool_kind": "constant_product",
+            "token_in": "USDC",
+            "token_out": "DAI",
+            "amount_in": 50000000000,
+            "amount_out": 49480442972489962821598,
+            "fee_amount": 25000000,
+            "spot_amount_out": 49975000000000000000000,
+            "price_impact_bps": 98,
+            "gas_used": 92000,
+            "ticks_crossed": 0
+          },
+          {
+            "pool_id": "univ2-dai-weth",
+            "venue": "uniswap_v2_mock",
+            "pool_kind": "constant_product",
+            "token_in": "DAI",
+            "token_out": "WETH",
+            "amount_in": 49480442972489962821598,
+            "amount_out": 24365501086870258724,
+            "fee_amount": 148441328917469888465,
+            "spot_amount_out": 24666000821786246466,
+            "price_impact_bps": 121,
+            "gas_used": 95000,
+            "ticks_crossed": 0
+          }
+        ]
+      },
+      {
+        "weight_bps": 2500,
+        "amount_in": 50000000000,
+        "amount_out": 24318852598970656389,
+        "spot_amount_out": 24925000000000000000,
+        "price_impact_bps": 243,
+        "gas_used": 95000,
+        "hops": [
+          {
+            "pool_id": "univ2-usdc-weth",
+            "venue": "uniswap_v2_mock",
+            "pool_kind": "constant_product",
+            "token_in": "USDC",
+            "token_out": "WETH",
+            "amount_in": 50000000000,
+            "amount_out": 24318852598970656389,
+            "fee_amount": 150000000,
+            "spot_amount_out": 24925000000000000000,
+            "price_impact_bps": 243,
+            "gas_used": 95000,
+            "ticks_crossed": 0
+          }
+        ]
+      },
+      {
+        "weight_bps": 3500,
+        "amount_in": 70000000000,
+        "amount_out": 34093531087261713139,
+        "spot_amount_out": 34982500000000000000,
+        "price_impact_bps": 254,
+        "gas_used": 125000,
+        "hops": [
+          {
+            "pool_id": "univ3-usdc-weth-500",
+            "venue": "uniswap_v3_mock",
+            "pool_kind": "concentrated_liquidity",
+            "token_in": "USDC",
+            "token_out": "WETH",
+            "amount_in": 70000000000,
+            "amount_out": 34093531087261713139,
+            "fee_amount": 35000000,
+            "spot_amount_out": 34982500000000000000,
+            "price_impact_bps": 254,
+            "gas_used": 125000,
+            "ticks_crossed": 0
+          }
+        ]
+      }
+    ],
+    "diagnostics": {
+      "pools_total": 7,
+      "pools_eligible": 7,
+      "pools_skipped_stale": 0,
+      "pools_skipped_finality": 0,
+      "pools_skipped_depleted": 0,
+      "candidate_paths_discovered": 5,
+      "candidate_paths_quoted": 5,
+      "candidate_paths_failed": 0,
+      "split_plans_evaluated": 208,
+      "events": []
+    },
+    "pool_state_checksum": "dbe9f6bae6e7cfbebe34d2476c1ae4c4e2f9cb97be02e2671fcde821011cc17e"
+  },
+  "execution": {
+    "schema_version": "1.0.0",
+    "execution_id": "ex-c462cc435feef0ba",
+    "quote_id": "qt-aeac7960b23ab0a8",
+    "request_id": "req-ref-001",
+    "executed_at_ms": 1730000000000,
+    "executed_at_block": 20000000,
+    "finality": "finalized",
+    "amount_in": 200000000000,
+    "quoted_gross_out": 97440511986468120339,
+    "realized_gross_out": 97440511986468120339,
+    "min_amount_out": 96953309426535779737,
+    "realized_gas_units": 579500,
+    "realized_gas_cost_out": 11590000000000000,
+    "realized_net_out": 97428921986468120339,
+    "slippage_vs_quote_bps": 0,
+    "pre_state_checksum": "dbe9f6bae6e7cfbebe34d2476c1ae4c4e2f9cb97be02e2671fcde821011cc17e",
+    "post_state_checksum": "8be444bfa4a0e6619435bf181a09fe2f70c713e480653c633b6c2bd8ec3d77ed",
+    "legs": [
+      {
+        "leg_index": 0,
+        "amount_in": 30000000000,
+        "amount_out": 14662627213365492087,
+        "gas_used": 98000,
+        "hops": [
+          {
+            "pool_id": "sushi-usdc-weth",
+            "token_in": "USDC",
+            "token_out": "WETH",
+            "amount_in": 30000000000,
+            "amount_out": 14662627213365492087,
+            "gas_used": 98000,
+            "ticks_crossed": 0
+          }
+        ]
+      },
+      {
+        "leg_index": 1,
+        "amount_in": 50000000000,
+        "amount_out": 24365501086870258724,
+        "gas_used": 187000,
+        "hops": [
+          {
+            "pool_id": "univ2-usdc-dai",
+            "token_in": "USDC",
+            "token_out": "DAI",
+            "amount_in": 50000000000,
+            "amount_out": 49480442972489962821598,
+            "gas_used": 92000,
+            "ticks_crossed": 0
+          },
+          {
+            "pool_id": "univ2-dai-weth",
+            "token_in": "DAI",
+            "token_out": "WETH",
+            "amount_in": 49480442972489962821598,
+            "amount_out": 24365501086870258724,
+            "gas_used": 95000,
+            "ticks_crossed": 0
+          }
+        ]
+      },
+      {
+        "leg_index": 2,
+        "amount_in": 50000000000,
+        "amount_out": 24318852598970656389,
+        "gas_used": 95000,
+        "hops": [
+          {
+            "pool_id": "univ2-usdc-weth",
+            "token_in": "USDC",
+            "token_out": "WETH",
+            "amount_in": 50000000000,
+            "amount_out": 24318852598970656389,
+            "gas_used": 95000,
+            "ticks_crossed": 0
+          }
+        ]
+      },
+      {
+        "leg_index": 3,
+        "amount_in": 70000000000,
+        "amount_out": 34093531087261713139,
+        "gas_used": 125000,
+        "hops": [
+          {
+            "pool_id": "univ3-usdc-weth-500",
+            "token_in": "USDC",
+            "token_out": "WETH",
+            "amount_in": 70000000000,
+            "amount_out": 34093531087261713139,
+            "gas_used": 125000,
+            "ticks_crossed": 0
+          }
+        ]
+      }
+    ]
+  },
+  "oracle_comparison": null
+}

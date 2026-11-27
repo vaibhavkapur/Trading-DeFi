@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "config_name": "default",
+  "precision": {
+    "quote_decimals": 8,
+    "settlement_decimals": 6,
+    "rate_decimals": 10,
+    "rounding_mode": "ROUND_HALF_EVEN"
+  },
+  "policy": {
+    "funding_price_basis": "mark",
+    "require_finalized_collateral": true,
+    "enforce_strict_funding_schedule": true,
+    "enforce_monotonic_timestamps": true,
+    "margin_warning_factor": "1.25",
+    "absorb_bad_debt_via_insurance": true,
+    "reconciliation_tolerance": "0.00000000"
+  },
+  "simulation": {
+    "seed": 42,
+    "sqlite_path": ":memory:"
+  }
+}

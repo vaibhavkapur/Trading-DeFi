@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "reference_minimal_v1",
+  "description": "Small deterministic hand-calculated fixture for USDC baseline oracle verification.",
+  "evaluation_timestamp": "2026-11-27T12:00:00Z",
+  "prices": [
+    {
+      "observation_id": "px_ref_01",
+      "stablecoin": "USDC",
+      "venue": "coinbase_spot",
+      "venue_type": "cex",
+      "price_micro_usd": 998000,
+      "quote_depth_usd_cents": 5000000000,
+      "source_timestamp": "2026-11-27T11:59:50Z",
+      "ingest_timestamp": "2026-11-27T11:59:51Z",
+      "chain_id": "offchain",
+      "finality": "finalized",
+      "block_number": null
+    },
+    {
+      "observation_id": "px_ref_02",
+      "stablecoin": "USDC",
+      "venue": "curve_3pool",
+      "venue_type": "dex",
+      "price_micro_usd": 997000,
+      "quote_depth_usd_cents": 3000000000,
+      "source_timestamp": "2026-11-27T11:59:45Z",
+      "ingest_timestamp": "2026-11-27T11:59:48Z",
+      "chain_id": "ethereum-mainnet",
+      "finality": "finalized",
+      "block_number": 21000000
+    },
+    {
+      "observation_id": "px_ref_03",
+      "stablecoin": "USDC",
+      "venue": "uniswap_v3_usdc_usdt",
+      "venue_type": "dex",
+      "price_micro_usd": 996000,
+      "quote_depth_usd_cents": 2000000000,
+      "source_timestamp": "2026-11-27T11:59:40Z",
+      "ingest_timestamp": "2026-11-27T11:59:43Z",
+      "chain_id": "ethereum-mainnet",
+      "finality": "finalized",
+      "block_number": 21000000
+    },
+    {
+      "observation_id": "px_ref_04",
+      "stablecoin": "USDC",
+      "venue": "chainlink_oracle",
+      "venue_type": "oracle",
+      "price_micro_usd": 998000,
+      "quote_depth_usd_cents": 0,
+      "source_timestamp": "2026-11-27T11:59:55Z",
+      "ingest_timestamp": "2026-11-27T11:59:56Z",
+      "chain_id": "ethereum-mainnet",
+      "finality": "finalized",
+      "block_number": 21000001
+    }
+  ],
+  "pools": [
+    {
+      "observation_id": "pool_ref_01",
+      "stablecoin": "USDC",
+      "venue": "curve_3pool",
+      "pool_id": "0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7",
+      "stablecoin_decimals": 6,
+      "counter_decimals": 6,
+      "stablecoin_reserve_units": 48000000000000,
+      "counter_reserve_units": 32000000000000,
+      "usable_depth_2pct_usd_cents": 6000000000,
+      "source_timestamp": "2026-11-27T11:59:45Z",
+      "chain_id": "ethereum-mainnet",
+      "finality": "finalized",
+      "block_number": 21000000
+    },
+    {
+      "observation_id": "pool_ref_02",
+      "stablecoin": "USDC",
+      "venue": "uniswap_v3_usdc_usdt",
+      "pool_id": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+      "stablecoin_decimals": 6,
+      "counter_decimals": 6,
+      "stablecoin_reserve_units": 24000000000000,
+      "counter_reserve_units": 16000000000000,
+      "usable_depth_2pct_usd_cents": 3600000000,
+      "source_timestamp": "2026-11-27T11:59:40Z",
+      "chain_id": "ethereum-mainnet",
+      "finality": "finalized",
+      "block_number": 21000000
+    }
+  ],
+  "attestations": [
+    {
+      "attestation_id": "att_ref_usdc_20261117",
+      "stablecoin": "USDC",
+      "issuer": "Synthetic Reserve Trust (Mock)",
+      "auditor": "Independent Mock Assurance LLP",
+      "report_timestamp": "2026-11-17T00:00:00Z",
+      "published_timestamp": "2026-11-20T16:00:00Z",
+      "token_decimals": 6,
+      "circulating_supply_units": 40000000000000000,
+      "attested_reserves_usd_cents": 4020000000000,
+      "liquid_reserves_usd_cents": 3600000000000,
+      "scope_note": "Point-in-time synthetic reserve snapshot; not a real-time solvency guarantee."
+    }
+  ]
+}

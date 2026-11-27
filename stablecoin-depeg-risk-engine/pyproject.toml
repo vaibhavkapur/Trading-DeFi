@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=58.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stablecoin-depeg-risk-engine"
+version = "0.1.0"
+description = "Deterministic multi-source stablecoin depeg risk engine with peg deviation, liquidity depth, venue dispersion, redemption/contagion stress testing, evidence-linked alerts, and SQLite replay."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Trading-DeFi Contributors" }
+]
+# Core engine, SQLite persistence, CLI, backtesting, and built-in HTTP dashboard
+# run with Python standard library only so offline/air-gapped validation works cleanly.
+dependencies = []
+
+[project.optional-dependencies]
+polars = [
+    "polars>=1.0.0,<2.0.0",
+]
+api = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn>=0.30.0,<1.0.0",
+]
+dev = [
+    "pytest>=8.0.0,<9.0.0",
+    "httpx>=0.27.0,<1.0.0",
+]
+full = [
+    "polars>=1.0.0,<2.0.0",
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn>=0.30.0,<1.0.0",
+    "pytest>=8.0.0,<9.0.0",
+    "httpx>=0.27.0,<1.0.0",
+]
+
+[project.scripts]
+depeg-risk = "stablecoin_depeg_risk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

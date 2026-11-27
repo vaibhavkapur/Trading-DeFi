@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "invalid-and-boundary-cases-v1",
+  "provenance": "Synthetic negative and boundary test cases for contract validation.",
+  "cases": {
+    "unsupported_schema_version": {
+      "schema_version": "2.0.0",
+      "expected_error": "UnsupportedInputError",
+      "expected_code": "ERR_SCHEMA_VERSION"
+    },
+    "negative_idle_balance": {
+      "portfolio_id": "bad-neg-balance",
+      "idle_units": -1000000,
+      "expected_error": "ValidationError",
+      "expected_code": "ERR_NEGATIVE_AMOUNT"
+    },
+    "missing_oracle": {
+      "market_id": "no-oracle-usdc",
+      "oracle": null,
+      "expected_error": "OracleUnavailableError",
+      "expected_code": "ERR_ORACLE_MISSING"
+    },
+    "stale_oracle": {
+      "market_id": "stale-oracle-usdc",
+      "oracle_timestamp_utc": "2026-04-01T08:00:00Z",
+      "as_of_utc": "2026-04-01T12:00:00Z",
+      "max_staleness_sec": 3600,
+      "expected_error": "OracleUnavailableError",
+      "expected_code": "ERR_ORACLE_STALE"
+    },
+    "unfinalized_block": {
+      "finality": "pending",
+      "require_finalized": true,
+      "expected_error": "UnsupportedInputError",
+      "expected_code": "ERR_FINALITY_INSUFFICIENT"
+    },
+    "infeasible_constraints_caps_too_tight": {
+      "max_protocol_weight_bps": 1000,
+      "max_market_weight_bps": 1000,
+      "min_idle_reserve_bps": 500,
+      "max_idle_reserve_bps": 2000,
+      "description": "Requires at least 80% deployment across only 2 protocols capped at 10% each (max 20% deployable).",
+      "expected_error": "InfeasibleAllocationError",
+      "expected_code": "ERR_INFEASIBLE_CAPACITY"
+    },
+    "infeasible_constraints_idle_bounds_inverted": {
+      "min_idle_reserve_bps": 6000,
+      "max_idle_reserve_bps": 4000,
+      "expected_error": "InfeasibleAllocationError",
+      "expected_code": "ERR_INFEASIBLE_BOUNDS"
+    }
+  }
+}

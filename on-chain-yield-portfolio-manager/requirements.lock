@@ -1,0 +1,7 @@
+# Dependency lock file for on-chain-yield-portfolio-manager (v0.1.0)
+# Core runtime uses Python >=3.9 standard library only (zero required third-party runtime dependencies).
+# See docs/adr/0002-zero-dependency-core-and-optional-polars.md for rationale.
+#
+# Optional extras (not required for core engine, CLI, or unittest suite):
+#   polars==1.12.0   # Optional tabular export adapter (MIT license)
+#   pytest==8.3.3    # Optional test runner alternative to stdlib unittest (MIT license)

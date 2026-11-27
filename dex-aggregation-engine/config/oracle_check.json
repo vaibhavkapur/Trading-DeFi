@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "max_hops": 3,
+  "max_candidate_paths": 32,
+  "max_splits": 3,
+  "split_granularity": 10,
+  "max_staleness_ms": 15000,
+  "max_block_lag": 3,
+  "min_finality": "latest",
+  "allow_partial_fill": false,
+  "quote_ttl_ms": 30000,
+  "quote_ttl_blocks": 2,
+  "seed": 42
+}

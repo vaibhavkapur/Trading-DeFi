@@ -1,0 +1,67 @@
+{
+  "description": "Zero-fee price excursion and return to P0 verifying zero fees, exact IL during excursion, and zero net P&L on return.",
+  "fixture_sha256": "0bee5a39068d450f3f74e775ecff35dba90cb08d82fc865274d3f803c26599a7",
+  "initial_position": {
+    "amount0": "10000000000000000000",
+    "amount1": "20000000000",
+    "tick_lower": -201540,
+    "tick_upper": -199140
+  },
+  "metadata": {
+    "provenance": "Deterministic zero-fee integration fixture"
+  },
+  "pool": {
+    "background_liquidity": "1000000000000000",
+    "chain_id": 1,
+    "fee_pips": 0,
+    "initial_sqrt_price_x96": "3543191142285914205922034",
+    "pool_id": "weth-usdc-zero-fee",
+    "require_finalized": true,
+    "tick_spacing": 60,
+    "token0": {
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "decimals": 18,
+      "symbol": "WETH"
+    },
+    "token1": {
+      "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "decimals": 6,
+      "symbol": "USDC"
+    },
+    "venue": "uniswap_v3_sim"
+  },
+  "scenario_id": "zero-fee-and-no-price-change-v1",
+  "schema_version": "1.0.0",
+  "swaps": [
+    {
+      "amount_in": "1000000000000000000000000",
+      "block_number": 18500300,
+      "event_id": "path-0001",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "3407732121289077999980011",
+      "timestamp_s": 1700003600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "1000000000000000000000000",
+      "block_number": 18500600,
+      "event_id": "path-0002",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "3673658766282105799448571",
+      "timestamp_s": 1700007200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "1000000000000000000000000",
+      "block_number": 18500900,
+      "event_id": "path-0003",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "3543191142285914205922034",
+      "timestamp_s": 1700010800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    }
+  ]
+}

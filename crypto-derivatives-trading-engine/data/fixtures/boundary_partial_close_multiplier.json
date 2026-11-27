@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "boundary_partial_close_multiplier",
+  "description": "Boundary scenario exercising fractional (0.1) and large (10) contract multipliers, weighted entry price averaging, partial closes preserving entry price, position flips, and full reconciliation.",
+  "contracts": [
+    {
+      "symbol": "MINI-ETH-PERP",
+      "contract_type": "linear_perpetual",
+      "base_asset": "ETH",
+      "quote_asset": "USD",
+      "settlement_asset": "USDC",
+      "settlement_decimals": 6,
+      "contract_multiplier": "0.1",
+      "tick_size": "0.01",
+      "lot_size": "1",
+      "initial_margin_rate": "0.10",
+      "maintenance_margin_rate": "0.05",
+      "maker_fee_rate": "0.0002",
+      "taker_fee_rate": "0.0005",
+      "liquidation_fee_rate": "0.005",
+      "funding_interval_ms": 28800000,
+      "max_funding_rate": "0.0075"
+    },
+    {
+      "symbol": "MEGA-SOL-PERP",
+      "contract_type": "linear_perpetual",
+      "base_asset": "SOL",
+      "quote_asset": "USD",
+      "settlement_asset": "USDC",
+      "settlement_decimals": 6,
+      "contract_multiplier": "10",
+      "tick_size": "0.01",
+      "lot_size": "1",
+      "initial_margin_rate": "0.20",
+      "maintenance_margin_rate": "0.10",
+      "maker_fee_rate": "0.0002",
+      "taker_fee_rate": "0.0005",
+      "liquidation_fee_rate": "0.005",
+      "funding_interval_ms": 28800000,
+      "max_funding_rate": "0.0075"
+    }
+  ],
+  "events": [
+    {
+      "event_type": "collateral_transfer",
+      "event_id": "bnd-dep-mm",
+      "timestamp_ms": 1704067200000,
+      "account_id": "acct_mm",
+      "direction": "DEPOSIT",
+      "asset": "USDC",
+      "raw_units": 10000000000,
+      "decimals": 6,
+      "finality": "FINALIZED",
+      "chain_id": "sim-chain-1",
+      "block_number": 3000,
+      "tx_hash": "0xbndmm001"
+    },
+    {
+      "event_type": "price_tick",
+      "event_id": "bnd-tick-eth-1",
+      "timestamp_ms": 1704067201000,
+      "symbol": "MINI-ETH-PERP",
+      "mark_price": "3000.00",
+      "index_price": "3000.00"
+    },
+    {
+      "event_type": "price_tick",
+      "event_id": "bnd-tick-sol-1",
+      "timestamp_ms": 1704067201000,
+      "symbol": "MEGA-SOL-PERP",
+      "mark_price": "100.00",
+      "index_price": "100.00"
+    },
+    {
+      "event_type": "trade_fill",
+      "event_id": "bnd-eth-open",
+      "timestamp_ms": 1704067202000,
+      "account_id": "acct_mm",
+      "symbol": "MINI-ETH-PERP",
+      "side": "BUY",
+      "quantity": "50",
+      "price": "3000.00",
+      "is_maker": false
+    },
+    {
+      "event_type": "price_tick",
+      "event_id": "bnd-tick-eth-2",
+      "timestamp_ms": 1704067203000,
+      "symbol": "MINI-ETH-PERP",
+      "mark_price": "3200.00",
+      "index_price": "3200.00"
+    },
+    {
+      "event_type": "trade_fill",
+      "event_id": "bnd-eth-add",
+      "timestamp_ms": 1704067204000,
+      "account_id": "acct_mm",
+      "symbol": "MINI-ETH-PERP",
+      "side": "BUY",
+      "quantity": "30",
+      "price": "3200.00",
+      "is_maker": false
+    },
+    {
+      "event_type": "price_tick",
+      "event_id": "bnd-tick-eth-3",
+      "timestamp_ms": 1704067205000,
+      "symbol": "MINI-ETH-PERP",
+      "mark_price": "3400.00",
+      "index_price": "3400.00"
+    },
+    {
+      "event_type": "trade_fill",
+      "event_id": "bnd-eth-partial-close",
+      "timestamp_ms": 1704067206000,
+      "account_id": "acct_mm",
+      "symbol": "MINI-ETH-PERP",
+      "side": "SELL",
+      "quantity": "20",
+      "price": "3400.00",
+      "is_maker": true
+    },
+    {
+      "event_type": "trade_fill",
+      "event_id": "bnd-sol-open-short",
+      "timestamp_ms": 1704067207000,
+      "account_id": "acct_mm",
+      "symbol": "MEGA-SOL-PERP",
+      "side": "SELL",
+      "quantity": "5",
+      "price": "100.00",
+      "is_maker": false
+    },
+    {
+      "event_type": "price_tick",
+      "event_id": "bnd-tick-sol-2",
+      "timestamp_ms": 1704067208000,
+      "symbol": "MEGA-SOL-PERP",
+      "mark_price": "90.00",
+      "index_price": "90.00"
+    },
+    {
+      "event_type": "trade_fill",
+      "event_id": "bnd-sol-partial-close",
+      "timestamp_ms": 1704067209000,
+      "account_id": "acct_mm",
+      "symbol": "MEGA-SOL-PERP",
+      "side": "BUY",
+      "quantity": "2",
+      "price": "90.00",
+      "is_maker": true
+    }
+  ],
+  "expected": {
+    "acct_mm": {
+      "mini_eth_size": "60",
+      "mini_eth_entry_price": "3075.00000000",
+      "mini_eth_realized_pnl": "650.00000000",
+      "mini_eth_unrealized_pnl": "1950.00000000",
+      "mega_sol_size": "-3",
+      "mega_sol_entry_price": "100.00000000",
+      "mega_sol_realized_pnl": "200.00000000",
+      "mega_sol_unrealized_pnl": "300.00000000",
+      "wallet_balance": "10833.48000000",
+      "equity": "13083.48000000"
+    }
+  }
+}

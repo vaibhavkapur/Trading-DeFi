@@ -1,0 +1,40 @@
+{
+  "runtime_metadata": {
+    "package_name": "on-chain-yield-portfolio-manager",
+    "package_version": "0.1.0",
+    "schema_version": "1.0.0",
+    "python_version": "3.9.6",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "polars_available": false,
+    "seed": 20260401,
+    "config_id": "default-balanced-v1",
+    "config_digest": "88e8f9f61d3fbea0c45a5d89761448873160566c7922ffa5217ad4b0783976c5"
+  },
+  "normalized_markets_count": 3,
+  "markets": [
+    {
+      "market_id": "aave-v3-raw-usdc",
+      "protocol_id": "aave-v3",
+      "supply_apr_bps": 540,
+      "utilization_bps": 7800,
+      "entry_gas_units_quote": 14401441,
+      "finality": "finalized"
+    },
+    {
+      "market_id": "comp-v3-raw-usdc",
+      "protocol_id": "compound-v3",
+      "supply_apr_bps": 485,
+      "utilization_bps": 7400,
+      "entry_gas_units_quote": 12801281,
+      "finality": "finalized"
+    },
+    {
+      "market_id": "vault-raw-usdc",
+      "protocol_id": "morpho-blue",
+      "supply_apr_bps": 720,
+      "utilization_bps": 8400,
+      "entry_gas_units_quote": 19201921,
+      "finality": "finalized"
+    }
+  ]
+}

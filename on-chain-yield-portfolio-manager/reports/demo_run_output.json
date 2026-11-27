@@ -1,0 +1,843 @@
+{
+  "run_id": "run-6e565e46f9143d80",
+  "runtime_metadata": {
+    "package_name": "on-chain-yield-portfolio-manager",
+    "package_version": "0.1.0",
+    "schema_version": "1.0.0",
+    "python_version": "3.9.6",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "polars_available": false,
+    "seed": 20260401,
+    "config_id": "default-balanced-v1",
+    "config_digest": "88e8f9f61d3fbea0c45a5d89761448873160566c7922ffa5217ad4b0783976c5"
+  },
+  "allocation_plan": {
+    "schema_version": "1.0.0",
+    "portfolio_id": "paper-treasury-1m-usdc",
+    "base_asset": {
+      "symbol": "USDC",
+      "decimals": 6,
+      "contract_address": "0x0000000000000000000000000000000000000001"
+    },
+    "as_of_utc": "2026-04-01T12:00:00Z",
+    "horizon_days": 30,
+    "compounding_periods_per_year": 365,
+    "total_portfolio_units": 1000000000000,
+    "current_idle_units": 250000000000,
+    "target_idle_units": 100000000000,
+    "deployed_units": 900000000000,
+    "idle_weight_bps": 1000,
+    "rounding_residual_units": 0,
+    "conservation_delta_units": 0,
+    "total_gross_yield_units": 4963698628,
+    "total_protocol_fee_units": 533684934,
+    "total_gas_cost_units": 91000000,
+    "total_net_yield_units": 4339013694,
+    "portfolio_gross_apy_bps": 604,
+    "portfolio_net_apy_bps": 528,
+    "portfolio_risk_adjusted_apy_bps": 460,
+    "entries": [
+      {
+        "market_id": "aave-v3-eth-usdc",
+        "protocol_id": "aave-v3",
+        "current_units": 351250000000,
+        "target_units": 116666666667,
+        "delta_units": -234583333333,
+        "weight_bps": 1166,
+        "pool_share_bps": 27,
+        "gross_yield_units": 541780821,
+        "protocol_fee_units": 54178083,
+        "gas_cost_units": 22000000,
+        "net_yield_units": 465602738,
+        "net_apy_bps": 486,
+        "risk_adjusted_net_apy_bps": 441,
+        "binding_constraints": [
+          "MAX_PROTOCOL_WEIGHT"
+        ],
+        "eligible": true,
+        "exclusion_reason": null
+      },
+      {
+        "market_id": "aave-v3-prime-usdc",
+        "protocol_id": "aave-v3",
+        "current_units": 0,
+        "target_units": 333333333333,
+        "delta_units": 333333333333,
+        "weight_bps": 3333,
+        "pool_share_bps": 1000,
+        "gross_yield_units": 1684931506,
+        "protocol_fee_units": 168493151,
+        "gas_cost_units": 19000000,
+        "net_yield_units": 1497438355,
+        "net_apy_bps": 547,
+        "risk_adjusted_net_apy_bps": 487,
+        "binding_constraints": [
+          "MAX_POOL_SHARE"
+        ],
+        "eligible": true,
+        "exclusion_reason": null
+      },
+      {
+        "market_id": "comp-v3-eth-usdc",
+        "protocol_id": "compound-v3",
+        "current_units": 250750000000,
+        "target_units": 100000000000,
+        "delta_units": -150750000000,
+        "weight_bps": 1000,
+        "pool_share_bps": 32,
+        "gross_yield_units": 435616438,
+        "protocol_fee_units": 34849316,
+        "gas_cost_units": 20000000,
+        "net_yield_units": 380767122,
+        "net_apy_bps": 463,
+        "risk_adjusted_net_apy_bps": 413,
+        "binding_constraints": [
+          "MIN_IDLE_RESERVE"
+        ],
+        "eligible": true,
+        "exclusion_reason": null
+      },
+      {
+        "market_id": "euler-frontier-usdc",
+        "protocol_id": "euler-v2",
+        "current_units": 0,
+        "target_units": 0,
+        "delta_units": 0,
+        "weight_bps": 0,
+        "pool_share_bps": 0,
+        "gross_yield_units": 0,
+        "protocol_fee_units": 0,
+        "gas_cost_units": 0,
+        "net_yield_units": 0,
+        "net_apy_bps": 0,
+        "risk_adjusted_net_apy_bps": 0,
+        "binding_constraints": [],
+        "eligible": false,
+        "exclusion_reason": "MARKET_PAUSED"
+      },
+      {
+        "market_id": "morpho-steakhouse-usdc",
+        "protocol_id": "morpho-blue",
+        "current_units": 148000000000,
+        "target_units": 350000000000,
+        "delta_units": 202000000000,
+        "weight_bps": 3500,
+        "pool_share_bps": 403,
+        "gross_yield_units": 2301369863,
+        "protocol_fee_units": 276164384,
+        "gas_cost_units": 30000000,
+        "net_yield_units": 1995205479,
+        "net_apy_bps": 694,
+        "risk_adjusted_net_apy_bps": 584,
+        "binding_constraints": [
+          "MAX_MARKET_WEIGHT"
+        ],
+        "eligible": true,
+        "exclusion_reason": null
+      },
+      {
+        "market_id": "spark-eth-usdc",
+        "protocol_id": "spark-lend",
+        "current_units": 0,
+        "target_units": 0,
+        "delta_units": 0,
+        "weight_bps": 0,
+        "pool_share_bps": 0,
+        "gross_yield_units": 0,
+        "protocol_fee_units": 0,
+        "gas_cost_units": 0,
+        "net_yield_units": 0,
+        "net_apy_bps": 0,
+        "risk_adjusted_net_apy_bps": 0,
+        "binding_constraints": [],
+        "eligible": true,
+        "exclusion_reason": null
+      }
+    ],
+    "protocol_weights_bps": {
+      "aave-v3": 4500,
+      "compound-v3": 1000,
+      "morpho-blue": 3500
+    },
+    "diagnostics": {
+      "total_markets_evaluated": 6,
+      "eligible_markets": 5,
+      "excluded_markets": {
+        "euler-frontier-usdc": "MARKET_PAUSED"
+      },
+      "min_deployable_units": 500000000000,
+      "max_deployable_units": 900000000000,
+      "min_idle_units": 100000000000,
+      "max_idle_units": 500000000000,
+      "conservation_verified": true,
+      "post_condition_constraints_verified": true
+    }
+  },
+  "stress_reports": [
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "rate-shock-downside",
+      "scenario_name": "Rate Shock (-250 bps across pools, utilization +1200 bps)",
+      "portfolio_id": "paper-treasury-1m-usdc",
+      "as_of_utc": "2026-04-01T12:00:00Z",
+      "total_portfolio_units": 1000000000000,
+      "requested_redemption_units": 350000000000,
+      "redeemed_from_idle_units": 100000000000,
+      "redeemed_from_markets_gross_units": 250000000000,
+      "redeemed_from_markets_net_units": 249852500000,
+      "total_net_redeemed_units": 349852500000,
+      "total_exit_fee_units": 0,
+      "total_gas_cost_units": 147500000,
+      "total_principal_loss_units": 0,
+      "total_unredeemable_units": 73750000000,
+      "redemption_shortfall_units": 147500000,
+      "liquidity_coverage_bps": 9995,
+      "unredeemable_share_bps": 737,
+      "stressed_portfolio_net_apy_bps": 1589,
+      "market_results": [
+        {
+          "market_id": "aave-v3-eth-usdc",
+          "protocol_id": "aave-v3",
+          "position_units": 116666666667,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 116666666667,
+          "requested_units": 116666666667,
+          "gross_redeemed_units": 116666666667,
+          "exit_fee_units": 0,
+          "gas_cost_units": 50000000,
+          "net_redeemed_units": 116616666667,
+          "unredeemable_units": 0,
+          "stressed_available_liquidity_units": 2925000000000,
+          "stressed_supply_apr_bps": 2120,
+          "stressed_utilization_bps": 9000,
+          "reason_codes": []
+        },
+        {
+          "market_id": "aave-v3-prime-usdc",
+          "protocol_id": "aave-v3",
+          "position_units": 333333333333,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 333333333333,
+          "requested_units": 33333333333,
+          "gross_redeemed_units": 33333333333,
+          "exit_fee_units": 0,
+          "gas_cost_units": 52500000,
+          "net_redeemed_units": 33280833333,
+          "unredeemable_units": 0,
+          "stressed_available_liquidity_units": 351000000000,
+          "stressed_supply_apr_bps": 365,
+          "stressed_utilization_bps": 8200,
+          "reason_codes": []
+        },
+        {
+          "market_id": "comp-v3-eth-usdc",
+          "protocol_id": "compound-v3",
+          "position_units": 100000000000,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 100000000000,
+          "requested_units": 100000000000,
+          "gross_redeemed_units": 100000000000,
+          "exit_fee_units": 0,
+          "gas_cost_units": 45000000,
+          "net_redeemed_units": 99955000000,
+          "unredeemable_units": 0,
+          "stressed_available_liquidity_units": 3328000000000,
+          "stressed_supply_apr_bps": 303,
+          "stressed_utilization_bps": 8400,
+          "reason_codes": []
+        },
+        {
+          "market_id": "morpho-steakhouse-usdc",
+          "protocol_id": "morpho-blue",
+          "position_units": 350000000000,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 350000000000,
+          "requested_units": 0,
+          "gross_redeemed_units": 0,
+          "exit_fee_units": 0,
+          "gas_cost_units": 0,
+          "net_redeemed_units": 0,
+          "unredeemable_units": 73750000000,
+          "stressed_available_liquidity_units": 276250000000,
+          "stressed_supply_apr_bps": 3887,
+          "stressed_utilization_bps": 9500,
+          "reason_codes": [
+            "LIQUIDITY_EXHAUSTED"
+          ]
+        }
+      ],
+      "diagnostics": {
+        "redemption_demand_bps": 3500,
+        "gas_multiplier_bps": 25000,
+        "markets_with_unredeemable_balances": [
+          "morpho-steakhouse-usdc"
+        ],
+        "paused_markets_hit": [],
+        "oracle_missing_markets_hit": [],
+        "markets_evaluated": 6
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "paused-withdrawal-liquidity-run",
+      "scenario_name": "Paused Withdrawal + 60% Redemption Run",
+      "portfolio_id": "paper-treasury-1m-usdc",
+      "as_of_utc": "2026-04-01T12:00:00Z",
+      "total_portfolio_units": 1000000000000,
+      "requested_redemption_units": 600000000000,
+      "redeemed_from_idle_units": 100000000000,
+      "redeemed_from_markets_gross_units": 398733333333,
+      "redeemed_from_markets_net_units": 398497333333,
+      "total_net_redeemed_units": 498497333333,
+      "total_exit_fee_units": 0,
+      "total_gas_cost_units": 236000000,
+      "total_principal_loss_units": 0,
+      "total_unredeemable_units": 501266666667,
+      "redemption_shortfall_units": 101502666667,
+      "liquidity_coverage_bps": 8308,
+      "unredeemable_share_bps": 5012,
+      "stressed_portfolio_net_apy_bps": 1284,
+      "market_results": [
+        {
+          "market_id": "aave-v3-eth-usdc",
+          "protocol_id": "aave-v3",
+          "position_units": 116666666667,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 116666666667,
+          "requested_units": 116666666667,
+          "gross_redeemed_units": 27000000000,
+          "exit_fee_units": 0,
+          "gas_cost_units": 80000000,
+          "net_redeemed_units": 26920000000,
+          "unredeemable_units": 89666666667,
+          "stressed_available_liquidity_units": 27000000000,
+          "stressed_supply_apr_bps": 5083,
+          "stressed_utilization_bps": 9700,
+          "reason_codes": [
+            "LIQUIDITY_EXHAUSTED"
+          ]
+        },
+        {
+          "market_id": "aave-v3-prime-usdc",
+          "protocol_id": "aave-v3",
+          "position_units": 333333333333,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 333333333333,
+          "requested_units": 333333333333,
+          "gross_redeemed_units": 333333333333,
+          "exit_fee_units": 0,
+          "gas_cost_units": 84000000,
+          "net_redeemed_units": 333249333333,
+          "unredeemable_units": 0,
+          "stressed_available_liquidity_units": 540000000000,
+          "stressed_supply_apr_bps": 515,
+          "stressed_utilization_bps": 8200,
+          "reason_codes": []
+        },
+        {
+          "market_id": "comp-v3-eth-usdc",
+          "protocol_id": "compound-v3",
+          "position_units": 100000000000,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 100000000000,
+          "requested_units": 100000000000,
+          "gross_redeemed_units": 38400000000,
+          "exit_fee_units": 0,
+          "gas_cost_units": 72000000,
+          "net_redeemed_units": 38328000000,
+          "unredeemable_units": 61600000000,
+          "stressed_available_liquidity_units": 38400000000,
+          "stressed_supply_apr_bps": 4063,
+          "stressed_utilization_bps": 9600,
+          "reason_codes": [
+            "LIQUIDITY_EXHAUSTED"
+          ]
+        },
+        {
+          "market_id": "morpho-steakhouse-usdc",
+          "protocol_id": "morpho-blue",
+          "position_units": 350000000000,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 350000000000,
+          "requested_units": 101266666667,
+          "gross_redeemed_units": 0,
+          "exit_fee_units": 0,
+          "gas_cost_units": 0,
+          "net_redeemed_units": 0,
+          "unredeemable_units": 350000000000,
+          "stressed_available_liquidity_units": 1360000000000,
+          "stressed_supply_apr_bps": 620,
+          "stressed_utilization_bps": 8400,
+          "reason_codes": [
+            "PAUSED"
+          ]
+        }
+      ],
+      "diagnostics": {
+        "redemption_demand_bps": 6000,
+        "gas_multiplier_bps": 40000,
+        "markets_with_unredeemable_balances": [
+          "aave-v3-eth-usdc",
+          "comp-v3-eth-usdc",
+          "morpho-steakhouse-usdc"
+        ],
+        "paused_markets_hit": [
+          "morpho-steakhouse-usdc"
+        ],
+        "oracle_missing_markets_hit": [],
+        "markets_evaluated": 6
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "missing-oracle-freeze",
+      "scenario_name": "Missing Oracle Feed on Compound v3",
+      "portfolio_id": "paper-treasury-1m-usdc",
+      "as_of_utc": "2026-04-01T12:00:00Z",
+      "total_portfolio_units": 1000000000000,
+      "requested_redemption_units": 500000000000,
+      "redeemed_from_idle_units": 100000000000,
+      "redeemed_from_markets_gross_units": 400000000000,
+      "redeemed_from_markets_net_units": 399918000000,
+      "total_net_redeemed_units": 499918000000,
+      "total_exit_fee_units": 0,
+      "total_gas_cost_units": 82000000,
+      "total_principal_loss_units": 0,
+      "total_unredeemable_units": 167666666667,
+      "redemption_shortfall_units": 82000000,
+      "liquidity_coverage_bps": 9998,
+      "unredeemable_share_bps": 1676,
+      "stressed_portfolio_net_apy_bps": 490,
+      "market_results": [
+        {
+          "market_id": "aave-v3-eth-usdc",
+          "protocol_id": "aave-v3",
+          "position_units": 116666666667,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 116666666667,
+          "requested_units": 116666666667,
+          "gross_redeemed_units": 99000000000,
+          "exit_fee_units": 0,
+          "gas_cost_units": 40000000,
+          "net_redeemed_units": 98960000000,
+          "unredeemable_units": 17666666667,
+          "stressed_available_liquidity_units": 99000000000,
+          "stressed_supply_apr_bps": 540,
+          "stressed_utilization_bps": 7800,
+          "reason_codes": [
+            "LIQUIDITY_EXHAUSTED"
+          ]
+        },
+        {
+          "market_id": "aave-v3-prime-usdc",
+          "protocol_id": "aave-v3",
+          "position_units": 333333333333,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 333333333333,
+          "requested_units": 301000000000,
+          "gross_redeemed_units": 301000000000,
+          "exit_fee_units": 0,
+          "gas_cost_units": 42000000,
+          "net_redeemed_units": 300958000000,
+          "unredeemable_units": 0,
+          "stressed_available_liquidity_units": 540000000000,
+          "stressed_supply_apr_bps": 615,
+          "stressed_utilization_bps": 8200,
+          "reason_codes": []
+        },
+        {
+          "market_id": "comp-v3-eth-usdc",
+          "protocol_id": "compound-v3",
+          "position_units": 100000000000,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 100000000000,
+          "requested_units": 0,
+          "gross_redeemed_units": 0,
+          "exit_fee_units": 0,
+          "gas_cost_units": 0,
+          "net_redeemed_units": 0,
+          "unredeemable_units": 100000000000,
+          "stressed_available_liquidity_units": 8320000000000,
+          "stressed_supply_apr_bps": 485,
+          "stressed_utilization_bps": 7400,
+          "reason_codes": [
+            "ORACLE_MISSING"
+          ]
+        },
+        {
+          "market_id": "morpho-steakhouse-usdc",
+          "protocol_id": "morpho-blue",
+          "position_units": 350000000000,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 350000000000,
+          "requested_units": 0,
+          "gross_redeemed_units": 0,
+          "exit_fee_units": 0,
+          "gas_cost_units": 0,
+          "net_redeemed_units": 0,
+          "unredeemable_units": 50000000000,
+          "stressed_available_liquidity_units": 1360000000000,
+          "stressed_supply_apr_bps": 720,
+          "stressed_utilization_bps": 8400,
+          "reason_codes": [
+            "TX_CAP"
+          ]
+        }
+      ],
+      "diagnostics": {
+        "redemption_demand_bps": 5000,
+        "gas_multiplier_bps": 20000,
+        "markets_with_unredeemable_balances": [
+          "aave-v3-eth-usdc",
+          "comp-v3-eth-usdc",
+          "morpho-steakhouse-usdc"
+        ],
+        "paused_markets_hit": [],
+        "oracle_missing_markets_hit": [
+          "comp-v3-eth-usdc"
+        ],
+        "markets_evaluated": 6
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "scenario_id": "severe-protocol-tail-event",
+      "scenario_name": "Severe Tail Event (Pause + Oracle Outage + 2% Bad Debt)",
+      "portfolio_id": "paper-treasury-1m-usdc",
+      "as_of_utc": "2026-04-01T12:00:00Z",
+      "total_portfolio_units": 1000000000000,
+      "requested_redemption_units": 750000000000,
+      "redeemed_from_idle_units": 100000000000,
+      "redeemed_from_markets_gross_units": 216666666667,
+      "redeemed_from_markets_net_units": 216476666667,
+      "total_net_redeemed_units": 316476666667,
+      "total_exit_fee_units": 0,
+      "total_gas_cost_units": 190000000,
+      "total_principal_loss_units": 7000000000,
+      "total_unredeemable_units": 676333333333,
+      "redemption_shortfall_units": 433523333333,
+      "liquidity_coverage_bps": 4219,
+      "unredeemable_share_bps": 6763,
+      "stressed_portfolio_net_apy_bps": 1701,
+      "market_results": [
+        {
+          "market_id": "aave-v3-eth-usdc",
+          "protocol_id": "aave-v3",
+          "position_units": 116666666667,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 116666666667,
+          "requested_units": 116666666667,
+          "gross_redeemed_units": 116666666667,
+          "exit_fee_units": 0,
+          "gas_cost_units": 100000000,
+          "net_redeemed_units": 116566666667,
+          "unredeemable_units": 0,
+          "stressed_available_liquidity_units": 126000000000,
+          "stressed_supply_apr_bps": 3228,
+          "stressed_utilization_bps": 9300,
+          "reason_codes": []
+        },
+        {
+          "market_id": "aave-v3-prime-usdc",
+          "protocol_id": "aave-v3",
+          "position_units": 333333333333,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 333333333333,
+          "requested_units": 333333333333,
+          "gross_redeemed_units": 0,
+          "exit_fee_units": 0,
+          "gas_cost_units": 0,
+          "net_redeemed_units": 0,
+          "unredeemable_units": 333333333333,
+          "stressed_available_liquidity_units": 3600000000,
+          "stressed_supply_apr_bps": 4983,
+          "stressed_utilization_bps": 9700,
+          "reason_codes": [
+            "ORACLE_MISSING"
+          ]
+        },
+        {
+          "market_id": "comp-v3-eth-usdc",
+          "protocol_id": "compound-v3",
+          "position_units": 100000000000,
+          "principal_loss_units": 0,
+          "post_loss_position_units": 100000000000,
+          "requested_units": 100000000000,
+          "gross_redeemed_units": 100000000000,
+          "exit_fee_units": 0,
+          "gas_cost_units": 90000000,
+          "net_redeemed_units": 99910000000,
+          "unredeemable_units": 0,
+          "stressed_available_liquidity_units": 140800000000,
+          "stressed_supply_apr_bps": 1476,
+          "stressed_utilization_bps": 8900,
+          "reason_codes": []
+        },
+        {
+          "market_id": "morpho-steakhouse-usdc",
+          "protocol_id": "morpho-blue",
+          "position_units": 350000000000,
+          "principal_loss_units": 7000000000,
+          "post_loss_position_units": 343000000000,
+          "requested_units": 343000000000,
+          "gross_redeemed_units": 0,
+          "exit_fee_units": 0,
+          "gas_cost_units": 0,
+          "net_redeemed_units": 0,
+          "unredeemable_units": 343000000000,
+          "stressed_available_liquidity_units": 3400000000,
+          "stressed_supply_apr_bps": 6783,
+          "stressed_utilization_bps": 9900,
+          "reason_codes": [
+            "PAUSED",
+            "PRINCIPAL_LOSS_HAIRCUT"
+          ]
+        }
+      ],
+      "diagnostics": {
+        "redemption_demand_bps": 7500,
+        "gas_multiplier_bps": 50000,
+        "markets_with_unredeemable_balances": [
+          "aave-v3-prime-usdc",
+          "morpho-steakhouse-usdc"
+        ],
+        "paused_markets_hit": [
+          "morpho-steakhouse-usdc"
+        ],
+        "oracle_missing_markets_hit": [
+          "aave-v3-prime-usdc"
+        ],
+        "markets_evaluated": 6
+      }
+    }
+  ],
+  "proposal": {
+    "schema_version": "1.0.0",
+    "proposal_id": "prop-814e17e3913e6405",
+    "status": "PENDING_APPROVAL",
+    "execution_mode": "PAPER_ONLY",
+    "live_execution_disabled": true,
+    "approval_required": true,
+    "approver_signoffs_required": 2,
+    "created_at_utc": "2026-04-01T12:00:00Z",
+    "portfolio_id": "paper-treasury-1m-usdc",
+    "config_id": "default-balanced-v1",
+    "input_digest": "a8309b543e85da60175a731e8ef29d3a705c791a080ed9db1a6bf2f5ceb62363",
+    "config_digest": "88e8f9f61d3fbea0c45a5d89761448873160566c7922ffa5217ad4b0783976c5",
+    "chain_contexts": [
+      {
+        "chain_id": 1,
+        "chain_name": "ethereum-sim",
+        "block_number": 21005400,
+        "block_timestamp_utc": "2026-04-01T11:58:00Z",
+        "finality": "finalized"
+      }
+    ],
+    "actions": [
+      {
+        "sequence": 1,
+        "action_type": "WITHDRAW",
+        "market_id": "aave-v3-eth-usdc",
+        "protocol_id": "aave-v3",
+        "asset_symbol": "USDC",
+        "amount_units": 234583333333,
+        "estimated_gas_units_quote": 22000000,
+        "max_exit_fee_bps": 0,
+        "rationale": "Reduce exposure from 351250000000 to 116666666667 base units (reason: MAX_PROTOCOL_WEIGHT)"
+      },
+      {
+        "sequence": 2,
+        "action_type": "WITHDRAW",
+        "market_id": "comp-v3-eth-usdc",
+        "protocol_id": "compound-v3",
+        "asset_symbol": "USDC",
+        "amount_units": 150750000000,
+        "estimated_gas_units_quote": 20000000,
+        "max_exit_fee_bps": 0,
+        "rationale": "Reduce exposure from 250750000000 to 100000000000 base units (reason: MIN_IDLE_RESERVE)"
+      },
+      {
+        "sequence": 3,
+        "action_type": "DEPOSIT",
+        "market_id": "aave-v3-prime-usdc",
+        "protocol_id": "aave-v3",
+        "asset_symbol": "USDC",
+        "amount_units": 333333333333,
+        "estimated_gas_units_quote": 19000000,
+        "max_exit_fee_bps": 0,
+        "rationale": "Increase exposure from 0 to 333333333333 base units (expected net APY 547 bps, risk-adj 487 bps)"
+      },
+      {
+        "sequence": 4,
+        "action_type": "DEPOSIT",
+        "market_id": "morpho-steakhouse-usdc",
+        "protocol_id": "morpho-blue",
+        "asset_symbol": "USDC",
+        "amount_units": 202000000000,
+        "estimated_gas_units_quote": 30000000,
+        "max_exit_fee_bps": 5,
+        "rationale": "Increase exposure from 148000000000 to 350000000000 base units (expected net APY 694 bps, risk-adj 584 bps)"
+      }
+    ],
+    "allocation_summary": {
+      "total_portfolio_units": 1000000000000,
+      "deployed_units": 900000000000,
+      "target_idle_units": 100000000000,
+      "idle_weight_bps": 1000,
+      "total_gross_yield_units": 4963698628,
+      "total_protocol_fee_units": 533684934,
+      "total_gas_cost_units": 91000000,
+      "total_net_yield_units": 4339013694,
+      "portfolio_gross_apy_bps": 604,
+      "portfolio_net_apy_bps": 528,
+      "portfolio_risk_adjusted_apy_bps": 460,
+      "protocol_weights_bps": {
+        "aave-v3": 4500,
+        "compound-v3": 1000,
+        "morpho-blue": 3500
+      }
+    },
+    "stress_summaries": [
+      {
+        "scenario_id": "rate-shock-downside",
+        "scenario_name": "Rate Shock (-250 bps across pools, utilization +1200 bps)",
+        "requested_redemption_units": 350000000000,
+        "total_net_redeemed_units": 349852500000,
+        "total_unredeemable_units": 73750000000,
+        "redemption_shortfall_units": 147500000,
+        "liquidity_coverage_bps": 9995,
+        "unredeemable_share_bps": 737,
+        "stressed_portfolio_net_apy_bps": 1589
+      },
+      {
+        "scenario_id": "paused-withdrawal-liquidity-run",
+        "scenario_name": "Paused Withdrawal + 60% Redemption Run",
+        "requested_redemption_units": 600000000000,
+        "total_net_redeemed_units": 498497333333,
+        "total_unredeemable_units": 501266666667,
+        "redemption_shortfall_units": 101502666667,
+        "liquidity_coverage_bps": 8308,
+        "unredeemable_share_bps": 5012,
+        "stressed_portfolio_net_apy_bps": 1284
+      },
+      {
+        "scenario_id": "missing-oracle-freeze",
+        "scenario_name": "Missing Oracle Feed on Compound v3",
+        "requested_redemption_units": 500000000000,
+        "total_net_redeemed_units": 499918000000,
+        "total_unredeemable_units": 167666666667,
+        "redemption_shortfall_units": 82000000,
+        "liquidity_coverage_bps": 9998,
+        "unredeemable_share_bps": 1676,
+        "stressed_portfolio_net_apy_bps": 490
+      },
+      {
+        "scenario_id": "severe-protocol-tail-event",
+        "scenario_name": "Severe Tail Event (Pause + Oracle Outage + 2% Bad Debt)",
+        "requested_redemption_units": 750000000000,
+        "total_net_redeemed_units": 316476666667,
+        "total_unredeemable_units": 676333333333,
+        "redemption_shortfall_units": 433523333333,
+        "liquidity_coverage_bps": 4219,
+        "unredeemable_share_bps": 6763,
+        "stressed_portfolio_net_apy_bps": 1701
+      }
+    ],
+    "policy_checks": [
+      {
+        "check": "portfolio_conservation",
+        "passed": true,
+        "detail": "conservation_delta_units=0"
+      },
+      {
+        "check": "idle_reserve_within_bounds",
+        "passed": true,
+        "detail": "idle_weight_bps=1000"
+      },
+      {
+        "check": "protocol_concentration_within_cap",
+        "passed": true,
+        "detail": "max_observed_protocol_weight_bps=4500"
+      },
+      {
+        "check": "paper_only_execution_guard",
+        "passed": true,
+        "detail": "execution_mode=PAPER_ONLY"
+      }
+    ],
+    "warnings": [
+      "Stress scenario 'rate-shock-downside' leaves 73750000000 base units (737 bps) unredeemable (coverage 9995 bps).",
+      "Stress scenario 'paused-withdrawal-liquidity-run' leaves 501266666667 base units (5012 bps) unredeemable (coverage 8308 bps).",
+      "Stress scenario 'missing-oracle-freeze' leaves 167666666667 base units (1676 bps) unredeemable (coverage 9998 bps).",
+      "Stress scenario 'severe-protocol-tail-event' leaves 676333333333 base units (6763 bps) unredeemable (coverage 4219 bps).",
+      "Stress scenario 'severe-protocol-tail-event' incurs 7000000000 base units of simulated principal loss."
+    ],
+    "disclaimer": "PAPER RESEARCH PROPOSAL ONLY. Live execution, funded wallets, and transaction signing are permanently disabled in this prototype. Yield is variable and protocol losses are possible; human approval and independent security/risk review are required before any operational action."
+  },
+  "diagnostics": {
+    "counters": {
+      "markets_received": 6,
+      "allocations_computed": 1,
+      "markets_allocated": 4,
+      "markets_excluded": 1,
+      "stress_scenarios_evaluated": 4,
+      "stress_scenarios_with_unredeemable_balances": 4,
+      "proposals_generated": 1,
+      "paper_actions_generated": 4
+    },
+    "events": [
+      {
+        "event": "run_started",
+        "portfolio_id": "paper-treasury-1m-usdc",
+        "config_id": "default-balanced-v1",
+        "total_portfolio_units": 1000000000000,
+        "market_count": 6,
+        "scenario_count": 4
+      },
+      {
+        "event": "allocation_completed",
+        "deployed_units": 900000000000,
+        "target_idle_units": 100000000000,
+        "portfolio_net_apy_bps": 528,
+        "conservation_delta_units": 0
+      },
+      {
+        "event": "stress_evaluated",
+        "scenario_id": "rate-shock-downside",
+        "requested_redemption_units": 350000000000,
+        "total_net_redeemed_units": 349852500000,
+        "total_unredeemable_units": 73750000000,
+        "liquidity_coverage_bps": 9995
+      },
+      {
+        "event": "stress_evaluated",
+        "scenario_id": "paused-withdrawal-liquidity-run",
+        "requested_redemption_units": 600000000000,
+        "total_net_redeemed_units": 498497333333,
+        "total_unredeemable_units": 501266666667,
+        "liquidity_coverage_bps": 8308
+      },
+      {
+        "event": "stress_evaluated",
+        "scenario_id": "missing-oracle-freeze",
+        "requested_redemption_units": 500000000000,
+        "total_net_redeemed_units": 499918000000,
+        "total_unredeemable_units": 167666666667,
+        "liquidity_coverage_bps": 9998
+      },
+      {
+        "event": "stress_evaluated",
+        "scenario_id": "severe-protocol-tail-event",
+        "requested_redemption_units": 750000000000,
+        "total_net_redeemed_units": 316476666667,
+        "total_unredeemable_units": 676333333333,
+        "liquidity_coverage_bps": 4219
+      },
+      {
+        "event": "proposal_generated",
+        "proposal_id": "prop-814e17e3913e6405",
+        "status": "PENDING_APPROVAL"
+      }
+    ]
+  }
+}

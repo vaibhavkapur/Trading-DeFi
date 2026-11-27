@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "invalid_unscheduled_funding",
+  "description": "Invalid fixture verifying off-schedule funding timestamps are rejected under strict funding policy.",
+  "contracts": [
+    {
+      "symbol": "BTC-USD-PERP",
+      "contract_type": "linear_perpetual",
+      "base_asset": "BTC",
+      "quote_asset": "USD",
+      "settlement_asset": "USDC",
+      "settlement_decimals": 6,
+      "contract_multiplier": "1",
+      "tick_size": "0.01",
+      "lot_size": "0.001",
+      "initial_margin_rate": "0.10",
+      "maintenance_margin_rate": "0.05",
+      "maker_fee_rate": "0.0002",
+      "taker_fee_rate": "0.0005",
+      "liquidation_fee_rate": "0.005",
+      "funding_interval_ms": 28800000
+    }
+  ],
+  "events": [
+    {
+      "event_type": "price_tick",
+      "event_id": "unf-tick-1",
+      "timestamp_ms": 1704067200000,
+      "symbol": "BTC-USD-PERP",
+      "mark_price": "50000.00",
+      "index_price": "50000.00"
+    },
+    {
+      "event_type": "funding_rate",
+      "event_id": "unf-fund-bad",
+      "timestamp_ms": 1704067201000,
+      "symbol": "BTC-USD-PERP",
+      "funding_rate": "0.0001"
+    }
+  ]
+}

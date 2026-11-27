@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "synthetic_redemption_stress_v1",
+  "description": "Synthetic redemption wave and collateral contagion scenarios with fixed-seed stochastic runs and extreme boundary cases.",
+  "contagion_matrix": {
+    "USDC": {
+      "DAI": 0.42,
+      "USDT": 0.12
+    },
+    "USDT": {
+      "USDC": 0.10,
+      "DAI": 0.08
+    },
+    "DAI": {
+      "USDC": 0.05,
+      "USDT": 0.02
+    }
+  },
+  "redemption_profiles": {
+    "USDC": {
+      "stablecoin": "USDC",
+      "circulating_supply_usd": 40000000000.0,
+      "liquid_reserves_usd": 32000000000.0,
+      "illiquid_reserves_usd": 8200000000.0,
+      "daily_redemption_capacity_usd": 4000000000.0,
+      "secondary_market_depth_usd": 1200000000.0,
+      "settlement_latency_hours": 24.0,
+      "redemption_fee_bps": 10.0,
+      "fire_sale_haircut_bps": 350.0,
+      "panic_multiplier": 1.25
+    },
+    "DAI": {
+      "stablecoin": "DAI",
+      "circulating_supply_usd": 5000000000.0,
+      "liquid_reserves_usd": 3200000000.0,
+      "illiquid_reserves_usd": 1900000000.0,
+      "daily_redemption_capacity_usd": 800000000.0,
+      "secondary_market_depth_usd": 350000000.0,
+      "settlement_latency_hours": 4.0,
+      "redemption_fee_bps": 15.0,
+      "fire_sale_haircut_bps": 450.0,
+      "panic_multiplier": 1.35
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "moderate_redemption_15pct",
+      "name": "Moderate Bank-Run Outflow (15% over 5 days)",
+      "stablecoin": "USDC",
+      "redemption_wave_pct": 0.15,
+      "horizon_days": 5,
+      "banking_rail_impairment_pct": 0.20,
+      "secondary_liquidity_shrink_pct": 0.30,
+      "seed": 20261127,
+      "monte_carlo_trials": 200
+    },
+    {
+      "scenario_id": "severe_redemption_35pct_rail_freeze",
+      "name": "Severe Redemption Stress (35% over 5 days + 60% Rail Freeze)",
+      "stablecoin": "USDC",
+      "redemption_wave_pct": 0.35,
+      "horizon_days": 5,
+      "banking_rail_impairment_pct": 0.60,
+      "secondary_liquidity_shrink_pct": 0.65,
+      "seed": 20261127,
+      "monte_carlo_trials": 200
+    },
+    {
+      "scenario_id": "extreme_boundary_95pct_run",
+      "name": "Extreme Boundary Run (95% Redemption + Full Rail Freeze)",
+      "stablecoin": "USDC",
+      "redemption_wave_pct": 0.95,
+      "horizon_days": 3,
+      "banking_rail_impairment_pct": 1.0,
+      "secondary_liquidity_shrink_pct": 0.85,
+      "seed": 20261127,
+      "monte_carlo_trials": 200
+    }
+  ]
+}

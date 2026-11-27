@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "boundary_exact_liquidity_exhaustion",
+  "description": "Boundary fixture: IOC CEX order asks for 3 ETH when only 1.5 ETH exists across two ask levels, and DEX pool cannot fill beyond available liquidity.",
+  "tokens": {
+    "ETH": {"decimals": 18, "chain_id": 1},
+    "USDC": {"decimals": 6, "chain_id": 1}
+  },
+  "initial_balances": {
+    "cex_binance_mock": {
+      "ETH": 10000000000000000000,
+      "USDC": 20000000000
+    },
+    "dex_uniswap_v2_mock": {
+      "ETH": 10000000000000000000,
+      "USDC": 20000000000
+    }
+  },
+  "events": [
+    {
+      "event_id": "bl-book-1",
+      "event_type": "cex_book",
+      "venue": "cex_binance_mock",
+      "timestamp_ms": 1000,
+      "sequence_no": 1,
+      "payload": {
+        "base_symbol": "ETH",
+        "quote_symbol": "USDC",
+        "base_decimals": 18,
+        "quote_decimals": 6,
+        "bids": [{"price": "1999.00", "size_base_atomic": 1000000000000000000}],
+        "asks": [
+          {"price": "2000.00", "size_base_atomic": 1000000000000000000},
+          {"price": "2002.00", "size_base_atomic": 500000000000000000}
+        ]
+      }
+    },
+    {
+      "event_id": "bl-pool-1",
+      "event_type": "dex_pool",
+      "venue": "dex_uniswap_v2_mock",
+      "timestamp_ms": 1000,
+      "sequence_no": 2,
+      "payload": {
+        "pool_id": "pool_thin_eth_usdc",
+        "chain_id": 1,
+        "block_number": 21000500,
+        "base_symbol": "ETH",
+        "quote_symbol": "USDC",
+        "base_decimals": 18,
+        "quote_decimals": 6,
+        "reserve_base_atomic": 2000000000000000000,
+        "reserve_quote_atomic": 4080000000,
+        "lp_fee_bps": 30
+      }
+    },
+    {
+      "event_id": "bl-gas-1",
+      "event_type": "gas_update",
+      "venue": "dex_uniswap_v2_mock",
+      "timestamp_ms": 1000,
+      "sequence_no": 3,
+      "payload": {
+        "chain_id": 1,
+        "native_symbol": "ETH",
+        "native_decimals": 18,
+        "quote_symbol": "USDC",
+        "quote_decimals": 6,
+        "gas_price_wei": 20000000000,
+        "native_price_quote": "2000.00"
+      }
+    },
+    {
+      "event_id": "bl-intent-1",
+      "event_type": "intent",
+      "venue": "system",
+      "timestamp_ms": 1200,
+      "sequence_no": 4,
+      "payload": {
+        "intent_id": "intent-liquidity-cap",
+        "base_symbol": "ETH",
+        "quote_symbol": "USDC",
+        "base_qty_atomic": 3000000000000000000,
+        "cex_venue": "cex_binance_mock",
+        "cex_side": "BUY",
+        "dex_venue": "dex_uniswap_v2_mock",
+        "dex_side": "SELL",
+        "cex_time_in_force": "IOC"
+      }
+    }
+  ]
+}

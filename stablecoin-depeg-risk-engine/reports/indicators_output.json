@@ -1,0 +1,583 @@
+{
+  "run_id": "run_8bf4211b258c2e7e",
+  "schema_version": "1.0.0",
+  "snapshots": [
+    {
+      "abs_peg_deviation_bps": 2.91667,
+      "aggregate_depth_usd": 110000000.0,
+      "attestation_age_days": 7.541667,
+      "attestation_caveat": "Attestation att_int_usdc_01 is 7.5 days old (Synthetic fixture snapshot.); delayed snapshot is not a real-time solvency guarantee.",
+      "backing_ratio": 1.0025,
+      "composite_risk_score": 3.591231,
+      "consensus_price_usd": 0.999708333,
+      "depth_drawdown_pct": 8.333333,
+      "depth_liquidity_score": 7.023809,
+      "deviation_score": 1.458335,
+      "dispersion_score": 0.933333,
+      "evaluation_timestamp": "2026-11-27T13:00:00Z",
+      "evidence_refs": {
+        "attestation_ref": {
+          "attestation_id": "att_int_usdc_01",
+          "backing_ratio": 1.0025,
+          "liquid_reserve_ratio": 0.875,
+          "report_timestamp": "2026-11-20T00:00:00Z"
+        },
+        "fresh_observations": [
+          {
+            "age_seconds": 8.0,
+            "finality": "finalized",
+            "observation_id": "s1_p4",
+            "price_usd": 0.9998,
+            "quote_depth_usd": 0.0,
+            "source_timestamp": "2026-11-27T12:59:52Z",
+            "venue": "chainlink_oracle"
+          },
+          {
+            "age_seconds": 10.0,
+            "finality": "finalized",
+            "observation_id": "s1_p1",
+            "price_usd": 0.9998,
+            "quote_depth_usd": 50000000.0,
+            "source_timestamp": "2026-11-27T12:59:50Z",
+            "venue": "coinbase_spot"
+          },
+          {
+            "age_seconds": 12.0,
+            "finality": "finalized",
+            "observation_id": "s1_p2",
+            "price_usd": 0.9996,
+            "quote_depth_usd": 40000000.0,
+            "source_timestamp": "2026-11-27T12:59:48Z",
+            "venue": "curve_3pool"
+          },
+          {
+            "age_seconds": 15.0,
+            "finality": "finalized",
+            "observation_id": "s1_p3",
+            "price_usd": 0.9997,
+            "quote_depth_usd": 30000000.0,
+            "source_timestamp": "2026-11-27T12:59:45Z",
+            "venue": "uniswap_v3_usdc_usdt"
+          }
+        ],
+        "fresh_pools": [
+          {
+            "imbalance_ratio": 0.52,
+            "observation_id": "s1_pool1",
+            "pool_id": "curve_3pool",
+            "source_timestamp": "2026-11-27T12:59:48Z",
+            "usable_depth_2pct_usd": 110000000.0,
+            "venue": "curve_3pool"
+          }
+        ],
+        "quarantined_observations": [],
+        "stale_observations": [],
+        "unfinalized_observations": []
+      },
+      "expected_venue_count": 4,
+      "fresh_venue_count": 4,
+      "latest_source_timestamp": "2026-11-27T12:59:52Z",
+      "liquid_reserve_ratio": 0.875,
+      "max_pool_imbalance_ratio": 0.52,
+      "median_deviation_bps": -2.5,
+      "median_price_usd": 0.99975,
+      "missing_venues": [],
+      "peg_deviation_bps": -2.91667,
+      "quarantined_venues": [],
+      "quorum_met": true,
+      "reserve_transparency_score": 7.101852,
+      "risk_regime": "NORMAL",
+      "schema_version": "1.0.0",
+      "slippage_proxy_bps": 1.818182,
+      "snapshot_id": "snap_00831237b039c32a",
+      "stablecoin": "USDC",
+      "stale_venues": [],
+      "unfinalized_venues": [],
+      "venue_coverage_ratio": 1.0,
+      "venue_mad_bps": 0.5,
+      "venue_spread_bps": 2.0,
+      "window_id": "w01_normal"
+    },
+    {
+      "abs_peg_deviation_bps": 80.5,
+      "aggregate_depth_usd": 90000000.0,
+      "attestation_age_days": 7.542361,
+      "attestation_caveat": "Attestation att_int_usdc_01 is 7.5 days old (Synthetic fixture snapshot.); delayed snapshot is not a real-time solvency guarantee.",
+      "backing_ratio": 1.0025,
+      "composite_risk_score": 25.509372,
+      "consensus_price_usd": 0.99195,
+      "depth_drawdown_pct": 25.0,
+      "depth_liquidity_score": 29.642857,
+      "deviation_score": 40.25,
+      "dispersion_score": 4.666667,
+      "evaluation_timestamp": "2026-11-27T13:01:00Z",
+      "evidence_refs": {
+        "attestation_ref": {
+          "attestation_id": "att_int_usdc_01",
+          "backing_ratio": 1.0025,
+          "liquid_reserve_ratio": 0.875,
+          "report_timestamp": "2026-11-20T00:00:00Z"
+        },
+        "fresh_observations": [
+          {
+            "age_seconds": 8.0,
+            "finality": "finalized",
+            "observation_id": "s2_p4",
+            "price_usd": 0.9922,
+            "quote_depth_usd": 0.0,
+            "source_timestamp": "2026-11-27T13:00:52Z",
+            "venue": "chainlink_oracle"
+          },
+          {
+            "age_seconds": 10.0,
+            "finality": "finalized",
+            "observation_id": "s2_p1",
+            "price_usd": 0.992,
+            "quote_depth_usd": 40000000.0,
+            "source_timestamp": "2026-11-27T13:00:50Z",
+            "venue": "coinbase_spot"
+          },
+          {
+            "age_seconds": 12.0,
+            "finality": "finalized",
+            "observation_id": "s2_p2",
+            "price_usd": 0.9915,
+            "quote_depth_usd": 35000000.0,
+            "source_timestamp": "2026-11-27T13:00:48Z",
+            "venue": "curve_3pool"
+          },
+          {
+            "age_seconds": 14.0,
+            "finality": "finalized",
+            "observation_id": "s2_p3",
+            "price_usd": 0.9925,
+            "quote_depth_usd": 25000000.0,
+            "source_timestamp": "2026-11-27T13:00:46Z",
+            "venue": "uniswap_v3_usdc_usdt"
+          }
+        ],
+        "fresh_pools": [
+          {
+            "imbalance_ratio": 0.62,
+            "observation_id": "s2_pool1",
+            "pool_id": "curve_3pool",
+            "source_timestamp": "2026-11-27T13:00:48Z",
+            "usable_depth_2pct_usd": 90000000.0,
+            "venue": "curve_3pool"
+          }
+        ],
+        "quarantined_observations": [],
+        "stale_observations": [],
+        "unfinalized_observations": []
+      },
+      "expected_venue_count": 4,
+      "fresh_venue_count": 4,
+      "latest_source_timestamp": "2026-11-27T13:00:52Z",
+      "liquid_reserve_ratio": 0.875,
+      "max_pool_imbalance_ratio": 0.62,
+      "median_deviation_bps": -79.0,
+      "median_price_usd": 0.9921,
+      "missing_venues": [],
+      "peg_deviation_bps": -80.5,
+      "quarantined_venues": [],
+      "quorum_met": true,
+      "reserve_transparency_score": 7.10216,
+      "risk_regime": "ELEVATED",
+      "schema_version": "1.0.0",
+      "slippage_proxy_bps": 2.222222,
+      "snapshot_id": "snap_3de4e2da51c07cc6",
+      "stablecoin": "USDC",
+      "stale_venues": [],
+      "unfinalized_venues": [],
+      "venue_coverage_ratio": 1.0,
+      "venue_mad_bps": 2.5,
+      "venue_spread_bps": 10.0,
+      "window_id": "w02_temporary_spike"
+    },
+    {
+      "abs_peg_deviation_bps": 6.91228,
+      "aggregate_depth_usd": 108000000.0,
+      "attestation_age_days": 7.543056,
+      "attestation_caveat": "Attestation att_int_usdc_01 is 7.5 days old (Synthetic fixture snapshot.); delayed snapshot is not a real-time solvency guarantee.",
+      "backing_ratio": 1.0025,
+      "composite_risk_score": 5.406398,
+      "consensus_price_usd": 0.999308772,
+      "depth_drawdown_pct": 10.0,
+      "depth_liquidity_score": 10.714286,
+      "deviation_score": 3.45614,
+      "dispersion_score": 1.4,
+      "evaluation_timestamp": "2026-11-27T13:02:00Z",
+      "evidence_refs": {
+        "attestation_ref": {
+          "attestation_id": "att_int_usdc_01",
+          "backing_ratio": 1.0025,
+          "liquid_reserve_ratio": 0.875,
+          "report_timestamp": "2026-11-20T00:00:00Z"
+        },
+        "fresh_observations": [
+          {
+            "age_seconds": 8.0,
+            "finality": "finalized",
+            "observation_id": "s3_p4",
+            "price_usd": 0.9995,
+            "quote_depth_usd": 0.0,
+            "source_timestamp": "2026-11-27T13:01:52Z",
+            "venue": "chainlink_oracle"
+          },
+          {
+            "age_seconds": 10.0,
+            "finality": "finalized",
+            "observation_id": "s3_p1",
+            "price_usd": 0.9994,
+            "quote_depth_usd": 48000000.0,
+            "source_timestamp": "2026-11-27T13:01:50Z",
+            "venue": "coinbase_spot"
+          },
+          {
+            "age_seconds": 12.0,
+            "finality": "finalized",
+            "observation_id": "s3_p2",
+            "price_usd": 0.9992,
+            "quote_depth_usd": 38000000.0,
+            "source_timestamp": "2026-11-27T13:01:48Z",
+            "venue": "curve_3pool"
+          },
+          {
+            "age_seconds": 13.0,
+            "finality": "finalized",
+            "observation_id": "s3_p3",
+            "price_usd": 0.9993,
+            "quote_depth_usd": 28000000.0,
+            "source_timestamp": "2026-11-27T13:01:47Z",
+            "venue": "uniswap_v3_usdc_usdt"
+          }
+        ],
+        "fresh_pools": [
+          {
+            "imbalance_ratio": 0.54,
+            "observation_id": "s3_pool1",
+            "pool_id": "curve_3pool",
+            "source_timestamp": "2026-11-27T13:01:48Z",
+            "usable_depth_2pct_usd": 108000000.0,
+            "venue": "curve_3pool"
+          }
+        ],
+        "quarantined_observations": [],
+        "stale_observations": [],
+        "unfinalized_observations": []
+      },
+      "expected_venue_count": 4,
+      "fresh_venue_count": 4,
+      "latest_source_timestamp": "2026-11-27T13:01:52Z",
+      "liquid_reserve_ratio": 0.875,
+      "max_pool_imbalance_ratio": 0.54,
+      "median_deviation_bps": -6.5,
+      "median_price_usd": 0.99935,
+      "missing_venues": [],
+      "peg_deviation_bps": -6.91228,
+      "quarantined_venues": [],
+      "quorum_met": true,
+      "reserve_transparency_score": 7.102469,
+      "risk_regime": "NORMAL",
+      "schema_version": "1.0.0",
+      "slippage_proxy_bps": 1.851852,
+      "snapshot_id": "snap_e9500c63a798a71c",
+      "stablecoin": "USDC",
+      "stale_venues": [],
+      "unfinalized_venues": [],
+      "venue_coverage_ratio": 1.0,
+      "venue_mad_bps": 1.0,
+      "venue_spread_bps": 3.0,
+      "window_id": "w03_recovery"
+    },
+    {
+      "abs_peg_deviation_bps": 134.375,
+      "aggregate_depth_usd": 52000000.0,
+      "attestation_age_days": 7.54375,
+      "attestation_caveat": "Attestation att_int_usdc_01 is 7.5 days old (Synthetic fixture snapshot.); delayed snapshot is not a real-time solvency guarantee.",
+      "backing_ratio": 1.0025,
+      "composite_risk_score": 51.118988,
+      "consensus_price_usd": 0.9865625,
+      "depth_drawdown_pct": 56.666667,
+      "depth_liquidity_score": 74.047619,
+      "deviation_score": 67.1875,
+      "dispersion_score": 23.333333,
+      "evaluation_timestamp": "2026-11-27T13:03:00Z",
+      "evidence_refs": {
+        "attestation_ref": {
+          "attestation_id": "att_int_usdc_01",
+          "backing_ratio": 1.0025,
+          "liquid_reserve_ratio": 0.875,
+          "report_timestamp": "2026-11-20T00:00:00Z"
+        },
+        "fresh_observations": [
+          {
+            "age_seconds": 8.0,
+            "finality": "finalized",
+            "observation_id": "s4_p4",
+            "price_usd": 0.987,
+            "quote_depth_usd": 0.0,
+            "source_timestamp": "2026-11-27T13:02:52Z",
+            "venue": "chainlink_oracle"
+          },
+          {
+            "age_seconds": 10.0,
+            "finality": "finalized",
+            "observation_id": "s4_p1",
+            "price_usd": 0.989,
+            "quote_depth_usd": 35000000.0,
+            "source_timestamp": "2026-11-27T13:02:50Z",
+            "venue": "coinbase_spot"
+          },
+          {
+            "age_seconds": 12.0,
+            "finality": "finalized",
+            "observation_id": "s4_p2",
+            "price_usd": 0.984,
+            "quote_depth_usd": 25000000.0,
+            "source_timestamp": "2026-11-27T13:02:48Z",
+            "venue": "curve_3pool"
+          },
+          {
+            "age_seconds": 14.0,
+            "finality": "finalized",
+            "observation_id": "s4_p3",
+            "price_usd": 0.9855,
+            "quote_depth_usd": 20000000.0,
+            "source_timestamp": "2026-11-27T13:02:46Z",
+            "venue": "uniswap_v3_usdc_usdt"
+          }
+        ],
+        "fresh_pools": [
+          {
+            "imbalance_ratio": 0.82,
+            "observation_id": "s4_pool1",
+            "pool_id": "curve_3pool",
+            "source_timestamp": "2026-11-27T13:02:48Z",
+            "usable_depth_2pct_usd": 52000000.0,
+            "venue": "curve_3pool"
+          }
+        ],
+        "quarantined_observations": [],
+        "stale_observations": [],
+        "unfinalized_observations": []
+      },
+      "expected_venue_count": 4,
+      "fresh_venue_count": 4,
+      "latest_source_timestamp": "2026-11-27T13:02:52Z",
+      "liquid_reserve_ratio": 0.875,
+      "max_pool_imbalance_ratio": 0.82,
+      "median_deviation_bps": -137.5,
+      "median_price_usd": 0.98625,
+      "missing_venues": [],
+      "peg_deviation_bps": -134.375,
+      "quarantined_venues": [],
+      "quorum_met": true,
+      "reserve_transparency_score": 7.102778,
+      "risk_regime": "WARNING",
+      "schema_version": "1.0.0",
+      "slippage_proxy_bps": 3.846154,
+      "snapshot_id": "snap_32080c5bbb59f5c7",
+      "stablecoin": "USDC",
+      "stale_venues": [],
+      "unfinalized_venues": [],
+      "venue_coverage_ratio": 1.0,
+      "venue_mad_bps": 15.0,
+      "venue_spread_bps": 50.0,
+      "window_id": "w04_sustained_onset"
+    },
+    {
+      "abs_peg_deviation_bps": 227.69231,
+      "aggregate_depth_usd": 45000000.0,
+      "attestation_age_days": 7.544444,
+      "attestation_caveat": "Attestation att_int_usdc_01 is 7.5 days old (Synthetic fixture snapshot.); delayed snapshot is not a real-time solvency guarantee.",
+      "backing_ratio": 1.0025,
+      "composite_risk_score": 66.977963,
+      "consensus_price_usd": 0.977230769,
+      "depth_drawdown_pct": 62.5,
+      "depth_liquidity_score": 81.25,
+      "deviation_score": 100.0,
+      "dispersion_score": 28.0,
+      "evaluation_timestamp": "2026-11-27T13:04:00Z",
+      "evidence_refs": {
+        "attestation_ref": {
+          "attestation_id": "att_int_usdc_01",
+          "backing_ratio": 1.0025,
+          "liquid_reserve_ratio": 0.875,
+          "report_timestamp": "2026-11-20T00:00:00Z"
+        },
+        "fresh_observations": [
+          {
+            "age_seconds": 8.0,
+            "finality": "finalized",
+            "observation_id": "s5_p4",
+            "price_usd": 0.977,
+            "quote_depth_usd": 0.0,
+            "source_timestamp": "2026-11-27T13:03:52Z",
+            "venue": "chainlink_oracle"
+          },
+          {
+            "age_seconds": 10.0,
+            "finality": "finalized",
+            "observation_id": "s5_p1",
+            "price_usd": 0.98,
+            "quote_depth_usd": 30000000.0,
+            "source_timestamp": "2026-11-27T13:03:50Z",
+            "venue": "coinbase_spot"
+          },
+          {
+            "age_seconds": 12.0,
+            "finality": "finalized",
+            "observation_id": "s5_p2",
+            "price_usd": 0.974,
+            "quote_depth_usd": 20000000.0,
+            "source_timestamp": "2026-11-27T13:03:48Z",
+            "venue": "curve_3pool"
+          },
+          {
+            "age_seconds": 14.0,
+            "finality": "finalized",
+            "observation_id": "s5_p3",
+            "price_usd": 0.976,
+            "quote_depth_usd": 15000000.0,
+            "source_timestamp": "2026-11-27T13:03:46Z",
+            "venue": "uniswap_v3_usdc_usdt"
+          }
+        ],
+        "fresh_pools": [
+          {
+            "imbalance_ratio": 0.86,
+            "observation_id": "s5_pool1",
+            "pool_id": "curve_3pool",
+            "source_timestamp": "2026-11-27T13:03:48Z",
+            "usable_depth_2pct_usd": 45000000.0,
+            "venue": "curve_3pool"
+          }
+        ],
+        "quarantined_observations": [],
+        "stale_observations": [],
+        "unfinalized_observations": []
+      },
+      "expected_venue_count": 4,
+      "fresh_venue_count": 4,
+      "latest_source_timestamp": "2026-11-27T13:03:52Z",
+      "liquid_reserve_ratio": 0.875,
+      "max_pool_imbalance_ratio": 0.86,
+      "median_deviation_bps": -235.0,
+      "median_price_usd": 0.9765,
+      "missing_venues": [],
+      "peg_deviation_bps": -227.69231,
+      "quarantined_venues": [],
+      "quorum_met": true,
+      "reserve_transparency_score": 7.103086,
+      "risk_regime": "WARNING",
+      "schema_version": "1.0.0",
+      "slippage_proxy_bps": 4.444444,
+      "snapshot_id": "snap_462b3adf62a11e34",
+      "stablecoin": "USDC",
+      "stale_venues": [],
+      "unfinalized_venues": [],
+      "venue_coverage_ratio": 1.0,
+      "venue_mad_bps": 15.0,
+      "venue_spread_bps": 60.0,
+      "window_id": "w05_sustained_confirmed"
+    },
+    {
+      "abs_peg_deviation_bps": 281.73077,
+      "aggregate_depth_usd": 38000000.0,
+      "attestation_age_days": 7.545139,
+      "attestation_caveat": "Attestation att_int_usdc_01 is 7.5 days old (Synthetic fixture snapshot.); delayed snapshot is not a real-time solvency guarantee.",
+      "backing_ratio": 1.0025,
+      "composite_risk_score": 68.640509,
+      "consensus_price_usd": 0.971826923,
+      "depth_drawdown_pct": 68.333333,
+      "depth_liquidity_score": 84.166666,
+      "deviation_score": 100.0,
+      "dispersion_score": 32.666667,
+      "evaluation_timestamp": "2026-11-27T13:05:00Z",
+      "evidence_refs": {
+        "attestation_ref": {
+          "attestation_id": "att_int_usdc_01",
+          "backing_ratio": 1.0025,
+          "liquid_reserve_ratio": 0.875,
+          "report_timestamp": "2026-11-20T00:00:00Z"
+        },
+        "fresh_observations": [
+          {
+            "age_seconds": 8.0,
+            "finality": "finalized",
+            "observation_id": "s6_p4",
+            "price_usd": 0.972,
+            "quote_depth_usd": 0.0,
+            "source_timestamp": "2026-11-27T13:04:52Z",
+            "venue": "chainlink_oracle"
+          },
+          {
+            "age_seconds": 10.0,
+            "finality": "finalized",
+            "observation_id": "s6_p1",
+            "price_usd": 0.975,
+            "quote_depth_usd": 25000000.0,
+            "source_timestamp": "2026-11-27T13:04:50Z",
+            "venue": "coinbase_spot"
+          },
+          {
+            "age_seconds": 12.0,
+            "finality": "finalized",
+            "observation_id": "s6_p2",
+            "price_usd": 0.968,
+            "quote_depth_usd": 15000000.0,
+            "source_timestamp": "2026-11-27T13:04:48Z",
+            "venue": "curve_3pool"
+          },
+          {
+            "age_seconds": 14.0,
+            "finality": "finalized",
+            "observation_id": "s6_p3",
+            "price_usd": 0.97,
+            "quote_depth_usd": 12000000.0,
+            "source_timestamp": "2026-11-27T13:04:46Z",
+            "venue": "uniswap_v3_usdc_usdt"
+          }
+        ],
+        "fresh_pools": [
+          {
+            "imbalance_ratio": 0.89,
+            "observation_id": "s6_pool1",
+            "pool_id": "curve_3pool",
+            "source_timestamp": "2026-11-27T13:04:48Z",
+            "usable_depth_2pct_usd": 38000000.0,
+            "venue": "curve_3pool"
+          }
+        ],
+        "quarantined_observations": [],
+        "stale_observations": [],
+        "unfinalized_observations": []
+      },
+      "expected_venue_count": 4,
+      "fresh_venue_count": 4,
+      "latest_source_timestamp": "2026-11-27T13:04:52Z",
+      "liquid_reserve_ratio": 0.875,
+      "max_pool_imbalance_ratio": 0.89,
+      "median_deviation_bps": -290.0,
+      "median_price_usd": 0.971,
+      "missing_venues": [],
+      "peg_deviation_bps": -281.73077,
+      "quarantined_venues": [],
+      "quorum_met": true,
+      "reserve_transparency_score": 7.103395,
+      "risk_regime": "WARNING",
+      "schema_version": "1.0.0",
+      "slippage_proxy_bps": 5.263158,
+      "snapshot_id": "snap_d3fd49cbc712a608",
+      "stablecoin": "USDC",
+      "stale_venues": [],
+      "unfinalized_venues": [],
+      "venue_coverage_ratio": 1.0,
+      "venue_mad_bps": 20.0,
+      "venue_spread_bps": 70.0,
+      "window_id": "w06_sustained_deepening"
+    }
+  ],
+  "tabular_export_backend": "stdlib-csv"
+}

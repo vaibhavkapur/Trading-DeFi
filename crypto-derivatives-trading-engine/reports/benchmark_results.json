@@ -1,0 +1,31 @@
+{
+  "benchmark_observed": {
+    "elapsed_ms": 18.31,
+    "events_per_second": 30967.5,
+    "ledger_entries_generated": 69,
+    "reconciliation_passed": true,
+    "seed": 7,
+    "total_events": 567
+  },
+  "data_provenance": "synthetic_seeded_jump_diffusion",
+  "engine_version": "0.1.0",
+  "report_type": "stochastic_reproducibility_and_benchmark",
+  "reproducibility": {
+    "deterministic_match": true,
+    "liquidations_triggered": 1,
+    "reconciliation_passed": true,
+    "replay_verified": true,
+    "run_a_ledger_hash": "1fca36104ea2dc40848dd8bb086c29996084b912c4a85c62da9f34fb13843742",
+    "run_a_state_hash": "744617d6a68c97544a06dcf07d7c92fe0a315204814db1f9e12e4e96466a77d3",
+    "run_b_ledger_hash": "1fca36104ea2dc40848dd8bb086c29996084b912c4a85c62da9f34fb13843742",
+    "run_b_state_hash": "744617d6a68c97544a06dcf07d7c92fe0a315204814db1f9e12e4e96466a77d3",
+    "seed": 42,
+    "steps": 48
+  },
+  "runtime_env": {
+    "machine": "arm64",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python_version": "3.9.6"
+  },
+  "schema_version": "1.0.0"
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "runtime_metadata": {
+    "package_name": "on-chain-yield-portfolio-manager",
+    "package_version": "0.1.0",
+    "schema_version": "1.0.0",
+    "python_version": "3.9.6",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "polars_available": false,
+    "seed": 20260401,
+    "config_id": "default-balanced-v1",
+    "config_digest": "88e8f9f61d3fbea0c45a5d89761448873160566c7922ffa5217ad4b0783976c5"
+  },
+  "all_deterministic": true,
+  "all_conserved": true,
+  "benchmarks": [
+    {
+      "num_markets": 8,
+      "seed": 20260401,
+      "elapsed_ms": 7.043,
+      "deterministic_replay": true,
+      "run_id": "run-e8c7c69f5f8c1d68",
+      "conservation_delta_units": 0,
+      "portfolio_net_apy_bps": 521,
+      "deployed_units": 4500000000000,
+      "target_idle_units": 500000000000
+    },
+    {
+      "num_markets": 8,
+      "seed": 20260402,
+      "elapsed_ms": 0.597,
+      "deterministic_replay": true,
+      "run_id": "run-62651b70522fdb09",
+      "conservation_delta_units": 0,
+      "portfolio_net_apy_bps": 691,
+      "deployed_units": 4500000000000,
+      "target_idle_units": 500000000000
+    },
+    {
+      "num_markets": 8,
+      "seed": 20260403,
+      "elapsed_ms": 0.603,
+      "deterministic_replay": true,
+      "run_id": "run-667cb741be44ce83",
+      "conservation_delta_units": 0,
+      "portfolio_net_apy_bps": 541,
+      "deployed_units": 4500000000000,
+      "target_idle_units": 500000000000
+    },
+    {
+      "num_markets": 25,
+      "seed": 20260401,
+      "elapsed_ms": 1.5,
+      "deterministic_replay": true,
+      "run_id": "run-57571a12087181f3",
+      "conservation_delta_units": 0,
+      "portfolio_net_apy_bps": 708,
+      "deployed_units": 4500000000000,
+      "target_idle_units": 500000000000
+    },
+    {
+      "num_markets": 25,
+      "seed": 20260402,
+      "elapsed_ms": 1.303,
+      "deterministic_replay": true,
+      "run_id": "run-071bc65d80c08017",
+      "conservation_delta_units": 0,
+      "portfolio_net_apy_bps": 711,
+      "deployed_units": 4500000000000,
+      "target_idle_units": 500000000000
+    },
+    {
+      "num_markets": 25,
+      "seed": 20260403,
+      "elapsed_ms": 1.372,
+      "deterministic_replay": true,
+      "run_id": "run-5f89c0e0d124067a",
+      "conservation_delta_units": 0,
+      "portfolio_net_apy_bps": 732,
+      "deployed_units": 4500000000000,
+      "target_idle_units": 500000000000
+    },
+    {
+      "num_markets": 50,
+      "seed": 20260401,
+      "elapsed_ms": 2.34,
+      "deterministic_replay": true,
+      "run_id": "run-aca8582c6eff6c81",
+      "conservation_delta_units": 0,
+      "portfolio_net_apy_bps": 752,
+      "deployed_units": 4500000000000,
+      "target_idle_units": 500000000000
+    },
+    {
+      "num_markets": 50,
+      "seed": 20260402,
+      "elapsed_ms": 2.306,
+      "deterministic_replay": true,
+      "run_id": "run-c225870e5bb0a448",
+      "conservation_delta_units": 0,
+      "portfolio_net_apy_bps": 714,
+      "deployed_units": 4500000000000,
+      "target_idle_units": 500000000000
+    },
+    {
+      "num_markets": 50,
+      "seed": 20260403,
+      "elapsed_ms": 2.253,
+      "deterministic_replay": true,
+      "run_id": "run-7fa4ad198b7dbe4e",
+      "conservation_delta_units": 0,
+      "portfolio_net_apy_bps": 747,
+      "deployed_units": 4500000000000,
+      "target_idle_units": 500000000000
+    }
+  ]
+}

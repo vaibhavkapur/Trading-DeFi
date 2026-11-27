@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "reference-v2-v3-split-v1",
+  "description": "Deterministic reference scenario with constant-product and concentrated-liquidity pools, differing token decimals (USDC=6, WETH=18, WBTC=8), and explicit gas pricing.",
+  "chain_state": {
+    "chain_id": 31337,
+    "block_number": 20000000,
+    "timestamp_ms": 1730000000000,
+    "finality": "finalized"
+  },
+  "tokens": [
+    { "id": "USDC", "symbol": "USDC", "decimals": 6 },
+    { "id": "WETH", "symbol": "WETH", "decimals": 18 },
+    { "id": "WBTC", "symbol": "WBTC", "decimals": 8 },
+    { "id": "DAI",  "symbol": "DAI",  "decimals": 18 }
+  ],
+  "pools": [
+    {
+      "id": "univ2-usdc-weth",
+      "venue": "uniswap_v2_mock",
+      "token0": "USDC",
+      "token1": "WETH",
+      "fee_ppm": 3000,
+      "gas_estimate": 95000,
+      "updated_at_ms": 1729999998000,
+      "updated_at_block": 20000000,
+      "finality": "finalized",
+      "state": {
+        "kind": "constant_product",
+        "reserve0": "2000000000000",
+        "reserve1": "1000000000000000000000"
+      }
+    },
+    {
+      "id": "sushi-usdc-weth",
+      "venue": "sushiswap_mock",
+      "token0": "USDC",
+      "token1": "WETH",
+      "fee_ppm": 3000,
+      "gas_estimate": 98000,
+      "updated_at_ms": 1729999997000,
+      "updated_at_block": 20000000,
+      "finality": "finalized",
+      "state": {
+        "kind": "constant_product",
+        "reserve0": "1500000000000",
+        "reserve1": "750000000000000000000"
+      }
+    },
+    {
+      "id": "univ3-usdc-weth-500",
+      "venue": "uniswap_v3_mock",
+      "token0": "USDC",
+      "token1": "WETH",
+      "fee_ppm": 500,
+      "gas_estimate": 125000,
+      "updated_at_ms": 1729999999000,
+      "updated_at_block": 20000000,
+      "finality": "finalized",
+      "state": {
+        "kind": "concentrated_liquidity",
+        "sqrt_price_x96": "1771595571142957102961017161607276",
+        "current_tick": 200311,
+        "active_liquidity": "60000000000000000",
+        "tick_spacing": 10,
+        "gas_per_tick_cross": 30000,
+        "ticks": [
+          {
+            "tick": 198000,
+            "sqrt_price_x96": "1578052046421592686958038831797100",
+            "liquidity_net": "30000000000000000"
+          },
+          {
+            "tick": 199500,
+            "sqrt_price_x96": "1701076006110891439028836776111360",
+            "liquidity_net": "30000000000000000"
+          },
+          {
+            "tick": 201500,
+            "sqrt_price_x96": "1880015980147644348329596566497468",
+            "liquidity_net": "-30000000000000000"
+          },
+          {
+            "tick": 203000,
+            "sqrt_price_x96": "2026579803382756470210483948160000",
+            "liquidity_net": "-30000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "univ2-usdc-dai",
+      "venue": "uniswap_v2_mock",
+      "token0": "USDC",
+      "token1": "DAI",
+      "fee_ppm": 500,
+      "gas_estimate": 92000,
+      "updated_at_ms": 1729999999000,
+      "updated_at_block": 20000000,
+      "finality": "finalized",
+      "state": {
+        "kind": "constant_product",
+        "reserve0": "5000000000000",
+        "reserve1": "5000000000000000000000000"
+      }
+    },
+    {
+      "id": "univ2-dai-weth",
+      "venue": "uniswap_v2_mock",
+      "token0": "DAI",
+      "token1": "WETH",
+      "fee_ppm": 3000,
+      "gas_estimate": 95000,
+      "updated_at_ms": 1729999999000,
+      "updated_at_block": 20000000,
+      "finality": "finalized",
+      "state": {
+        "kind": "constant_product",
+        "reserve0": "4000000000000000000000000",
+        "reserve1": "2000000000000000000000"
+      }
+    },
+    {
+      "id": "univ2-usdc-wbtc",
+      "venue": "uniswap_v2_mock",
+      "token0": "USDC",
+      "token1": "WBTC",
+      "fee_ppm": 3000,
+      "gas_estimate": 95000,
+      "updated_at_ms": 1729999998500,
+      "updated_at_block": 20000000,
+      "finality": "finalized",
+      "state": {
+        "kind": "constant_product",
+        "reserve0": "3000000000000",
+        "reserve1": "5000000000"
+      }
+    },
+    {
+      "id": "univ2-wbtc-weth",
+      "venue": "uniswap_v2_mock",
+      "token0": "WBTC",
+      "token1": "WETH",
+      "fee_ppm": 3000,
+      "gas_estimate": 95000,
+      "updated_at_ms": 1729999998500,
+      "updated_at_block": 20000000,
+      "finality": "finalized",
+      "state": {
+        "kind": "constant_product",
+        "reserve0": "5000000000",
+        "reserve1": "1500000000000000000000"
+      }
+    }
+  ],
+  "request": {
+    "request_id": "req-ref-001",
+    "token_in": "USDC",
+    "token_out": "WETH",
+    "amount_in": 200000000000,
+    "max_slippage_bps": 50,
+    "min_amount_out": null,
+    "gas_quote": {
+      "gas_price_wei": 20000000000,
+      "native_token_decimals": 18,
+      "native_token_price_in_out_e18": 1000000000000000000,
+      "base_tx_gas": 55000
+    },
+    "quote_expiry_ms": null,
+    "quote_expiry_block": null
+  }
+}

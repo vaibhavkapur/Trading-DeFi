@@ -1,0 +1,104 @@
+{
+  "runtime_metadata": {
+    "package_name": "on-chain-yield-portfolio-manager",
+    "package_version": "0.1.0",
+    "schema_version": "1.0.0",
+    "python_version": "3.9.6",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "polars_available": false,
+    "seed": 20260401,
+    "config_id": null,
+    "config_digest": null
+  },
+  "fixture_id": "reference-hand-calc-v1",
+  "comparison": {
+    "passed": true,
+    "unit_tolerance": 0,
+    "bps_tolerance": 0,
+    "discrepancies": []
+  },
+  "allocation_plan": {
+    "schema_version": "1.0.0",
+    "portfolio_id": "ref-portfolio-100k-usdc",
+    "base_asset": {
+      "symbol": "USDC",
+      "decimals": 6,
+      "contract_address": "0x0000000000000000000000000000000000000001"
+    },
+    "as_of_utc": "2026-04-01T00:00:00Z",
+    "horizon_days": 365,
+    "compounding_periods_per_year": 1,
+    "total_portfolio_units": 100000000000,
+    "current_idle_units": 100000000000,
+    "target_idle_units": 20000000000,
+    "deployed_units": 80000000000,
+    "idle_weight_bps": 2000,
+    "rounding_residual_units": 0,
+    "conservation_delta_units": 0,
+    "total_gross_yield_units": 4200000000,
+    "total_protocol_fee_units": 360000000,
+    "total_gas_cost_units": 15000000,
+    "total_net_yield_units": 3825000000,
+    "portfolio_gross_apy_bps": 420,
+    "portfolio_net_apy_bps": 382,
+    "portfolio_risk_adjusted_apy_bps": 342,
+    "entries": [
+      {
+        "market_id": "ref-aave-usdc",
+        "protocol_id": "aave-v3",
+        "current_units": 0,
+        "target_units": 50000000000,
+        "delta_units": 50000000000,
+        "weight_bps": 5000,
+        "pool_share_bps": 477,
+        "gross_yield_units": 3000000000,
+        "protocol_fee_units": 300000000,
+        "gas_cost_units": 10000000,
+        "net_yield_units": 2690000000,
+        "net_apy_bps": 538,
+        "risk_adjusted_net_apy_bps": 488,
+        "binding_constraints": [
+          "MAX_MARKET_WEIGHT",
+          "MAX_PROTOCOL_WEIGHT"
+        ],
+        "eligible": true,
+        "exclusion_reason": null
+      },
+      {
+        "market_id": "ref-comp-usdc",
+        "protocol_id": "compound-v3",
+        "current_units": 0,
+        "target_units": 30000000000,
+        "delta_units": 30000000000,
+        "weight_bps": 3000,
+        "pool_share_bps": 292,
+        "gross_yield_units": 1200000000,
+        "protocol_fee_units": 60000000,
+        "gas_cost_units": 5000000,
+        "net_yield_units": 1135000000,
+        "net_apy_bps": 378,
+        "risk_adjusted_net_apy_bps": 328,
+        "binding_constraints": [
+          "MIN_IDLE_RESERVE"
+        ],
+        "eligible": true,
+        "exclusion_reason": null
+      }
+    ],
+    "protocol_weights_bps": {
+      "aave-v3": 5000,
+      "compound-v3": 3000
+    },
+    "diagnostics": {
+      "total_markets_evaluated": 2,
+      "eligible_markets": 2,
+      "excluded_markets": {},
+      "min_deployable_units": 50000000000,
+      "max_deployable_units": 80000000000,
+      "min_idle_units": 20000000000,
+      "max_idle_units": 50000000000,
+      "conservation_verified": true,
+      "post_condition_constraints_verified": true
+    }
+  }
+}

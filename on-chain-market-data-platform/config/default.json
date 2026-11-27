@@ -1,0 +1,16 @@
+{
+  "config_version": "1.0.0",
+  "chain_id": 1,
+  "chain_name": "ethereum-synthetic",
+  "source_type": "fixture",
+  "fixture_path": "data/fixtures/reference_chain.json",
+  "state_path": "reports/.state/default_checkpoint.json",
+  "schema_version": "1.0.0",
+  "safe_confirmations": 2,
+  "finalized_confirmations": 4,
+  "max_reorg_depth": 12,
+  "strict_abi": true,
+  "http_listen_addr": "127.0.0.1:8080",
+  "kafka_enabled": false,
+  "postgres_enabled": false
+}

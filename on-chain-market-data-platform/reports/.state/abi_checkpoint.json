@@ -1,0 +1,185 @@
+{
+  "format_version": "1.0.0",
+  "sha256": "8e6beee1775170ed2c9dda9f80bb65919ef8c0bcb87fb4a64ba2871a429f443e",
+  "snapshot": {
+    "config": {
+      "chain_id": 1,
+      "schema_version": "1.0.0",
+      "safe_confirmations": 2,
+      "finalized_confirmations": 4,
+      "max_reorg_depth": 12,
+      "strict_abi": false
+    },
+    "checkpoint": {
+      "chain_id": 1,
+      "has_head": true,
+      "first_block_number": 300,
+      "last_block_number": 302,
+      "last_block_hash": "0x000000000000000000000000000000000000000000000000000000000000302a",
+      "safe_block": 300,
+      "finalized_block": 0,
+      "next_ingested_seq": 5,
+      "schema_version": "1.0.0"
+    },
+    "tokens": [
+      {
+        "chain_id": 1,
+        "address": "0x1000000000000000000000000000000000000001",
+        "symbol": "ZDEC",
+        "name": "Zero Decimal Synthetic Token",
+        "decimals": 0,
+        "metadata_version": "1.0.0"
+      },
+      {
+        "chain_id": 1,
+        "address": "0x1000000000000000000000000000000000000024",
+        "symbol": "HI24",
+        "name": "24-Decimal Synthetic Token",
+        "decimals": 24,
+        "metadata_version": "1.0.0"
+      },
+      {
+        "chain_id": 1,
+        "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "symbol": "WBTC",
+        "name": "Wrapped BTC (Synthetic)",
+        "decimals": 8,
+        "metadata_version": "1.0.0"
+      },
+      {
+        "chain_id": 1,
+        "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "symbol": "USDC",
+        "name": "USD Coin (Synthetic)",
+        "decimals": 6,
+        "metadata_version": "1.0.0"
+      },
+      {
+        "chain_id": 1,
+        "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "symbol": "WETH",
+        "name": "Wrapped Ether (Synthetic)",
+        "decimals": 18,
+        "metadata_version": "1.0.0"
+      }
+    ],
+    "pools": [
+      {
+        "chain_id": 1,
+        "address": "0x2000000000000000000000000000000000000002",
+        "protocol": "uniswap_v2",
+        "abi_version": "uniswap-v2-pair@1.0.0",
+        "token0_address": "0x1000000000000000000000000000000000000001",
+        "token1_address": "0x1000000000000000000000000000000000000024",
+        "fee_tier_bps": 5
+      },
+      {
+        "chain_id": 1,
+        "address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+        "protocol": "uniswap_v2",
+        "abi_version": "uniswap-v2-pair@1.0.0",
+        "token0_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "token1_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee_tier_bps": 30
+      },
+      {
+        "chain_id": 1,
+        "address": "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed",
+        "protocol": "uniswap_v3",
+        "abi_version": "uniswap-v3-pool@1.0.0",
+        "token0_address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "token1_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "fee_tier_bps": 30
+      }
+    ],
+    "blocks": [
+      {
+        "chain_id": 1,
+        "number": 300,
+        "hash": "0x000000000000000000000000000000000000000000000000000000000000300a",
+        "parent_hash": "0x0000000000000000000000000000000000000000000000000000000000000299",
+        "timestamp": 1700002000,
+        "is_canonical": true,
+        "finality_status": "SAFE",
+        "ingested_seq": 2,
+        "log_count": 1
+      },
+      {
+        "chain_id": 1,
+        "number": 301,
+        "hash": "0x000000000000000000000000000000000000000000000000000000000000301a",
+        "parent_hash": "0x000000000000000000000000000000000000000000000000000000000000300a",
+        "timestamp": 1700002012,
+        "is_canonical": true,
+        "finality_status": "PROVISIONAL",
+        "ingested_seq": 3,
+        "log_count": 1
+      },
+      {
+        "chain_id": 1,
+        "number": 302,
+        "hash": "0x000000000000000000000000000000000000000000000000000000000000302a",
+        "parent_hash": "0x000000000000000000000000000000000000000000000000000000000000301a",
+        "timestamp": 1700002024,
+        "is_canonical": true,
+        "finality_status": "PROVISIONAL",
+        "ingested_seq": 4,
+        "log_count": 1
+      }
+    ],
+    "swaps": [
+      {
+        "event_id": "1:0x000000000000000000000000000000000000000000000000000000000000300a:0x000000000000000000000000000000000000000000000000000000000000cc01:0:1.0.0",
+        "pool_address": "0x2000000000000000000000000000000000000002",
+        "sender": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "token_in_address": "0x1000000000000000000000000000000000000001",
+        "token_in_symbol": "ZDEC",
+        "token_in_decimals": 0,
+        "amount_in_raw": "42",
+        "amount_in_decimal": "42",
+        "token_out_address": "0x1000000000000000000000000000000000000024",
+        "token_out_symbol": "HI24",
+        "token_out_decimals": 24,
+        "amount_out_raw": "1000000000000000000000001",
+        "amount_out_decimal": "1.000000000000000000000001",
+        "provenance": {
+          "chain_id": 1,
+          "block_number": 300,
+          "block_hash": "0x000000000000000000000000000000000000000000000000000000000000300a",
+          "block_timestamp": 1700002000,
+          "tx_hash": "0x000000000000000000000000000000000000000000000000000000000000cc01",
+          "tx_index": 0,
+          "log_index": 0,
+          "contract_address": "0x2000000000000000000000000000000000000002",
+          "protocol": "uniswap_v2",
+          "abi_version": "uniswap-v2-pair@1.0.0",
+          "finality_status": "SAFE",
+          "is_canonical": true,
+          "source_id": "fixture:abi_mismatch_and_decimals@1.0.0",
+          "schema_version": "1.0.0",
+          "ingested_seq": 1
+        }
+      }
+    ],
+    "liquidity_events": [],
+    "reorgs": [],
+    "diagnostics": {
+      "blocks_processed": 3,
+      "canonical_blocks": 3,
+      "orphaned_blocks": 0,
+      "logs_seen": 3,
+      "duplicate_logs_skipped": 0,
+      "duplicate_blocks_skipped": 0,
+      "canonical_swaps": 1,
+      "orphaned_swaps": 0,
+      "canonical_liquidity_events": 0,
+      "orphaned_liquidity_events": 0,
+      "reorg_count": 0,
+      "missing_block_gaps": 0,
+      "decode_errors": 2,
+      "abi_mismatch_errors": 2,
+      "decimal_errors": 0
+    }
+  }
+}

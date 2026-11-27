@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "reference-hand-calculated-v1",
+  "description": "Deterministic equal-decimal (18/18) reference pool at P0=1.0 (tick=0) with range [-600, 600], L=1_000_000_000_000_000_000_000 (1000 human L), fee=0.30% (3000 pips), and two exact-input swaps staying strictly in range.",
+  "pool": {
+    "pool_id": "ref-tka-tkb-3000",
+    "chain_id": 1,
+    "venue": "uniswap_v3_sim",
+    "token0": {"symbol": "TKA", "decimals": 18, "address": "0x0000000000000000000000000000000000000010"},
+    "token1": {"symbol": "TKB", "decimals": 18, "address": "0x0000000000000000000000000000000000000011"},
+    "fee_pips": 3000,
+    "tick_spacing": 60,
+    "initial_sqrt_price_x96": "79228162514264337593543950336",
+    "background_liquidity": "0",
+    "require_finalized": true
+  },
+  "initial_position": {
+    "tick_lower": -600,
+    "tick_upper": 600,
+    "liquidity": "1000000000000000000000"
+  },
+  "cost_model": {
+    "gas_units_burn_mint": 280000,
+    "gas_units_swap": 120000,
+    "gas_price_gwei": "20",
+    "native_token_price_in_token1": "2000",
+    "rebalance_swap_fee_pips": 500,
+    "rebalance_slippage_bps": "2"
+  },
+  "swaps": [
+    {
+      "event_id": "ref-swap-01",
+      "timestamp_s": 1700003600,
+      "block_number": 18500300,
+      "zero_for_one": true,
+      "amount_in": "10000000000000000000",
+      "sqrt_price_limit_x96": "0",
+      "finality": "finalized"
+    },
+    {
+      "event_id": "ref-swap-02",
+      "timestamp_s": 1700007200,
+      "block_number": 18500600,
+      "zero_for_one": false,
+      "amount_in": "10000000000000000000",
+      "sqrt_price_limit_x96": "0",
+      "finality": "finalized"
+    }
+  ],
+  "metadata": {
+    "provenance": "Independent hand-calculated analytical reference fixture (M1 oracle)",
+    "hand_calculated_notes": {
+      "P0": "1.0",
+      "P_lower": "1.0001^-600 ≈ 0.9417673620",
+      "P_upper": "1.0001^600 ≈ 1.0618333673",
+      "sqrt_P_lower": "0.9704469908",
+      "sqrt_P_upper": "1.0304530039",
+      "initial_x_human": "L * (1 - 1/sqrt(P_upper)) ≈ 29.5530060448 TKA",
+      "initial_y_human": "L * (1 - sqrt(P_lower)) ≈ 29.5530091668 TKB",
+      "swap1_fee_token0_human": "0.03 TKA (0.30% of 10 TKA)",
+      "swap1_net_x_in_human": "9.97 TKA -> sqrt_P1 = L / (L + 9.97) = 1000 / 1009.97 ≈ 0.9901284197",
+      "swap1_y_out_human": "L * (1 - sqrt_P1) ≈ 9.8715803440 TKB",
+      "swap2_fee_token1_human": "0.03 TKB (0.30% of 10 TKB)",
+      "swap2_net_y_in_human": "9.97 TKB -> sqrt_P2 = sqrt_P1 + 9.97 / 1000 ≈ 1.0000984197"
+    },
+    "expected_tolerance_human": "0.000001"
+  }
+}

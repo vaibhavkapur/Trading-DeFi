@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "hand-calc-v2-single-v1",
+  "description": "Hand-calculable single constant-product pool fixture for exact reference verification.",
+  "chain_state": {
+    "chain_id": 31337,
+    "block_number": 1000,
+    "timestamp_ms": 1730000000000,
+    "finality": "finalized"
+  },
+  "tokens": [
+    { "id": "USDC", "symbol": "USDC", "decimals": 6 },
+    { "id": "WETH", "symbol": "WETH", "decimals": 18 }
+  ],
+  "pools": [
+    {
+      "id": "v2-hand-calc",
+      "venue": "uniswap_v2_mock",
+      "token0": "USDC",
+      "token1": "WETH",
+      "fee_ppm": 3000,
+      "gas_estimate": 100000,
+      "updated_at_ms": 1730000000000,
+      "updated_at_block": 1000,
+      "finality": "finalized",
+      "state": {
+        "kind": "constant_product",
+        "reserve0": "100000000000",
+        "reserve1": "50000000000000000000"
+      }
+    }
+  ],
+  "request": {
+    "request_id": "req-hand-001",
+    "token_in": "USDC",
+    "token_out": "WETH",
+    "amount_in": 1000000000,
+    "max_slippage_bps": 100,
+    "min_amount_out": null,
+    "gas_quote": {
+      "gas_price_wei": 10000000000,
+      "native_token_decimals": 18,
+      "native_token_price_in_out_e18": 1000000000000000000,
+      "base_tx_gas": 50000
+    },
+    "quote_expiry_ms": null,
+    "quote_expiry_block": null
+  }
+}

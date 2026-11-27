@@ -1,0 +1,10 @@
+{
+  "oracle_implementation": "python3-stdlib-independent-decoder",
+  "tolerance": "0 (exact integer and fixed-point decimal string equality)",
+  "passed": true,
+  "swaps_verified": 3,
+  "liquidity_events_verified": 4,
+  "pools_verified": 2,
+  "diffs_actual_vs_oracle": [],
+  "diffs_oracle_vs_expected": []
+}

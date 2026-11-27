@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "edge_cases_v1",
+  "description": "Deterministic edge cases: stale source, manipulated outlier venue, missing venue, unfinalized chain observation, and all-stale quorum failure.",
+  "scenarios": {
+    "stale_source": {
+      "evaluation_timestamp": "2026-11-27T12:05:00Z",
+      "prices": [
+        {
+          "observation_id": "px_stale_01",
+          "stablecoin": "USDC",
+          "venue": "coinbase_spot",
+          "venue_type": "cex",
+          "price_micro_usd": 999500,
+          "quote_depth_usd_cents": 5000000000,
+          "source_timestamp": "2026-11-27T12:04:50Z",
+          "ingest_timestamp": "2026-11-27T12:04:51Z",
+          "chain_id": "offchain",
+          "finality": "finalized",
+          "block_number": null
+        },
+        {
+          "observation_id": "px_stale_02",
+          "stablecoin": "USDC",
+          "venue": "curve_3pool",
+          "venue_type": "dex",
+          "price_micro_usd": 999000,
+          "quote_depth_usd_cents": 3000000000,
+          "source_timestamp": "2026-11-27T12:04:45Z",
+          "ingest_timestamp": "2026-11-27T12:04:46Z",
+          "chain_id": "ethereum-mainnet",
+          "finality": "finalized",
+          "block_number": 21000100
+        },
+        {
+          "observation_id": "px_stale_03_expired",
+          "stablecoin": "USDC",
+          "venue": "uniswap_v3_usdc_usdt",
+          "venue_type": "dex",
+          "price_micro_usd": 910000,
+          "quote_depth_usd_cents": 2000000000,
+          "source_timestamp": "2026-11-27T12:02:00Z",
+          "ingest_timestamp": "2026-11-27T12:02:02Z",
+          "chain_id": "ethereum-mainnet",
+          "finality": "finalized",
+          "block_number": 21000085
+        },
+        {
+          "observation_id": "px_stale_04",
+          "stablecoin": "USDC",
+          "venue": "chainlink_oracle",
+          "venue_type": "oracle",
+          "price_micro_usd": 999400,
+          "quote_depth_usd_cents": 0,
+          "source_timestamp": "2026-11-27T12:04:55Z",
+          "ingest_timestamp": "2026-11-27T12:04:56Z",
+          "chain_id": "ethereum-mainnet",
+          "finality": "finalized",
+          "block_number": 21000101
+        }
+      ],
+      "pools": [],
+      "attestations": []
+    },
+    "manipulated_outlier_source": {
+      "evaluation_timestamp": "2026-11-27T12:05:00Z",
+      "prices": [
+        {
+          "observation_id": "px_manip_01",
+          "stablecoin": "USDC",
+          "venue": "coinbase_spot",
+          "venue_type": "cex",
+          "price_micro_usd": 999600,
+          "quote_depth_usd_cents": 6000000000,
+          "source_timestamp": "2026-11-27T12:04:55Z",
+          "ingest_timestamp": "2026-11-27T12:04:56Z",
+          "chain_id": "offchain",
+          "finality": "finalized",
+          "block_number": null
+        },
+        {
+          "observation_id": "px_manip_02",
+          "stablecoin": "USDC",
+          "venue": "curve_3pool",
+          "venue_type": "dex",
+          "price_micro_usd": 999400,
+          "quote_depth_usd_cents": 4000000000,
+          "source_timestamp": "2026-11-27T12:04:52Z",
+          "ingest_timestamp": "2026-11-27T12:04:53Z",
+          "chain_id": "ethereum-mainnet",
+          "finality": "finalized",
+          "block_number": 21000100
+        },
+        {
+          "observation_id": "px_manip_03",
+          "stablecoin": "USDC",
+          "venue": "chainlink_oracle",
+          "venue_type": "oracle",
+          "price_micro_usd": 999500,
+          "quote_depth_usd_cents": 0,
+          "source_timestamp": "2026-11-27T12:04:54Z",
+          "ingest_timestamp": "2026-11-27T12:04:55Z",
+          "chain_id": "ethereum-mainnet",
+          "finality": "finalized",
+          "block_number": 21000101
+        },
+        {
+          "observation_id": "px_manip_04_spoofed",
+          "stablecoin": "USDC",
+          "venue": "uniswap_v3_usdc_usdt",
+          "venue_type": "dex",
+          "price_micro_usd": 850000,
+          "quote_depth_usd_cents": 25000000,
+          "source_timestamp": "2026-11-27T12:04:56Z",
+          "ingest_timestamp": "2026-11-27T12:04:57Z",
+          "chain_id": "ethereum-mainnet",
+          "finality": "finalized",
+          "block_number": 21000101
+        }
+      ],
+      "pools": [],
+      "attestations": []
+    },
+    "missing_venue": {
+      "evaluation_timestamp": "2026-11-27T12:05:00Z",
+      "prices": [
+        {
+          "observation_id": "px_miss_01",
+          "stablecoin": "USDC",
+          "venue": "coinbase_spot",
+          "venue_type": "cex",
+          "price_micro_usd": 999000,
+          "quote_depth_usd_cents": 5000000000,
+          "source_timestamp": "2026-11-27T12:04:55Z",
+          "ingest_timestamp": "2026-11-27T12:04:56Z",
+          "chain_id": "offchain",
+          "finality": "finalized",
+          "block_number": null
+        },
+        {
+          "observation_id": "px_miss_02",
+          "stablecoin": "USDC",
+          "venue": "curve_3pool",
+          "venue_type": "dex",
+          "price_micro_usd": 998500,
+          "quote_depth_usd_cents": 3000000000,
+          "source_timestamp": "2026-11-27T12:04:50Z",
+          "ingest_timestamp": "2026-11-27T12:04:51Z",
+          "chain_id": "ethereum-mainnet",
+          "finality": "finalized",
+          "block_number": 21000100
+        }
+      ],
+      "pools": [],
+      "attestations": []
+    },
+    "all_stale_quorum_failure": {
+      "evaluation_timestamp": "2026-11-27T12:15:00Z",
+      "prices": [
+        {
+          "observation_id": "px_allstale_01",
+          "stablecoin": "USDC",
+          "venue": "coinbase_spot",
+          "venue_type": "cex",
+          "price_micro_usd": 999900,
+          "quote_depth_usd_cents": 5000000000,
+          "source_timestamp": "2026-11-27T12:10:00Z",
+          "ingest_timestamp": "2026-11-27T12:10:01Z",
+          "chain_id": "offchain",
+          "finality": "finalized",
+          "block_number": null
+        },
+        {
+          "observation_id": "px_allstale_02",
+          "stablecoin": "USDC",
+          "venue": "curve_3pool",
+          "venue_type": "dex",
+          "price_micro_usd": 999800,
+          "quote_depth_usd_cents": 3000000000,
+          "source_timestamp": "2026-11-27T12:09:00Z",
+          "ingest_timestamp": "2026-11-27T12:09:01Z",
+          "chain_id": "ethereum-mainnet",
+          "finality": "finalized",
+          "block_number": 21000120
+        }
+      ],
+      "pools": [],
+      "attestations": []
+    },
+    "unfinalized_onchain": {
+      "evaluation_timestamp": "2026-11-27T12:05:00Z",
+      "prices": [
+        {
+          "observation_id": "px_unfin_01",
+          "stablecoin": "USDC",
+          "venue": "coinbase_spot",
+          "venue_type": "cex",
+          "price_micro_usd": 999500,
+          "quote_depth_usd_cents": 5000000000,
+          "source_timestamp": "2026-11-27T12:04:55Z",
+          "ingest_timestamp": "2026-11-27T12:04:56Z",
+          "chain_id": "offchain",
+          "finality": "finalized",
+          "block_number": null
+        },
+        {
+          "observation_id": "px_unfin_02",
+          "stablecoin": "USDC",
+          "venue": "curve_3pool",
+          "venue_type": "dex",
+          "price_micro_usd": 999200,
+          "quote_depth_usd_cents": 3000000000,
+          "source_timestamp": "2026-11-27T12:04:52Z",
+          "ingest_timestamp": "2026-11-27T12:04:53Z",
+          "chain_id": "ethereum-mainnet",
+          "finality": "finalized",
+          "block_number": 21000100
+        },
+        {
+          "observation_id": "px_unfin_03_reorg",
+          "stablecoin": "USDC",
+          "venue": "uniswap_v3_usdc_usdt",
+          "venue_type": "dex",
+          "price_micro_usd": 920000,
+          "quote_depth_usd_cents": 2000000000,
+          "source_timestamp": "2026-11-27T12:04:58Z",
+          "ingest_timestamp": "2026-11-27T12:04:59Z",
+          "chain_id": "ethereum-mainnet",
+          "finality": "unconfirmed",
+          "block_number": 21000102
+        }
+      ],
+      "pools": [],
+      "attestations": []
+    }
+  }
+}

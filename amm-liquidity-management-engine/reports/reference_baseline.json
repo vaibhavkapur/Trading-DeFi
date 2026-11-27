@@ -1,0 +1,79 @@
+{
+  "max_observed_abs_diff_human_tokens": "8.274192642122087989400272035E-19",
+  "metrics": {
+    "excess_return_vs_hodl_pct": "0.1015061025196856838838575592",
+    "final_hodl_value_token1": "59.11183923886818672950112491",
+    "final_impermanent_loss_token1": "-0.00000968642869294426513101",
+    "final_inventory_value_token1": "59.11182955243949378523599390",
+    "final_net_value_token1": "59.17183545790944840724477243",
+    "hodl_return_pct": "0.009842449924373348292295356201",
+    "initial_value_token1": "59.106021758274339362",
+    "max_drawdown_pct": "1.097396523153543595539050434",
+    "net_pnl_token1": "0.06581369963510904524477243",
+    "net_return_pct": "0.1113485524440590321761529154",
+    "pnl_vs_hodl_token1": "0.05999621904126167774364752",
+    "policy_name": "reference_passive",
+    "policy_type": "passive",
+    "rebalance_count": 0,
+    "time_in_range_pct": "100",
+    "total_fee_income_token1": "0.06000590546995462200877852822",
+    "total_rebalance_cost_token1": "0",
+    "total_rebalance_gas_cost_token1": "0",
+    "total_rebalance_swap_cost_token1": "0"
+  },
+  "report_type": "reference_baseline_reconciliation",
+  "run_id": "run-27a6e7a35e76",
+  "runtime": {
+    "machine": "arm64",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python_version": "3.9.6",
+    "schema_version": "1.0.0"
+  },
+  "scenario_id": "reference-hand-calculated-v1",
+  "step_comparisons": [
+    {
+      "abs_diff_token0": "8.274192538133683147349986880E-19",
+      "abs_diff_token1": "8.274192642122087989400272035E-19",
+      "analytical_amount0_human": "29.553010879137169680827419253813368314734998687960",
+      "analytical_amount1_human": "29.553010879137169680827419264212208798940027203500",
+      "analytical_il_ratio": "0",
+      "engine_amount0_human": "29.55301087913716968",
+      "engine_amount1_human": "29.55301087913716968",
+      "engine_il_ratio": "-3.383749980973837142765600330E-20",
+      "event_id": "init",
+      "fee_income_token1": "0",
+      "price": "1",
+      "step_index": 0
+    },
+    {
+      "abs_diff_token0": "8.274192432343787610002680408E-19",
+      "abs_diff_token1": "3.228102267898677476187131379E-19",
+      "analytical_amount0_human": "39.523010879137169680827419243234378761000268040760",
+      "analytical_amount1_human": "19.681430535166556692322810226789867747618713137940",
+      "analytical_il_ratio": "-0.00166505560898429646291902350969816718080852901532",
+      "engine_amount0_human": "39.52301087913716968",
+      "engine_amount1_human": "19.681430535166556692",
+      "engine_il_ratio": "-0.001665055608984296488124752545",
+      "event_id": "ref-swap-01",
+      "fee_income_token1": "0.02941062862231638624931081326",
+      "price": "0.98035428741054624098883668918180620881229532597991",
+      "step_index": 1
+    },
+    {
+      "abs_diff_token0": "7.418539533863549576893686670E-19",
+      "abs_diff_token1": "3.228102160623691785716354794E-19",
+      "analytical_amount0_human": "29.454600908583234449741853953386354957689368667010",
+      "analytical_amount1_human": "29.651430535166556692322810216062369178571635479400",
+      "analytical_il_ratio": "-1.6386613608486192304807786803870120652863531E-7",
+      "engine_amount0_human": "29.454600908583234449",
+      "engine_amount1_human": "29.651430535166556692",
+      "engine_il_ratio": "-1.638661360848857762324677804E-7",
+      "event_id": "ref-swap-02",
+      "fee_income_token1": "0.06000590546995462200877852822",
+      "price": "1.0001968489984874669658459072561428986001993809508",
+      "step_index": 2
+    }
+  ],
+  "tolerance_human_tokens": "0.000001",
+  "within_tolerance": true
+}

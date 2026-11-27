@@ -1,0 +1,138 @@
+{
+  "data_provenance": "synthetic_hand_calculated_fixture",
+  "oracle_comparison": {
+    "alice_funding_oracle": "-5.20000000",
+    "bob_funding_oracle": "5.20000000",
+    "discrepancies": {},
+    "passed": true,
+    "tolerance": "0.00000000"
+  },
+  "report_type": "reference_baseline",
+  "simulation": {
+    "accounts": {
+      "acct_alice": {
+        "account_id": "acct_alice",
+        "equity": "11969.80000000",
+        "free_margin": "6769.80000000",
+        "initial_margin_required": "5200.00000000",
+        "maintenance_margin_required": "2600.00000000",
+        "margin_ratio": "4.603769",
+        "positions": {
+          "BTC-USD-PERP": {
+            "cumulative_fees": "25.00000000",
+            "cumulative_funding": "-5.20000000",
+            "cumulative_realized_pnl": "0.00000000",
+            "entry_price": "50000.00000000",
+            "initial_margin_required": "5200.00000000",
+            "maintenance_margin_required": "2600.00000000",
+            "mark_price": "52000.00000000",
+            "notional": "52000.00000000",
+            "size": "1.000",
+            "symbol": "BTC-USD-PERP",
+            "unrealized_pnl": "2000.00000000"
+          }
+        },
+        "status": "HEALTHY",
+        "total_notional": "52000.00000000",
+        "unrealized_pnl": "2000.00000000",
+        "wallet_balance": "9969.80000000"
+      },
+      "acct_bob": {
+        "account_id": "acct_bob",
+        "equity": "7995.20000000",
+        "free_margin": "2795.20000000",
+        "initial_margin_required": "5200.00000000",
+        "maintenance_margin_required": "2600.00000000",
+        "margin_ratio": "3.075077",
+        "positions": {
+          "BTC-USD-PERP": {
+            "cumulative_fees": "10.00000000",
+            "cumulative_funding": "5.20000000",
+            "cumulative_realized_pnl": "0.00000000",
+            "entry_price": "50000.00000000",
+            "initial_margin_required": "5200.00000000",
+            "maintenance_margin_required": "2600.00000000",
+            "mark_price": "52000.00000000",
+            "notional": "52000.00000000",
+            "size": "-1.000",
+            "symbol": "BTC-USD-PERP",
+            "unrealized_pnl": "-2000.00000000"
+          }
+        },
+        "status": "HEALTHY",
+        "total_notional": "52000.00000000",
+        "unrealized_pnl": "-2000.00000000",
+        "wallet_balance": "9995.20000000"
+      }
+    },
+    "config_hash": "b6084c298f444a7278f4d04ba1818026621be4fa8c7c6ae7b7edebd8405d041b",
+    "counters": {
+      "collateral_pending_finality": 0,
+      "collateral_reorged": 0,
+      "collateral_settled": 2,
+      "duplicate_events_ignored": 0,
+      "duplicate_funding_ignored": 0,
+      "events_processed": 7,
+      "funding_events_applied": 1,
+      "liquidations_triggered": 0,
+      "margin_shortfalls_recorded": 0,
+      "margin_warnings_triggered": 0,
+      "price_ticks_processed": 2,
+      "trades_executed": 2,
+      "validation_errors": 0
+    },
+    "engine_version": "0.1.0",
+    "input_hash": "e86a35cf1159f5f935a81d02016daa0967f074bb0332e4af7e91a10a8ce5654a",
+    "insurance_fund_shortfall": "0.00000000",
+    "ledger_entry_count": 6,
+    "ledger_hash": "e1321a42adeb943f445f0e3fd31a54c4c00545684ab56418daae80418fb6fcfd",
+    "liquidations": [],
+    "reconciliation": {
+      "accounts": {
+        "acct_alice": {
+          "account_id": "acct_alice",
+          "equity": "11969.80000000",
+          "equity_discrepancy": "0.00000000",
+          "expected_equity": "11969.80000000",
+          "expected_wallet_from_components": "9969.80000000",
+          "ledger_sum": "9969.80000000",
+          "passed": true,
+          "unrealized_pnl": "2000.00000000",
+          "wallet_balance": "9969.80000000",
+          "wallet_component_discrepancy": "0.00000000",
+          "wallet_ledger_discrepancy": "0.00000000"
+        },
+        "acct_bob": {
+          "account_id": "acct_bob",
+          "equity": "7995.20000000",
+          "equity_discrepancy": "0.00000000",
+          "expected_equity": "7995.20000000",
+          "expected_wallet_from_components": "9995.20000000",
+          "ledger_sum": "9995.20000000",
+          "passed": true,
+          "unrealized_pnl": "-2000.00000000",
+          "wallet_balance": "9995.20000000",
+          "wallet_component_discrepancy": "0.00000000",
+          "wallet_ledger_discrepancy": "0.00000000"
+        }
+      },
+      "net_funding_across_accounts": "0.00000000",
+      "passed": true,
+      "tolerance": "0.00000000",
+      "total_accounts": 2,
+      "total_bad_debt_absorbed": "0.00000000",
+      "total_ledger_entries": 6
+    },
+    "replay_state_hash": "dd84acc0514aebad08d489542e6341d494a73f46096524c04fa52bd1a5e0baf2",
+    "replay_verified": true,
+    "run_id": "run_1d323740ec0bee13",
+    "runtime_env": {
+      "machine": "arm64",
+      "platform": "macOS-26.5.1-arm64-arm-64bit",
+      "python_version": "3.9.6"
+    },
+    "scenario_id": "reference_hand_calc",
+    "schema_version": "1.0.0",
+    "state_hash": "dd84acc0514aebad08d489542e6341d494a73f46096524c04fa52bd1a5e0baf2"
+  }
+}

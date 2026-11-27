@@ -1,0 +1,156 @@
+{
+  "metadata": {
+    "crate_name": "dex-aggregation-engine",
+    "crate_version": "0.1.0",
+    "schema_version": "1.0.0",
+    "target_os": "macos",
+    "target_arch": "aarch64",
+    "offline_mode": true
+  },
+  "fixture_id": "decimal-mismatch-v1",
+  "config": {
+    "schema_version": "1.0.0",
+    "max_hops": 3,
+    "max_candidate_paths": 32,
+    "max_splits": 4,
+    "split_granularity": 20,
+    "max_staleness_ms": 15000,
+    "max_block_lag": 3,
+    "min_finality": "latest",
+    "allow_partial_fill": false,
+    "quote_ttl_ms": 30000,
+    "quote_ttl_blocks": 2,
+    "seed": 42
+  },
+  "quote": {
+    "schema_version": "1.0.0",
+    "quote_id": "qt-4d7dd7ac958b98ef",
+    "request_id": "req-dec-001",
+    "token_in": "ZDEC",
+    "token_out": "WBTC",
+    "token_in_decimals": 0,
+    "token_out_decimals": 8,
+    "amount_in": 5000,
+    "gross_amount_out": 8235532,
+    "gas_cost_out_units": 16334,
+    "net_amount_out": 8219198,
+    "min_amount_out": 8153176,
+    "spot_amount_out": 8283407,
+    "price_impact_bps": 57,
+    "gas_summary": {
+      "base_tx_gas": 55000,
+      "swap_gas": 190000,
+      "total_gas_units": 245000,
+      "gas_price_wei": 20000000000,
+      "gas_cost_native_wei": "4900000000000000",
+      "gas_cost_out_units": 16334,
+      "native_token_decimals": 18,
+      "native_token_price_in_out_e18": 33333333333333333
+    },
+    "quoted_at_ms": 1730010000000,
+    "quoted_at_block": 22000000,
+    "valid_until_ms": 1730010030000,
+    "valid_until_block": 22000002,
+    "legs": [
+      {
+        "weight_bps": 10000,
+        "amount_in": 5000,
+        "amount_out": 8235532,
+        "spot_amount_out": 8283407,
+        "price_impact_bps": 57,
+        "gas_used": 190000,
+        "hops": [
+          {
+            "pool_id": "v2-zdec-usdc",
+            "venue": "uniswap_v2_mock",
+            "pool_kind": "constant_product",
+            "token_in": "ZDEC",
+            "token_out": "USDC",
+            "amount_in": 5000,
+            "amount_out": 4960273038,
+            "fee_amount": 15,
+            "spot_amount_out": 4985000000,
+            "price_impact_bps": 49,
+            "gas_used": 95000,
+            "ticks_crossed": 0
+          },
+          {
+            "pool_id": "v2-usdc-wbtc",
+            "venue": "uniswap_v2_mock",
+            "pool_kind": "constant_product",
+            "token_in": "USDC",
+            "token_out": "WBTC",
+            "amount_in": 4960273038,
+            "amount_out": 8235532,
+            "fee_amount": 14880820,
+            "spot_amount_out": 8242320,
+            "price_impact_bps": 8,
+            "gas_used": 95000,
+            "ticks_crossed": 0
+          }
+        ]
+      }
+    ],
+    "diagnostics": {
+      "pools_total": 3,
+      "pools_eligible": 3,
+      "pools_skipped_stale": 0,
+      "pools_skipped_finality": 0,
+      "pools_skipped_depleted": 0,
+      "candidate_paths_discovered": 1,
+      "candidate_paths_quoted": 1,
+      "candidate_paths_failed": 0,
+      "split_plans_evaluated": 1,
+      "events": []
+    },
+    "pool_state_checksum": "cce5ce6df74e653b90a422098fddc060547f380882c27a6c6c1095b8ee1b1eca"
+  },
+  "execution": {
+    "schema_version": "1.0.0",
+    "execution_id": "ex-9f46d618881fc167",
+    "quote_id": "qt-4d7dd7ac958b98ef",
+    "request_id": "req-dec-001",
+    "executed_at_ms": 1730010000000,
+    "executed_at_block": 22000000,
+    "finality": "finalized",
+    "amount_in": 5000,
+    "quoted_gross_out": 8235532,
+    "realized_gross_out": 8235532,
+    "min_amount_out": 8153176,
+    "realized_gas_units": 245000,
+    "realized_gas_cost_out": 16334,
+    "realized_net_out": 8219198,
+    "slippage_vs_quote_bps": 0,
+    "pre_state_checksum": "cce5ce6df74e653b90a422098fddc060547f380882c27a6c6c1095b8ee1b1eca",
+    "post_state_checksum": "5cf38647092fd8fc013c42174e9f81a6ccbcabd82f9906db761ad29f6c44b0ea",
+    "legs": [
+      {
+        "leg_index": 0,
+        "amount_in": 5000,
+        "amount_out": 8235532,
+        "gas_used": 190000,
+        "hops": [
+          {
+            "pool_id": "v2-zdec-usdc",
+            "token_in": "ZDEC",
+            "token_out": "USDC",
+            "amount_in": 5000,
+            "amount_out": 4960273038,
+            "gas_used": 95000,
+            "ticks_crossed": 0
+          },
+          {
+            "pool_id": "v2-usdc-wbtc",
+            "token_in": "USDC",
+            "token_out": "WBTC",
+            "amount_in": 4960273038,
+            "amount_out": 8235532,
+            "gas_used": 95000,
+            "ticks_crossed": 0
+          }
+        ]
+      }
+    ]
+  },
+  "oracle_comparison": null
+}

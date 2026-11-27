@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "config_id": "conservative-liquidity-first-v1",
+  "description": "Conservative liquidity-first constraints requiring higher idle buffer and stricter concentration limits.",
+  "horizon_days": 30,
+  "compounding_periods_per_year": 365,
+  "seed": 20260401,
+  "execution_mode": "PAPER_ONLY",
+  "approver_signoffs_required": 2,
+  "constraints": {
+    "max_protocol_weight_bps": 3500,
+    "max_market_weight_bps": 2500,
+    "min_idle_reserve_bps": 2000,
+    "max_idle_reserve_bps": 6000,
+    "max_pool_share_bps": 500,
+    "max_utilization_bps": 8500,
+    "max_risk_tier": 2,
+    "min_allocation_units": 10000000000,
+    "require_finalized": true,
+    "allow_paused_markets": false,
+    "max_oracle_staleness_sec": 1800,
+    "min_net_apy_bps": 100
+  }
+}

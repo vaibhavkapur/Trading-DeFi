@@ -1,0 +1,84 @@
+{
+  "actual_summary": {
+    "all_legs_reconciled_or_explicitly_unresolved": true,
+    "avg_settlement_delay_ms": 36000,
+    "inventory_exposure": {
+      "final_net_delta_atomic": -3000000000000000,
+      "peak_unhedged_abs_atomic": 1000000000000000000,
+      "time_weighted_avg_unhedged_atomic": 1000000000000000000,
+      "unhedged_duration_ms": 35980
+    },
+    "max_settlement_delay_ms": 36000,
+    "polars_available": false,
+    "reconciled_intents": 1,
+    "rejected_both_legs_intents": 0,
+    "total_cex_fee_quote_atomic": 2000000,
+    "total_dex_lp_fee_quote_atomic": 5999590,
+    "total_explicit_costs_quote_atomic": 13999590,
+    "total_gas_quote_atomic": 6000000,
+    "total_intents": 1,
+    "total_net_base_residual_atomic": 0,
+    "total_net_execution_shortfall_quote_atomic": -5802390,
+    "total_net_quote_pnl_atomic": 5802390,
+    "unresolved_intents": 0,
+    "unresolved_pending_settlements": 0
+  },
+  "config_sha256": "607d3fa47c0345034950edac12f3203653266f27b4684b73b483a6d06af782af",
+  "diffs": {},
+  "exact_match": true,
+  "input_sha256": "4148c52637fa894d93744265bf99af067b9fde1a78510cc528be905e4b9b5a9e",
+  "logical_output_sha256": "c92901d739a25e1ae03c91c9ce754cac678b0c44781b71ccac406562757f9922",
+  "oracle": {
+    "expected_final_available_balances": {
+      "cex_binance_mock": {
+        "ETH": 6000000000000000000,
+        "USDC": 17998000000
+      },
+      "dex_uniswap_v2_mock": {
+        "ETH": 3997000000000000000,
+        "USDC": 22013802390
+      }
+    },
+    "expected_reconciliation": {
+      "cex_leg": {
+        "executed_at_ms": 1520,
+        "fee_quote_atomic": 2000000,
+        "filled_base_atomic": 1000000000000000000,
+        "gross_quote_atomic": 2000000000,
+        "net_quote_atomic": 2002000000,
+        "settled_at_ms": 1520,
+        "status": "FILLED"
+      },
+      "dex_leg": {
+        "confirmations": 3,
+        "executed_at_ms": 13500,
+        "fee_quote_atomic": 5999590,
+        "filled_base_atomic": 1000000000000000000,
+        "finality_state": "FINALIZED",
+        "gas_cost_native_atomic": 3000000000000000,
+        "gas_cost_quote_atomic": 6000000,
+        "gross_quote_atomic": 2013802390,
+        "net_quote_atomic": 2007802390,
+        "settled_at_ms": 37500,
+        "status": "FILLED"
+      },
+      "intent_id": "intent-ref-001",
+      "net_base_residual_atomic": 0,
+      "net_execution_shortfall_quote_atomic": -5802390,
+      "net_quote_pnl_atomic": 5802390,
+      "reference_mid_price_e8": 199950000000,
+      "settlement_delay_ms": 36000,
+      "status": "RECONCILED",
+      "total_fee_quote_atomic": 7999590,
+      "total_gas_quote_atomic": 6000000
+    },
+    "oracle_method": "Exact hand-calculated integer Uniswap V2 & L2 orderbook arithmetic (zero tolerance).",
+    "scenario_id": "reference_atomic_arb",
+    "schema_version": "1.0.0",
+    "tolerance_atomic": 0
+  },
+  "run_id": "run-6ee9979810d1",
+  "scenario_id": "reference_atomic_arb",
+  "schema_version": "1.0.0",
+  "tolerance_atomic": 0
+}

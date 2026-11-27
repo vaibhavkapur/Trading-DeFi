@@ -1,0 +1,47 @@
+name: On-Chain Yield Portfolio Manager CI
+
+on:
+  push:
+    paths:
+      - "on-chain-yield-portfolio-manager/**"
+      - ".github/workflows/on-chain-yield-portfolio-manager.yml"
+  pull_request:
+    paths:
+      - "on-chain-yield-portfolio-manager/**"
+      - ".github/workflows/on-chain-yield-portfolio-manager.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    defaults:
+      run:
+        working-directory: on-chain-yield-portfolio-manager
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit and integration tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate canonical fixtures
+        run: |
+          PYTHONPATH=src python3 -m yield_pm validate \
+            --fixture data/fixtures/reference_hand_calc.json \
+            --config config/default.json
+          PYTHONPATH=src python3 -m yield_pm validate \
+            --fixture data/fixtures/synthetic_lending_markets.json \
+            --config config/default.json
+      - name: Verify deterministic demo replay
+        run: |
+          PYTHONPATH=src python3 -m yield_pm demo --reports-dir /tmp/ci_run_a
+          PYTHONPATH=src python3 -m yield_pm demo --reports-dir /tmp/ci_run_b
+          diff -u /tmp/ci_run_a/demo_run_output.json /tmp/ci_run_b/demo_run_output.json
+          diff -u /tmp/ci_run_a/paper_proposal_latest.json /tmp/ci_run_b/paper_proposal_latest.json
+      - name: Run benchmark suite
+        run: PYTHONPATH=src python3 -m yield_pm benchmark --reports-dir /tmp/ci_bench

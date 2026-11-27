@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "reference_atomic_arb",
+  "description": "Hand-calculated deterministic baseline fixture: Buy 1 ETH on CEX at 2000 USDC (10 bps fee), Sell 1 ETH on Uniswap V2 pool (100 ETH / 204000 USDC, 30 bps LP fee, 20 gwei * 150k gas = 6 USDC). Synthetic research fixture only.",
+  "tokens": {
+    "ETH": {
+      "decimals": 18,
+      "chain_id": 1
+    },
+    "USDC": {
+      "decimals": 6,
+      "chain_id": 1
+    }
+  },
+  "initial_balances": {
+    "cex_binance_mock": {
+      "ETH": 5000000000000000000,
+      "USDC": 20000000000
+    },
+    "dex_uniswap_v2_mock": {
+      "ETH": 5000000000000000000,
+      "USDC": 20000000000
+    }
+  },
+  "events": [
+    {
+      "event_id": "ev-book-1",
+      "event_type": "cex_book",
+      "venue": "cex_binance_mock",
+      "timestamp_ms": 1000,
+      "sequence_no": 1,
+      "payload": {
+        "base_symbol": "ETH",
+        "quote_symbol": "USDC",
+        "base_decimals": 18,
+        "quote_decimals": 6,
+        "bids": [
+          {"price": "1999.00", "size_base_atomic": 2000000000000000000}
+        ],
+        "asks": [
+          {"price": "2000.00", "size_base_atomic": 2000000000000000000},
+          {"price": "2005.00", "size_base_atomic": 5000000000000000000}
+        ]
+      }
+    },
+    {
+      "event_id": "ev-pool-1",
+      "event_type": "dex_pool",
+      "venue": "dex_uniswap_v2_mock",
+      "timestamp_ms": 1000,
+      "sequence_no": 2,
+      "payload": {
+        "pool_id": "pool_eth_usdc_v2",
+        "chain_id": 1,
+        "block_number": 21000000,
+        "base_symbol": "ETH",
+        "quote_symbol": "USDC",
+        "base_decimals": 18,
+        "quote_decimals": 6,
+        "reserve_base_atomic": 100000000000000000000,
+        "reserve_quote_atomic": 204000000000,
+        "lp_fee_bps": 30
+      }
+    },
+    {
+      "event_id": "ev-gas-1",
+      "event_type": "gas_update",
+      "venue": "dex_uniswap_v2_mock",
+      "timestamp_ms": 1000,
+      "sequence_no": 3,
+      "payload": {
+        "chain_id": 1,
+        "native_symbol": "ETH",
+        "native_decimals": 18,
+        "quote_symbol": "USDC",
+        "quote_decimals": 6,
+        "gas_price_wei": 20000000000,
+        "native_price_quote": "2000.00"
+      }
+    },
+    {
+      "event_id": "ev-intent-1",
+      "event_type": "intent",
+      "venue": "system",
+      "timestamp_ms": 1500,
+      "sequence_no": 4,
+      "payload": {
+        "intent_id": "intent-ref-001",
+        "base_symbol": "ETH",
+        "quote_symbol": "USDC",
+        "base_qty_atomic": 1000000000000000000,
+        "cex_venue": "cex_binance_mock",
+        "cex_side": "BUY",
+        "dex_venue": "dex_uniswap_v2_mock",
+        "dex_side": "SELL",
+        "cex_time_in_force": "FOK",
+        "dex_gas_units": 150000,
+        "cex_latency_ms": 20,
+        "dex_inclusion_delay_blocks": 1,
+        "dex_confirmation_blocks": 3
+      }
+    }
+  ]
+}

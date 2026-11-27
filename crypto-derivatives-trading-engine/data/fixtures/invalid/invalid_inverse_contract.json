@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "invalid_inverse_contract",
+  "description": "Invalid fixture verifying unsupported inverse_perpetual contracts are rejected explicitly.",
+  "contracts": [
+    {
+      "symbol": "BTCUSD-INVERSE",
+      "contract_type": "inverse_perpetual",
+      "base_asset": "BTC",
+      "quote_asset": "USD",
+      "settlement_asset": "BTC",
+      "settlement_decimals": 8,
+      "contract_multiplier": "1",
+      "tick_size": "0.5",
+      "lot_size": "1",
+      "initial_margin_rate": "0.10",
+      "maintenance_margin_rate": "0.05",
+      "maker_fee_rate": "0.0002",
+      "taker_fee_rate": "0.0005",
+      "liquidation_fee_rate": "0.005",
+      "funding_interval_ms": 28800000
+    }
+  ],
+  "events": []
+}

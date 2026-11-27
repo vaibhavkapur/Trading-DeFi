@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "crate_name": "dex-aggregation-engine",
+    "crate_version": "0.1.0",
+    "schema_version": "1.0.0",
+    "target_os": "macos",
+    "target_arch": "aarch64",
+    "offline_mode": true
+  },
+  "fixture_id": "reference-v2-v3-split-v1",
+  "config": {
+    "schema_version": "1.0.0",
+    "max_hops": 3,
+    "max_candidate_paths": 32,
+    "max_splits": 4,
+    "split_granularity": 20,
+    "max_staleness_ms": 15000,
+    "max_block_lag": 3,
+    "min_finality": "latest",
+    "allow_partial_fill": false,
+    "quote_ttl_ms": 30000,
+    "quote_ttl_blocks": 2,
+    "seed": 42
+  },
+  "iterations": 50,
+  "quote_id": "qt-aeac7960b23ab0a8",
+  "gross_amount_out": 97440511986468120339,
+  "gas_cost_out_units": 11590000000000000,
+  "net_amount_out": 97428921986468120339,
+  "min_amount_out": 96953309426535779737,
+  "total_gas_units": 579500,
+  "legs_count": 4,
+  "mean_latency_us": 2186,
+  "min_latency_us": 2047,
+  "max_latency_us": 2448,
+  "deterministic_across_runs": true
+}

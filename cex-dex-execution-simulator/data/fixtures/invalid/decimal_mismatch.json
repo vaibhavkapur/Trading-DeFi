@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "invalid_decimal_mismatch",
+  "description": "Invalid fixture: DEX pool reports USDC with 18 decimals instead of canonical 6 decimals; must raise DecimalMismatchError.",
+  "tokens": {
+    "ETH": {"decimals": 18, "chain_id": 1},
+    "USDC": {"decimals": 6, "chain_id": 1}
+  },
+  "initial_balances": {
+    "cex_binance_mock": {"ETH": 1000000000000000000, "USDC": 5000000000},
+    "dex_uniswap_v2_mock": {"ETH": 1000000000000000000, "USDC": 5000000000}
+  },
+  "events": [
+    {
+      "event_id": "dm-pool-1",
+      "event_type": "dex_pool",
+      "venue": "dex_uniswap_v2_mock",
+      "timestamp_ms": 1000,
+      "sequence_no": 1,
+      "payload": {
+        "pool_id": "pool_eth_usdc_bad_decimals",
+        "chain_id": 1,
+        "block_number": 21000400,
+        "base_symbol": "ETH",
+        "quote_symbol": "USDC",
+        "base_decimals": 18,
+        "quote_decimals": 18,
+        "reserve_base_atomic": 100000000000000000000,
+        "reserve_quote_atomic": 200000000000,
+        "lp_fee_bps": 30
+      }
+    }
+  ]
+}

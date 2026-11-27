@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=58.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-derivatives-trading-engine"
+version = "0.1.0"
+description = "Deterministic linear perpetual futures simulation engine with auditable Decimal accounting, funding accrual, liquidation transitions, and SQLite replay."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Trading-DeFi Contributors" }
+]
+# Zero third-party runtime dependencies: uses Python standard library only
+# (decimal, sqlite3, dataclasses, json, hashlib, logging, argparse, unittest).
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+cdte-sim = "crypto_derivatives.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

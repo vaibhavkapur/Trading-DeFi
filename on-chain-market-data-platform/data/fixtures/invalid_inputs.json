@@ -1,0 +1,64 @@
+{
+  "fixture_version": "1.0.0",
+  "description": "Invalid and boundary inputs for contract validation tests",
+  "cases": [
+    {
+      "name": "unsupported_decimals_37",
+      "type": "token",
+      "payload": {
+        "chain_id": 1,
+        "address": "0x9999999999999999999999999999999999999999",
+        "symbol": "BAD37",
+        "name": "Excessive Decimals",
+        "decimals": 37,
+        "metadata_version": "1.0.0"
+      },
+      "expected_error": "unsupported token decimals"
+    },
+    {
+      "name": "invalid_hex_block_hash",
+      "type": "block",
+      "payload": {
+        "chain_id": 1,
+        "number": 10,
+        "hash": "0x1234",
+        "parent_hash": "0x0000000000000000000000000000000000000000000000000000000000000009",
+        "timestamp": 1700000000,
+        "logs": []
+      },
+      "expected_error": "invalid 32-byte hash"
+    },
+    {
+      "name": "chain_id_mismatch",
+      "type": "block",
+      "payload": {
+        "chain_id": 42161,
+        "number": 10,
+        "hash": "0x0000000000000000000000000000000000000000000000000000000000000010",
+        "parent_hash": "0x0000000000000000000000000000000000000000000000000000000000000009",
+        "timestamp": 1700000000,
+        "logs": []
+      },
+      "expected_error": "invalid input"
+    },
+    {
+      "name": "unknown_topic0",
+      "type": "log",
+      "payload": {
+        "chain_id": 1,
+        "block_number": 100,
+        "block_hash": "0x000000000000000000000000000000000000000000000000000000000000100a",
+        "transaction_hash": "0x000000000000000000000000000000000000000000000000000000000000dd01",
+        "transaction_index": 0,
+        "log_index": 0,
+        "address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+        "topics": [
+          "0x9999999999999999999999999999999999999999999999999999999999999999"
+        ],
+        "data": "0x",
+        "abi_version": "uniswap-v2-pair@1.0.0"
+      },
+      "expected_error": "unknown event topic0"
+    }
+  ]
+}

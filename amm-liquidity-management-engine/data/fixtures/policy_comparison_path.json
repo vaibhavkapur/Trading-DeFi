@@ -1,0 +1,1246 @@
+{
+  "cost_model": {
+    "gas_price_gwei": "25",
+    "gas_units_burn_mint": 280000,
+    "gas_units_swap": 120000,
+    "native_token_price_in_token1": "2000",
+    "rebalance_slippage_bps": "2",
+    "rebalance_swap_fee_pips": 500
+  },
+  "description": "Deterministic seeded (seed=42) 120-step synthetic WETH/USDC swap stream with regime swings for Passive vs Periodic vs Threshold comparison.",
+  "fixture_sha256": "458cce30eb1a2888e4e7deaef48e8f851a583db2566a4f86c9c334c40d1ccef9",
+  "initial_position": {
+    "amount0": "25000000000000000000",
+    "amount1": "50000000000",
+    "tick_lower": -201520,
+    "tick_upper": -199120
+  },
+  "metadata": {
+    "provenance": "SyntheticSwapGenerator (offline deterministic)",
+    "seed": 42
+  },
+  "pool": {
+    "background_liquidity": "900000000000000000",
+    "chain_id": 1,
+    "fee_pips": 500,
+    "initial_sqrt_price_x96": "3543191142285914205922034",
+    "pool_id": "weth-usdc-500-syn42",
+    "require_finalized": true,
+    "tick_spacing": 10,
+    "token0": {
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "decimals": 18,
+      "symbol": "WETH"
+    },
+    "token1": {
+      "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "decimals": 6,
+      "symbol": "USDC"
+    },
+    "venue": "uniswap_v3_sim"
+  },
+  "scenario_id": "weth-usdc-policy-comparison-seed42",
+  "schema_version": "1.0.0",
+  "swaps": [
+    {
+      "amount_in": "293742470000",
+      "block_number": 18500300,
+      "event_id": "syn-42-0001",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700003600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "101790030000000000000",
+      "block_number": 18500600,
+      "event_id": "syn-42-0002",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700007200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "113419740000",
+      "block_number": 18500900,
+      "event_id": "syn-42-0003",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700010800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "33582595000000000000",
+      "block_number": 18501200,
+      "event_id": "syn-42-0004",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700014400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "277721670000",
+      "block_number": 18501500,
+      "event_id": "syn-42-0005",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700018000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "204166210000",
+      "block_number": 18501800,
+      "event_id": "syn-42-0006",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700021600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "122197645000000000000",
+      "block_number": 18502100,
+      "event_id": "syn-42-0007",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700025200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "404656490000",
+      "block_number": 18502400,
+      "event_id": "syn-42-0008",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700028800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "40684415000000000000",
+      "block_number": 18502700,
+      "event_id": "syn-42-0009",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700032400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "55766425000000000000",
+      "block_number": 18503000,
+      "event_id": "syn-42-0010",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700036000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "161814450000",
+      "block_number": 18503300,
+      "event_id": "syn-42-0011",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700039600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "59066155000000000000",
+      "block_number": 18503600,
+      "event_id": "syn-42-0012",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700043200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "167571640000",
+      "block_number": 18503900,
+      "event_id": "syn-42-0013",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700046800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "116921250000000000000",
+      "block_number": 18504200,
+      "event_id": "syn-42-0014",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700050400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "85945360000",
+      "block_number": 18504500,
+      "event_id": "syn-42-0015",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700054000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "103728600000",
+      "block_number": 18504800,
+      "event_id": "syn-42-0016",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700057600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "322416130000",
+      "block_number": 18505100,
+      "event_id": "syn-42-0017",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700061200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "173614400000",
+      "block_number": 18505400,
+      "event_id": "syn-42-0018",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700064800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "84993460000",
+      "block_number": 18505700,
+      "event_id": "syn-42-0019",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700068400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "90518470000",
+      "block_number": 18506000,
+      "event_id": "syn-42-0020",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700072000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "277636360000",
+      "block_number": 18506300,
+      "event_id": "syn-42-0021",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700075600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "212587010000",
+      "block_number": 18506600,
+      "event_id": "syn-42-0022",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700079200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "97637960000000000000",
+      "block_number": 18506900,
+      "event_id": "syn-42-0023",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700082800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "122266045000000000000",
+      "block_number": 18507200,
+      "event_id": "syn-42-0024",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700086400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "66990200000000000000",
+      "block_number": 18507500,
+      "event_id": "syn-42-0025",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700090000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "141310315000000000000",
+      "block_number": 18507800,
+      "event_id": "syn-42-0026",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700093600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "197666025000000000000",
+      "block_number": 18508100,
+      "event_id": "syn-42-0027",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700097200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "69812460000000000000",
+      "block_number": 18508400,
+      "event_id": "syn-42-0028",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700100800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "91004775000000000000",
+      "block_number": 18508700,
+      "event_id": "syn-42-0029",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700104400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "68590665000000000000",
+      "block_number": 18509000,
+      "event_id": "syn-42-0030",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700108000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "121471940000",
+      "block_number": 18509300,
+      "event_id": "syn-42-0031",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700111600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "55320115000000000000",
+      "block_number": 18509600,
+      "event_id": "syn-42-0032",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700115200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "202662740000",
+      "block_number": 18509900,
+      "event_id": "syn-42-0033",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700118800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "64228645000000000000",
+      "block_number": 18510200,
+      "event_id": "syn-42-0034",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700122400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "91081820000000000000",
+      "block_number": 18510500,
+      "event_id": "syn-42-0035",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700126000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "276804160000",
+      "block_number": 18510800,
+      "event_id": "syn-42-0036",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700129600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "138331590000",
+      "block_number": 18511100,
+      "event_id": "syn-42-0037",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700133200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "198614980000000000000",
+      "block_number": 18511400,
+      "event_id": "syn-42-0038",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700136800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "125197080000",
+      "block_number": 18511700,
+      "event_id": "syn-42-0039",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700140400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "106079945000000000000",
+      "block_number": 18512000,
+      "event_id": "syn-42-0040",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700144000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "89619675000000000000",
+      "block_number": 18512300,
+      "event_id": "syn-42-0041",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700147600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "392963130000",
+      "block_number": 18512600,
+      "event_id": "syn-42-0042",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700151200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "136875430000000000000",
+      "block_number": 18512900,
+      "event_id": "syn-42-0043",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700154800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "427500000000000000000",
+      "block_number": 18513200,
+      "event_id": "syn-42-0044",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700158400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "122415385000000000000",
+      "block_number": 18513500,
+      "event_id": "syn-42-0045",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700162000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "102638000000000000000",
+      "block_number": 18513800,
+      "event_id": "syn-42-0046",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700165600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "159351670000",
+      "block_number": 18514100,
+      "event_id": "syn-42-0047",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700169200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "104323680000000000000",
+      "block_number": 18514400,
+      "event_id": "syn-42-0048",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700172800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "45030760000",
+      "block_number": 18514700,
+      "event_id": "syn-42-0049",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700176400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "145574010000",
+      "block_number": 18515000,
+      "event_id": "syn-42-0050",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700180000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "81584765000000000000",
+      "block_number": 18515300,
+      "event_id": "syn-42-0051",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700183600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "83834080000",
+      "block_number": 18515600,
+      "event_id": "syn-42-0052",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700187200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "80207075000000000000",
+      "block_number": 18515900,
+      "event_id": "syn-42-0053",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700190800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "154451570000",
+      "block_number": 18516200,
+      "event_id": "syn-42-0054",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700194400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "557538660000",
+      "block_number": 18516500,
+      "event_id": "syn-42-0055",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700198000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "68883645000000000000",
+      "block_number": 18516800,
+      "event_id": "syn-42-0056",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700201600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "321620980000",
+      "block_number": 18517100,
+      "event_id": "syn-42-0057",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700205200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "567598780000",
+      "block_number": 18517400,
+      "event_id": "syn-42-0058",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700208800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "117069640000",
+      "block_number": 18517700,
+      "event_id": "syn-42-0059",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700212400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "53320365000000000000",
+      "block_number": 18518000,
+      "event_id": "syn-42-0060",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700216000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "75262230000",
+      "block_number": 18518300,
+      "event_id": "syn-42-0061",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700219600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "150370560000",
+      "block_number": 18518600,
+      "event_id": "syn-42-0062",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700223200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "90456530000000000000",
+      "block_number": 18518900,
+      "event_id": "syn-42-0063",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700226800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "209449160000",
+      "block_number": 18519200,
+      "event_id": "syn-42-0064",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700230400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "239483600000",
+      "block_number": 18519500,
+      "event_id": "syn-42-0065",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700234000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "62997350000000000000",
+      "block_number": 18519800,
+      "event_id": "syn-42-0066",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700237600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "236741330000",
+      "block_number": 18520100,
+      "event_id": "syn-42-0067",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700241200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "176067870000",
+      "block_number": 18520400,
+      "event_id": "syn-42-0068",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700244800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "101115245000000000000",
+      "block_number": 18520700,
+      "event_id": "syn-42-0069",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700248400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "37292155000000000000",
+      "block_number": 18521000,
+      "event_id": "syn-42-0070",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700252000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "126007430000",
+      "block_number": 18521300,
+      "event_id": "syn-42-0071",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700255600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "166358490000",
+      "block_number": 18521600,
+      "event_id": "syn-42-0072",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700259200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "111794385000000000000",
+      "block_number": 18521900,
+      "event_id": "syn-42-0073",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700262800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "369495090000",
+      "block_number": 18522200,
+      "event_id": "syn-42-0074",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700266400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "48180010000000000000",
+      "block_number": 18522500,
+      "event_id": "syn-42-0075",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700270000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "427500000000000000000",
+      "block_number": 18522800,
+      "event_id": "syn-42-0076",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700273600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "71969340000000000000",
+      "block_number": 18523100,
+      "event_id": "syn-42-0077",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700277200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "92119980000000000000",
+      "block_number": 18523400,
+      "event_id": "syn-42-0078",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700280800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "67747540000000000000",
+      "block_number": 18523700,
+      "event_id": "syn-42-0079",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700284400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "77040060000000000000",
+      "block_number": 18524000,
+      "event_id": "syn-42-0080",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700288000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "72558435000000000000",
+      "block_number": 18524300,
+      "event_id": "syn-42-0081",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700291600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "142029940000",
+      "block_number": 18524600,
+      "event_id": "syn-42-0082",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700295200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "273969170000",
+      "block_number": 18524900,
+      "event_id": "syn-42-0083",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700298800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "113127330000000000000",
+      "block_number": 18525200,
+      "event_id": "syn-42-0084",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700302400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "226269005000000000000",
+      "block_number": 18525500,
+      "event_id": "syn-42-0085",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700306000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "246008675000000000000",
+      "block_number": 18525800,
+      "event_id": "syn-42-0086",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700309600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "117841800000000000000",
+      "block_number": 18526100,
+      "event_id": "syn-42-0087",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700313200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "35837420000000000000",
+      "block_number": 18526400,
+      "event_id": "syn-42-0088",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700316800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "56254440000000000000",
+      "block_number": 18526700,
+      "event_id": "syn-42-0089",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700320400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "121053750000000000000",
+      "block_number": 18527000,
+      "event_id": "syn-42-0090",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700324000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "91248260000",
+      "block_number": 18527300,
+      "event_id": "syn-42-0091",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700327600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "23342260000000000000",
+      "block_number": 18527600,
+      "event_id": "syn-42-0092",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700331200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "53077450000000000000",
+      "block_number": 18527900,
+      "event_id": "syn-42-0093",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700334800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "239872055000000000000",
+      "block_number": 18528200,
+      "event_id": "syn-42-0094",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700338400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "55028180000000000000",
+      "block_number": 18528500,
+      "event_id": "syn-42-0095",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700342000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "114041990000000000000",
+      "block_number": 18528800,
+      "event_id": "syn-42-0096",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700345600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "160961920000000000000",
+      "block_number": 18529100,
+      "event_id": "syn-42-0097",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700349200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "144182070000",
+      "block_number": 18529400,
+      "event_id": "syn-42-0098",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700352800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "855000000000",
+      "block_number": 18529700,
+      "event_id": "syn-42-0099",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700356400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "365440300000",
+      "block_number": 18530000,
+      "event_id": "syn-42-0100",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700360000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "494497610000",
+      "block_number": 18530300,
+      "event_id": "syn-42-0101",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700363600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "58957095000000000000",
+      "block_number": 18530600,
+      "event_id": "syn-42-0102",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700367200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "215459810000",
+      "block_number": 18530900,
+      "event_id": "syn-42-0103",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700370800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "163425745000000000000",
+      "block_number": 18531200,
+      "event_id": "syn-42-0104",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700374400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "292063060000",
+      "block_number": 18531500,
+      "event_id": "syn-42-0105",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700378000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "182586390000",
+      "block_number": 18531800,
+      "event_id": "syn-42-0106",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700381600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "55933910000",
+      "block_number": 18532100,
+      "event_id": "syn-42-0107",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700385200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "361227240000",
+      "block_number": 18532400,
+      "event_id": "syn-42-0108",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700388800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "178416840000",
+      "block_number": 18532700,
+      "event_id": "syn-42-0109",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700392400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "138977020000",
+      "block_number": 18533000,
+      "event_id": "syn-42-0110",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700396000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "103838990000",
+      "block_number": 18533300,
+      "event_id": "syn-42-0111",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700399600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "136853770000",
+      "block_number": 18533600,
+      "event_id": "syn-42-0112",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700403200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "54189330000000000000",
+      "block_number": 18533900,
+      "event_id": "syn-42-0113",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700406800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "136854910000",
+      "block_number": 18534200,
+      "event_id": "syn-42-0114",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700410400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "118137725000000000000",
+      "block_number": 18534500,
+      "event_id": "syn-42-0115",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700414000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "89931275000000000000",
+      "block_number": 18534800,
+      "event_id": "syn-42-0116",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700417600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "158324530000",
+      "block_number": 18535100,
+      "event_id": "syn-42-0117",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700421200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "66337645000000000000",
+      "block_number": 18535400,
+      "event_id": "syn-42-0118",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700424800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "193368130000",
+      "block_number": 18535700,
+      "event_id": "syn-42-0119",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700428400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "397746950000",
+      "block_number": 18536000,
+      "event_id": "syn-42-0120",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700432000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "raw-venue-payloads-v1",
+  "provenance": "Synthetic protocol-shaped venue payloads for testing boundary adapter normalization.",
+  "chain": {
+    "chain_id": 1,
+    "chain_name": "ethereum-sim",
+    "block_number": 21005400,
+    "block_timestamp_utc": "2026-04-01T11:58:00Z",
+    "finality": "finalized"
+  },
+  "native_gas_context": {
+    "gas_price_gwei": 25,
+    "native_token_price_usd_e8": 320000000000
+  },
+  "aave_v3_reserves": [
+    {
+      "market_id": "aave-v3-raw-usdc",
+      "symbol": "USDC",
+      "decimals": 6,
+      "underlying_asset": "0x0000000000000000000000000000000000000001",
+      "liquidity_rate_ray": "54000000000000000000000000",
+      "reward_rate_ray": "2500000000000000000000000",
+      "reserve_factor_bps": 1000,
+      "total_atoken_supply": 45000000000000,
+      "total_variable_debt": 35100000000000,
+      "available_liquidity": 9900000000000,
+      "supply_cap_tokens": 60000000,
+      "is_paused": false,
+      "entry_gas_units": 180000,
+      "exit_gas_units": 210000,
+      "oracle_price_usd_e8": 99990000,
+      "oracle_timestamp_utc": "2026-04-01T11:55:00Z"
+    }
+  ],
+  "compound_v3_comets": [
+    {
+      "market_id": "comp-v3-raw-usdc",
+      "base_symbol": "USDC",
+      "base_decimals": 6,
+      "base_token": "0x0000000000000000000000000000000000000001",
+      "supply_rate_per_second_wad": "1537924912",
+      "reward_apr_bps": 45,
+      "protocol_fee_bps": 800,
+      "total_supply_base": 32000000000000,
+      "total_borrow_base": 23680000000000,
+      "supply_cap_base": 45000000000000,
+      "withdraw_paused": false,
+      "entry_gas_units": 160000,
+      "exit_gas_units": 185000,
+      "oracle_price_usd_e8": 99990000,
+      "oracle_timestamp_utc": "2026-04-01T11:56:00Z"
+    }
+  ],
+  "erc4626_vaults": [
+    {
+      "market_id": "vault-raw-usdc",
+      "protocol_id": "morpho-blue",
+      "asset_symbol": "USDC",
+      "asset_decimals": 6,
+      "asset_address": "0x0000000000000000000000000000000000000001",
+      "gross_apr_bps": 720,
+      "performance_fee_bps": 1200,
+      "total_assets": 8500000000000,
+      "deployed_assets": 7140000000000,
+      "idle_liquidity": 1360000000000,
+      "deposit_cap": 10000000000000,
+      "max_withdraw_per_epoch": 500000000000,
+      "exit_fee_bps": 5,
+      "paused": false,
+      "entry_gas_units": 240000,
+      "exit_gas_units": 275000,
+      "oracle_price_usd_e8": 99990000,
+      "oracle_timestamp_utc": "2026-04-01T11:57:00Z"
+    }
+  ]
+}

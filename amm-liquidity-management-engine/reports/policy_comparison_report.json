@@ -1,0 +1,575 @@
+{
+  "config_metadata": {
+    "config_id": "default-weth-usdc-policy-comparison-v1",
+    "seed": 42
+  },
+  "report_type": "policy_comparison",
+  "results": [
+    {
+      "cost_model": {
+        "gas_price_gwei": "25",
+        "gas_units_burn_mint": 280000,
+        "gas_units_swap": 120000,
+        "native_token_price_in_token1": "2000",
+        "rebalance_slippage_bps": "2",
+        "rebalance_swap_fee_pips": 500
+      },
+      "diagnostics": {
+        "rebalances_executed": 0,
+        "rebalances_skipped_cooldown": 0,
+        "steps_in_range": 115,
+        "steps_out_of_range": 5,
+        "swaps_processed": 120,
+        "tick_boundary_crossings": 2,
+        "warnings": [],
+        "zero_fee_swaps": 0
+      },
+      "initial_amount0": "25000000000000000000",
+      "initial_amount1": "50000000000",
+      "input_hash": "935a28d2040219ca90c8b39309810145857645a718e13f5e67a5a46d42ff1a80",
+      "metrics": {
+        "excess_return_vs_hodl_pct": "0.2336396505826703898851860213",
+        "final_hodl_value_token1": "100517.2725009930238216630844",
+        "final_impermanent_loss_token1": "-22.6948008265689126727182",
+        "final_inventory_value_token1": "100494.5777001664549089903662",
+        "final_net_value_token1": "100750.9121515756942115482704",
+        "hodl_return_pct": "0.5172725009930238216630935672",
+        "initial_value_token1": "99999.99999999999999999999088",
+        "max_drawdown_pct": "14.39200046668886898230283421",
+        "net_pnl_token1": "750.91215157569421154827952",
+        "net_return_pct": "0.7509121515756942115482795885",
+        "pnl_vs_hodl_token1": "233.6396505826703898851860",
+        "policy_name": "passive_narrow_1200",
+        "policy_type": "passive",
+        "rebalance_count": 0,
+        "time_in_range_pct": "95.83333333333333333333333333",
+        "total_fee_income_token1": "256.3344514092393025579042305",
+        "total_rebalance_cost_token1": "0",
+        "total_rebalance_gas_cost_token1": "0",
+        "total_rebalance_swap_cost_token1": "0"
+      },
+      "policy_config": {
+        "compound_fees": false,
+        "half_width_ticks": 1200,
+        "min_cooldown_steps": 0,
+        "name": "passive_narrow_1200",
+        "policy_type": "passive",
+        "rebalance_interval_steps": null,
+        "threshold_ratio": null
+      },
+      "pool_config": {
+        "background_liquidity": "900000000000000000",
+        "chain_id": 1,
+        "fee_pips": 500,
+        "initial_sqrt_price_x96": "3543191142285914205922034",
+        "pool_id": "weth-usdc-500-syn42",
+        "require_finalized": true,
+        "tick_spacing": 10,
+        "token0": {
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "decimals": 18,
+          "symbol": "WETH"
+        },
+        "token1": {
+          "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "decimals": 6,
+          "symbol": "USDC"
+        },
+        "venue": "uniswap_v3_sim"
+      },
+      "rebalances": [],
+      "run_id": "run-935a28d20402",
+      "schema_version": "1.0.0"
+    },
+    {
+      "cost_model": {
+        "gas_price_gwei": "25",
+        "gas_units_burn_mint": 280000,
+        "gas_units_swap": 120000,
+        "native_token_price_in_token1": "2000",
+        "rebalance_slippage_bps": "2",
+        "rebalance_swap_fee_pips": 500
+      },
+      "diagnostics": {
+        "rebalances_executed": 5,
+        "rebalances_skipped_cooldown": 0,
+        "steps_in_range": 94,
+        "steps_out_of_range": 26,
+        "swaps_processed": 120,
+        "tick_boundary_crossings": 3,
+        "warnings": [],
+        "zero_fee_swaps": 0
+      },
+      "initial_amount0": "25000000000000000000",
+      "initial_amount1": "50000000000",
+      "input_hash": "3eab35847906b9eb79a95a6db378c871d58e51d3a19222ec8c909bfacb23cce3",
+      "metrics": {
+        "excess_return_vs_hodl_pct": "-16.70275544873613264667719852",
+        "final_hodl_value_token1": "100494.0013336977903090511872",
+        "final_impermanent_loss_token1": "-16821.12352188594166383942039",
+        "final_inventory_value_token1": "83672.87781181184864521176681",
+        "final_net_value_token1": "83791.24588496165766237399021",
+        "hodl_return_pct": "0.4940013336977903090511963651",
+        "initial_value_token1": "99999.99999999999999999999088",
+        "max_drawdown_pct": "21.63259650410166547010265845",
+        "net_pnl_token1": "-16208.75411503834233762600067",
+        "net_return_pct": "-16.20875411503834233762600215",
+        "pnl_vs_hodl_token1": "-16702.75544873613264667719699",
+        "policy_name": "periodic_every_24_steps",
+        "policy_type": "periodic",
+        "rebalance_count": 5,
+        "time_in_range_pct": "78.33333333333333333333333333",
+        "total_fee_income_token1": "218.3680731498090171622234016",
+        "total_rebalance_cost_token1": "239.8139975244094387733682670",
+        "total_rebalance_gas_cost_token1": "100.00",
+        "total_rebalance_swap_cost_token1": "139.8139975244094387733682670"
+      },
+      "policy_config": {
+        "compound_fees": false,
+        "half_width_ticks": 1200,
+        "min_cooldown_steps": 0,
+        "name": "periodic_every_24_steps",
+        "policy_type": "periodic",
+        "rebalance_interval_steps": 24,
+        "threshold_ratio": null
+      },
+      "pool_config": {
+        "background_liquidity": "900000000000000000",
+        "chain_id": 1,
+        "fee_pips": 500,
+        "initial_sqrt_price_x96": "3543191142285914205922034",
+        "pool_id": "weth-usdc-500-syn42",
+        "require_finalized": true,
+        "tick_spacing": 10,
+        "token0": {
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "decimals": 18,
+          "symbol": "WETH"
+        },
+        "token1": {
+          "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "decimals": 6,
+          "symbol": "USDC"
+        },
+        "venue": "uniswap_v3_sim"
+      },
+      "rebalances": [
+        {
+          "amount0_after": "23859991320903310676",
+          "amount0_before": "10842805573565737837",
+          "amount1_after": "51413778302",
+          "amount1_before": "79287040395",
+          "current_tick": -199636,
+          "fees_collected_0": "7777595092761928",
+          "fees_collected_1": "30849877",
+          "gas_cost_token1": "20.00",
+          "new_liquidity": "19020031903904589",
+          "new_range": {
+            "tick_lower": -200840,
+            "tick_upper": -198440
+          },
+          "old_range": {
+            "tick_lower": -201520,
+            "tick_upper": -199120
+          },
+          "price_token1_per_token0": "2139.7674850903831694432363070911070018919829570151",
+          "reason": "periodic_interval_24",
+          "step_index": 24,
+          "swap_cost_token1": "19.5112834651",
+          "swap_performed": true,
+          "timestamp_s": 1700086400,
+          "total_cost_token1": "39.5112834651",
+          "unallocated_0": "848",
+          "unallocated_1": "0"
+        },
+        {
+          "amount0_after": "24536449141626725631",
+          "amount0_before": "49378974822298107387",
+          "amount1_after": "46240260478",
+          "amount1_before": "0",
+          "current_tick": -201023,
+          "fees_collected_0": "19239442400289692",
+          "fees_collected_1": "13011887",
+          "gas_cost_token1": "20.00",
+          "new_liquidity": "18291839826570136",
+          "new_range": {
+            "tick_lower": -202230,
+            "tick_upper": -199830
+          },
+          "old_range": {
+            "tick_lower": -200840,
+            "tick_upper": -198440
+          },
+          "price_token1_per_token0": "1862.6387642908696800824102440575984037086317323355",
+          "reason": "periodic_interval_24",
+          "step_index": 48,
+          "swap_cost_token1": "32.3908559343728919672411575177283961607395562600798176596275",
+          "swap_performed": true,
+          "timestamp_s": 1700172800,
+          "total_cost_token1": "52.39085593437289196724115752",
+          "unallocated_0": "478633658",
+          "unallocated_1": "0"
+        },
+        {
+          "amount0_after": "22717715666517780922",
+          "amount0_before": "1931413513038952936",
+          "amount1_after": "47484272688",
+          "amount1_before": "90717466961",
+          "current_tick": -199927,
+          "fees_collected_0": "5735369698448885",
+          "fees_collected_1": "33588713",
+          "gas_cost_token1": "20.00",
+          "new_liquidity": "17835798981928525",
+          "new_range": {
+            "tick_lower": -201130,
+            "tick_upper": -198730
+          },
+          "old_range": {
+            "tick_lower": -202230,
+            "tick_upper": -199830
+          },
+          "price_token1_per_token0": "2078.4327446995370263882236170331272745524937009726",
+          "reason": "periodic_interval_24",
+          "step_index": 72,
+          "swap_cost_token1": "30.2632359911",
+          "swap_performed": true,
+          "timestamp_s": 1700259200,
+          "total_cost_token1": "50.2632359911",
+          "unallocated_0": "1157",
+          "unallocated_1": "0"
+        },
+        {
+          "amount0_after": "23424418902014217024",
+          "amount0_before": "46980793986154937128",
+          "amount1_after": "40701905531",
+          "amount1_before": "0",
+          "current_tick": -201767,
+          "fees_collected_0": "15947702364129502",
+          "fees_collected_1": "7632038",
+          "gas_cost_token1": "20.00",
+          "new_liquidity": "16767823292922364",
+          "new_range": {
+            "tick_lower": -202970,
+            "tick_upper": -200570
+          },
+          "old_range": {
+            "tick_lower": -201130,
+            "tick_upper": -198730
+          },
+          "price_token1_per_token0": "1729.0613125988238937536246733521517526271374666696",
+          "reason": "periodic_interval_24",
+          "step_index": 96,
+          "swap_cost_token1": "28.5112917760365468061271095187967499450947279203758717728241",
+          "swap_performed": true,
+          "timestamp_s": 1700345600,
+          "total_cost_token1": "48.51129177603654680612710952",
+          "unallocated_0": "83994457",
+          "unallocated_1": "0"
+        },
+        {
+          "amount0_after": "20594337557505321163",
+          "amount0_before": "83994457",
+          "amount1_after": "42077257488",
+          "amount1_before": "83702015143",
+          "current_tick": -200213,
+          "fees_collected_0": "3505717059778355",
+          "fees_collected_1": "27842315",
+          "gas_cost_token1": "20.00",
+          "new_liquidity": "15985962024600486",
+          "new_range": {
+            "tick_lower": -201420,
+            "tick_upper": -199020
+          },
+          "old_range": {
+            "tick_lower": -202970,
+            "tick_upper": -200570
+          },
+          "price_token1_per_token0": "2019.7600533479116123620474866952101606447339274570",
+          "reason": "periodic_interval_24",
+          "step_index": 120,
+          "swap_cost_token1": "29.1373303578",
+          "swap_performed": true,
+          "timestamp_s": 1700432000,
+          "total_cost_token1": "49.1373303578",
+          "unallocated_0": "714",
+          "unallocated_1": "1"
+        }
+      ],
+      "run_id": "run-3eab35847906",
+      "schema_version": "1.0.0"
+    },
+    {
+      "cost_model": {
+        "gas_price_gwei": "25",
+        "gas_units_burn_mint": 280000,
+        "gas_units_swap": 120000,
+        "native_token_price_in_token1": "2000",
+        "rebalance_slippage_bps": "2",
+        "rebalance_swap_fee_pips": 500
+      },
+      "diagnostics": {
+        "rebalances_executed": 2,
+        "rebalances_skipped_cooldown": 0,
+        "steps_in_range": 118,
+        "steps_out_of_range": 2,
+        "swaps_processed": 120,
+        "tick_boundary_crossings": 2,
+        "warnings": [],
+        "zero_fee_swaps": 0
+      },
+      "initial_amount0": "25000000000000000000",
+      "initial_amount1": "50000000000",
+      "input_hash": "ff8f3cfdb397e7d88ec40a5b39e64257a06ce95273fa5fe35bc0a2716308d03f",
+      "metrics": {
+        "excess_return_vs_hodl_pct": "-6.113200364011598836982305508",
+        "final_hodl_value_token1": "100514.7295758743012739286911",
+        "final_impermanent_loss_token1": "-6341.53389566899500198970855",
+        "final_inventory_value_token1": "94173.19568020530627193898255",
+        "final_net_value_token1": "94401.52921186270243694638615",
+        "hodl_return_pct": "0.5147295758743012739287002669",
+        "initial_value_token1": "99999.99999999999999999999088",
+        "max_drawdown_pct": "13.25162842458713720257910123",
+        "net_pnl_token1": "-5598.47078813729756305360473",
+        "net_return_pct": "-5.598470788137297563053605241",
+        "pnl_vs_hodl_token1": "-6113.20036401159883698230495",
+        "policy_name": "threshold_edge_100pct",
+        "policy_type": "threshold",
+        "rebalance_count": 2,
+        "time_in_range_pct": "98.33333333333333333333333333",
+        "total_fee_income_token1": "268.3335316573961650074035964",
+        "total_rebalance_cost_token1": "104.2351384610248570300258907",
+        "total_rebalance_gas_cost_token1": "40.00",
+        "total_rebalance_swap_cost_token1": "64.23513846102485703002589073"
+      },
+      "policy_config": {
+        "compound_fees": false,
+        "half_width_ticks": 1200,
+        "min_cooldown_steps": 2,
+        "name": "threshold_edge_100pct",
+        "policy_type": "threshold",
+        "rebalance_interval_steps": null,
+        "threshold_ratio": "1.0"
+      },
+      "pool_config": {
+        "background_liquidity": "900000000000000000",
+        "chain_id": 1,
+        "fee_pips": 500,
+        "initial_sqrt_price_x96": "3543191142285914205922034",
+        "pool_id": "weth-usdc-500-syn42",
+        "require_finalized": true,
+        "tick_spacing": 10,
+        "token0": {
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "decimals": 18,
+          "symbol": "WETH"
+        },
+        "token1": {
+          "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "decimals": 6,
+          "symbol": "USDC"
+        },
+        "venue": "uniswap_v3_sim"
+      },
+      "rebalances": [
+        {
+          "amount0_after": "25733176279100269932",
+          "amount0_before": "51557514250415312041",
+          "amount1_after": "45379763494",
+          "amount1_before": "0",
+          "current_tick": -201599,
+          "fees_collected_0": "57847116652129489",
+          "fees_collected_1": "89613702",
+          "gas_cost_token1": "20.00",
+          "new_liquidity": "18557171698122133",
+          "new_range": {
+            "tick_lower": -202800,
+            "tick_upper": -200400
+          },
+          "old_range": {
+            "tick_lower": -201520,
+            "tick_upper": -199120
+          },
+          "price_token1_per_token0": "1758.4788284539843231292412208964896419799131510410",
+          "reason": "out_of_range_breach",
+          "step_index": 94,
+          "swap_cost_token1": "31.7880861065248570300258907265899295895496485719231433860202",
+          "swap_performed": true,
+          "timestamp_s": 1700338400,
+          "total_cost_token1": "51.78808610652485703002589073",
+          "unallocated_0": "368512656",
+          "unallocated_1": "0"
+        },
+        {
+          "amount0_after": "23343569171293345968",
+          "amount0_before": "368512656",
+          "amount1_after": "47071900992",
+          "amount1_before": "93424832928",
+          "current_tick": -200391,
+          "fees_collected_0": "5580087456976019",
+          "fees_collected_1": "34017745",
+          "gas_cost_token1": "20.00",
+          "new_liquidity": "18001675792571077",
+          "new_range": {
+            "tick_lower": -201600,
+            "tick_upper": -199200
+          },
+          "old_range": {
+            "tick_lower": -202800,
+            "tick_upper": -200400
+          },
+          "price_token1_per_token0": "1984.2931705721828583314442986447579205011946519752",
+          "reason": "out_of_range_breach",
+          "step_index": 111,
+          "swap_cost_token1": "32.4470523545",
+          "swap_performed": true,
+          "timestamp_s": 1700399600,
+          "total_cost_token1": "52.4470523545",
+          "unallocated_0": "274",
+          "unallocated_1": "1"
+        }
+      ],
+      "run_id": "run-ff8f3cfdb397",
+      "schema_version": "1.0.0"
+    },
+    {
+      "cost_model": {
+        "gas_price_gwei": "25",
+        "gas_units_burn_mint": 280000,
+        "gas_units_swap": 120000,
+        "native_token_price_in_token1": "2000",
+        "rebalance_slippage_bps": "2",
+        "rebalance_swap_fee_pips": 500
+      },
+      "diagnostics": {
+        "rebalances_executed": 2,
+        "rebalances_skipped_cooldown": 0,
+        "steps_in_range": 120,
+        "steps_out_of_range": 0,
+        "swaps_processed": 120,
+        "tick_boundary_crossings": 0,
+        "warnings": [],
+        "zero_fee_swaps": 0
+      },
+      "initial_amount0": "25000000000000000000",
+      "initial_amount1": "50000000000",
+      "input_hash": "6fc930a02a81f63c557c504ddb2eec3cc63d32a28ac670fc19c60a510f9535dd",
+      "metrics": {
+        "excess_return_vs_hodl_pct": "-3.952480766534425268935384380",
+        "final_hodl_value_token1": "100518.7005279249996350268120",
+        "final_impermanent_loss_token1": "-4183.56704689853240821084847",
+        "final_inventory_value_token1": "96335.13348102646722681596353",
+        "final_net_value_token1": "96566.21976139057436609142798",
+        "hodl_return_pct": "0.5187005279249996350268211673",
+        "initial_value_token1": "99999.99999999999999999999088",
+        "max_drawdown_pct": "12.57503648153409595059283312",
+        "net_pnl_token1": "-3433.78023860942563390856290",
+        "net_return_pct": "-3.433780238609425633908563213",
+        "pnl_vs_hodl_token1": "-3952.48076653442526893538402",
+        "policy_name": "threshold_proactive_80pct",
+        "policy_type": "threshold",
+        "rebalance_count": 2,
+        "time_in_range_pct": "100",
+        "total_fee_income_token1": "271.0862803641071392754644511",
+        "total_rebalance_cost_token1": "94.74541628477016288698330748",
+        "total_rebalance_gas_cost_token1": "40.00",
+        "total_rebalance_swap_cost_token1": "54.74541628477016288698330748"
+      },
+      "policy_config": {
+        "compound_fees": false,
+        "half_width_ticks": 1200,
+        "min_cooldown_steps": 2,
+        "name": "threshold_proactive_80pct",
+        "policy_type": "threshold",
+        "rebalance_interval_steps": null,
+        "threshold_ratio": "0.8"
+      },
+      "pool_config": {
+        "background_liquidity": "900000000000000000",
+        "chain_id": 1,
+        "fee_pips": 500,
+        "initial_sqrt_price_x96": "3543191142285914205922034",
+        "pool_id": "weth-usdc-500-syn42",
+        "require_finalized": true,
+        "tick_spacing": 10,
+        "token0": {
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "decimals": 18,
+          "symbol": "WETH"
+        },
+        "token1": {
+          "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "decimals": 6,
+          "symbol": "USDC"
+        },
+        "venue": "uniswap_v3_sim"
+      },
+      "rebalances": [
+        {
+          "amount0_after": "25603277435404468692",
+          "amount0_before": "47785532024074211942",
+          "amount1_after": "46689851904",
+          "amount1_before": "6741204102",
+          "current_tick": -201353,
+          "fees_collected_0": "55436286407062768",
+          "fees_collected_1": "88667336",
+          "gas_cost_token1": "20.00",
+          "new_liquidity": "18775891710177288",
+          "new_range": {
+            "tick_lower": -202560,
+            "tick_upper": -200160
+          },
+          "old_range": {
+            "tick_lower": -201520,
+            "tick_upper": -199120
+          },
+          "price_token1_per_token0": "1802.1897316855328108045925024007820284824448137452",
+          "reason": "threshold_drift_0.861",
+          "step_index": 90,
+          "swap_cost_token1": "27.9836420112701628869833074777865443986022442705977692547123",
+          "swap_performed": true,
+          "timestamp_s": 1700324000,
+          "total_cost_token1": "47.98364201127016288698330748",
+          "unallocated_0": "368020245",
+          "unallocated_1": "0"
+        },
+        {
+          "amount0_after": "24052878292826280715",
+          "amount0_before": "4801240561718032313",
+          "amount1_after": "47798229176",
+          "amount1_before": "86029335281",
+          "current_tick": -200390,
+          "fees_collected_0": "8876344590880461",
+          "fees_collected_1": "35546706",
+          "gas_cost_token1": "20.00",
+          "new_liquidity": "18412936320088154",
+          "new_range": {
+            "tick_lower": -201590,
+            "tick_upper": -199190
+          },
+          "old_range": {
+            "tick_lower": -202560,
+            "tick_upper": -200160
+          },
+          "price_token1_per_token0": "1984.4724310905267148933873436100419445106119883963",
+          "reason": "threshold_drift_0.808",
+          "step_index": 111,
+          "swap_cost_token1": "26.7617742735",
+          "swap_performed": true,
+          "timestamp_s": 1700399600,
+          "total_cost_token1": "46.7617742735",
+          "unallocated_0": "1234",
+          "unallocated_1": "0"
+        }
+      ],
+      "run_id": "run-6fc930a02a81",
+      "schema_version": "1.0.0"
+    }
+  ],
+  "runtime": {
+    "machine": "arm64",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python_version": "3.9.6",
+    "schema_version": "1.0.0"
+  },
+  "scenario_id": "weth-usdc-policy-comparison-seed42"
+}

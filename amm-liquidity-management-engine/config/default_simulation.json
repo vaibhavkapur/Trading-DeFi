@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "config_id": "default-weth-usdc-policy-comparison-v1",
+  "seed": 42,
+  "fixture_path": "data/fixtures/policy_comparison_path.json",
+  "cost_model": {
+    "gas_units_burn_mint": 280000,
+    "gas_units_swap": 120000,
+    "gas_price_gwei": "25",
+    "native_token_price_in_token1": "2000",
+    "rebalance_swap_fee_pips": 500,
+    "rebalance_slippage_bps": "2"
+  },
+  "policies": [
+    {
+      "name": "passive_narrow_1200",
+      "policy_type": "passive",
+      "half_width_ticks": 1200,
+      "min_cooldown_steps": 0,
+      "compound_fees": false
+    },
+    {
+      "name": "periodic_every_24_steps",
+      "policy_type": "periodic",
+      "half_width_ticks": 1200,
+      "rebalance_interval_steps": 24,
+      "min_cooldown_steps": 0,
+      "compound_fees": false
+    },
+    {
+      "name": "threshold_edge_100pct",
+      "policy_type": "threshold",
+      "half_width_ticks": 1200,
+      "threshold_ratio": "1.0",
+      "min_cooldown_steps": 2,
+      "compound_fees": false
+    },
+    {
+      "name": "threshold_proactive_80pct",
+      "policy_type": "threshold",
+      "half_width_ticks": 1200,
+      "threshold_ratio": "0.8",
+      "min_cooldown_steps": 2,
+      "compound_fees": false
+    }
+  ]
+}

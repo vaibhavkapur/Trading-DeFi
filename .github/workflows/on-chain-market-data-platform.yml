@@ -1,0 +1,37 @@
+name: On-Chain Market Data Platform CI
+
+on:
+  push:
+    paths:
+      - "on-chain-market-data-platform/**"
+      - ".github/workflows/on-chain-market-data-platform.yml"
+  pull_request:
+    paths:
+      - "on-chain-market-data-platform/**"
+      - ".github/workflows/on-chain-market-data-platform.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: on-chain-market-data-platform
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: on-chain-market-data-platform/go.mod
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run vet, race tests, demo, benchmark, and oracle check
+        run: bash scripts/run_all_checks.sh

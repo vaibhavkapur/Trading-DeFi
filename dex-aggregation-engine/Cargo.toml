@@ -1,0 +1,21 @@
+[package]
+name = "dex-aggregation-engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Offline cost-aware DEX swap routing, split optimization, and atomic execution simulator"
+
+[dependencies]
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+
+[lib]
+name = "dex_aggregation_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dex-agg"
+path = "src/main.rs"

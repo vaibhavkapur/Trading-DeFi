@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "config_id": "default-deterministic-v1",
+  "description": "Deterministic baseline configuration for offline CEX-DEX execution simulation.",
+  "seed": 42,
+  "scheduler_backend": "stdlib_heap",
+  "quote_max_age_ms": 2000,
+  "confirmation_blocks_required": 3,
+  "block_time_ms": 12000,
+  "settlement_timeout_ms": 120000,
+  "allow_partial_cex_fills": false,
+  "enforce_strict_decimals": true,
+  "clock_offsets_ms": {
+    "cex_binance_mock": 0,
+    "dex_uniswap_v2_mock": 0
+  },
+  "venues": {
+    "cex_binance_mock": {
+      "venue_type": "cex",
+      "taker_fee_bps": 10,
+      "maker_fee_bps": 5,
+      "withdrawal_settlement_ms": 30000
+    },
+    "dex_uniswap_v2_mock": {
+      "venue_type": "dex",
+      "chain_id": 1,
+      "lp_fee_bps": 30,
+      "default_gas_units": 150000
+    }
+  }
+}

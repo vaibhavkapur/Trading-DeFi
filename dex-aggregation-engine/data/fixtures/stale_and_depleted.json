@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "stale-and-depleted-boundary-v1",
+  "description": "Boundary fixture with one stale pool, one depleted pool, and one healthy fallback pool.",
+  "chain_state": {
+    "chain_id": 31337,
+    "block_number": 20000010,
+    "timestamp_ms": 1730000100000,
+    "finality": "safe"
+  },
+  "tokens": [
+    { "id": "USDC", "symbol": "USDC", "decimals": 6 },
+    { "id": "WETH", "symbol": "WETH", "decimals": 18 }
+  ],
+  "pools": [
+    {
+      "id": "stale-cheap-pool",
+      "venue": "uniswap_v2_mock",
+      "token0": "USDC",
+      "token1": "WETH",
+      "fee_ppm": 100,
+      "gas_estimate": 90000,
+      "updated_at_ms": 1730000050000,
+      "updated_at_block": 20000000,
+      "finality": "finalized",
+      "state": {
+        "kind": "constant_product",
+        "reserve0": "10000000000000",
+        "reserve1": "6000000000000000000000"
+      }
+    },
+    {
+      "id": "depleted-pool",
+      "venue": "uniswap_v2_mock",
+      "token0": "USDC",
+      "token1": "WETH",
+      "fee_ppm": 3000,
+      "gas_estimate": 95000,
+      "updated_at_ms": 1730000099000,
+      "updated_at_block": 20000010,
+      "finality": "safe",
+      "state": {
+        "kind": "constant_product",
+        "reserve0": "1000000000",
+        "reserve1": "0"
+      }
+    },
+    {
+      "id": "fresh-healthy-pool",
+      "venue": "uniswap_v2_mock",
+      "token0": "USDC",
+      "token1": "WETH",
+      "fee_ppm": 3000,
+      "gas_estimate": 95000,
+      "updated_at_ms": 1730000099500,
+      "updated_at_block": 20000010,
+      "finality": "safe",
+      "state": {
+        "kind": "constant_product",
+        "reserve0": "2000000000000",
+        "reserve1": "1000000000000000000000"
+      }
+    }
+  ],
+  "request": {
+    "request_id": "req-boundary-001",
+    "token_in": "USDC",
+    "token_out": "WETH",
+    "amount_in": 10000000000,
+    "max_slippage_bps": 50,
+    "min_amount_out": null,
+    "gas_quote": {
+      "gas_price_wei": 15000000000,
+      "native_token_decimals": 18,
+      "native_token_price_in_out_e18": 1000000000000000000,
+      "base_tx_gas": 55000
+    },
+    "quote_expiry_ms": null,
+    "quote_expiry_block": null
+  }
+}

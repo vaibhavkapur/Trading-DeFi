@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0.0",
+  "proposal_id": "prop-814e17e3913e6405",
+  "status": "PENDING_APPROVAL",
+  "execution_mode": "PAPER_ONLY",
+  "live_execution_disabled": true,
+  "approval_required": true,
+  "approver_signoffs_required": 2,
+  "created_at_utc": "2026-04-01T12:00:00Z",
+  "portfolio_id": "paper-treasury-1m-usdc",
+  "config_id": "default-balanced-v1",
+  "input_digest": "a8309b543e85da60175a731e8ef29d3a705c791a080ed9db1a6bf2f5ceb62363",
+  "config_digest": "88e8f9f61d3fbea0c45a5d89761448873160566c7922ffa5217ad4b0783976c5",
+  "chain_contexts": [
+    {
+      "chain_id": 1,
+      "chain_name": "ethereum-sim",
+      "block_number": 21005400,
+      "block_timestamp_utc": "2026-04-01T11:58:00Z",
+      "finality": "finalized"
+    }
+  ],
+  "actions": [
+    {
+      "sequence": 1,
+      "action_type": "WITHDRAW",
+      "market_id": "aave-v3-eth-usdc",
+      "protocol_id": "aave-v3",
+      "asset_symbol": "USDC",
+      "amount_units": 234583333333,
+      "estimated_gas_units_quote": 22000000,
+      "max_exit_fee_bps": 0,
+      "rationale": "Reduce exposure from 351250000000 to 116666666667 base units (reason: MAX_PROTOCOL_WEIGHT)"
+    },
+    {
+      "sequence": 2,
+      "action_type": "WITHDRAW",
+      "market_id": "comp-v3-eth-usdc",
+      "protocol_id": "compound-v3",
+      "asset_symbol": "USDC",
+      "amount_units": 150750000000,
+      "estimated_gas_units_quote": 20000000,
+      "max_exit_fee_bps": 0,
+      "rationale": "Reduce exposure from 250750000000 to 100000000000 base units (reason: MIN_IDLE_RESERVE)"
+    },
+    {
+      "sequence": 3,
+      "action_type": "DEPOSIT",
+      "market_id": "aave-v3-prime-usdc",
+      "protocol_id": "aave-v3",
+      "asset_symbol": "USDC",
+      "amount_units": 333333333333,
+      "estimated_gas_units_quote": 19000000,
+      "max_exit_fee_bps": 0,
+      "rationale": "Increase exposure from 0 to 333333333333 base units (expected net APY 547 bps, risk-adj 487 bps)"
+    },
+    {
+      "sequence": 4,
+      "action_type": "DEPOSIT",
+      "market_id": "morpho-steakhouse-usdc",
+      "protocol_id": "morpho-blue",
+      "asset_symbol": "USDC",
+      "amount_units": 202000000000,
+      "estimated_gas_units_quote": 30000000,
+      "max_exit_fee_bps": 5,
+      "rationale": "Increase exposure from 148000000000 to 350000000000 base units (expected net APY 694 bps, risk-adj 584 bps)"
+    }
+  ],
+  "allocation_summary": {
+    "total_portfolio_units": 1000000000000,
+    "deployed_units": 900000000000,
+    "target_idle_units": 100000000000,
+    "idle_weight_bps": 1000,
+    "total_gross_yield_units": 4963698628,
+    "total_protocol_fee_units": 533684934,
+    "total_gas_cost_units": 91000000,
+    "total_net_yield_units": 4339013694,
+    "portfolio_gross_apy_bps": 604,
+    "portfolio_net_apy_bps": 528,
+    "portfolio_risk_adjusted_apy_bps": 460,
+    "protocol_weights_bps": {
+      "aave-v3": 4500,
+      "compound-v3": 1000,
+      "morpho-blue": 3500
+    }
+  },
+  "stress_summaries": [
+    {
+      "scenario_id": "rate-shock-downside",
+      "scenario_name": "Rate Shock (-250 bps across pools, utilization +1200 bps)",
+      "requested_redemption_units": 350000000000,
+      "total_net_redeemed_units": 349852500000,
+      "total_unredeemable_units": 73750000000,
+      "redemption_shortfall_units": 147500000,
+      "liquidity_coverage_bps": 9995,
+      "unredeemable_share_bps": 737,
+      "stressed_portfolio_net_apy_bps": 1589
+    },
+    {
+      "scenario_id": "paused-withdrawal-liquidity-run",
+      "scenario_name": "Paused Withdrawal + 60% Redemption Run",
+      "requested_redemption_units": 600000000000,
+      "total_net_redeemed_units": 498497333333,
+      "total_unredeemable_units": 501266666667,
+      "redemption_shortfall_units": 101502666667,
+      "liquidity_coverage_bps": 8308,
+      "unredeemable_share_bps": 5012,
+      "stressed_portfolio_net_apy_bps": 1284
+    },
+    {
+      "scenario_id": "missing-oracle-freeze",
+      "scenario_name": "Missing Oracle Feed on Compound v3",
+      "requested_redemption_units": 500000000000,
+      "total_net_redeemed_units": 499918000000,
+      "total_unredeemable_units": 167666666667,
+      "redemption_shortfall_units": 82000000,
+      "liquidity_coverage_bps": 9998,
+      "unredeemable_share_bps": 1676,
+      "stressed_portfolio_net_apy_bps": 490
+    },
+    {
+      "scenario_id": "severe-protocol-tail-event",
+      "scenario_name": "Severe Tail Event (Pause + Oracle Outage + 2% Bad Debt)",
+      "requested_redemption_units": 750000000000,
+      "total_net_redeemed_units": 316476666667,
+      "total_unredeemable_units": 676333333333,
+      "redemption_shortfall_units": 433523333333,
+      "liquidity_coverage_bps": 4219,
+      "unredeemable_share_bps": 6763,
+      "stressed_portfolio_net_apy_bps": 1701
+    }
+  ],
+  "policy_checks": [
+    {
+      "check": "portfolio_conservation",
+      "passed": true,
+      "detail": "conservation_delta_units=0"
+    },
+    {
+      "check": "idle_reserve_within_bounds",
+      "passed": true,
+      "detail": "idle_weight_bps=1000"
+    },
+    {
+      "check": "protocol_concentration_within_cap",
+      "passed": true,
+      "detail": "max_observed_protocol_weight_bps=4500"
+    },
+    {
+      "check": "paper_only_execution_guard",
+      "passed": true,
+      "detail": "execution_mode=PAPER_ONLY"
+    }
+  ],
+  "warnings": [
+    "Stress scenario 'rate-shock-downside' leaves 73750000000 base units (737 bps) unredeemable (coverage 9995 bps).",
+    "Stress scenario 'paused-withdrawal-liquidity-run' leaves 501266666667 base units (5012 bps) unredeemable (coverage 8308 bps).",
+    "Stress scenario 'missing-oracle-freeze' leaves 167666666667 base units (1676 bps) unredeemable (coverage 9998 bps).",
+    "Stress scenario 'severe-protocol-tail-event' leaves 676333333333 base units (6763 bps) unredeemable (coverage 4219 bps).",
+    "Stress scenario 'severe-protocol-tail-event' incurs 7000000000 base units of simulated principal loss."
+  ],
+  "disclaimer": "PAPER RESEARCH PROPOSAL ONLY. Live execution, funded wallets, and transaction signing are permanently disabled in this prototype. Yield is variable and protocol losses are possible; human approval and independent security/risk review are required before any operational action."
+}

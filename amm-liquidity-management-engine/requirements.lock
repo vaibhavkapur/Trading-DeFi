@@ -1,0 +1,9 @@
+# Runtime Dependency Lock — amm-liquidity-management-engine
+# Schema: pip requirements lock (stdlib-only zero external runtime dependencies)
+# Verified Python runtime: >=3.9 (tested on Python 3.9.6)
+#
+# Intentional design decision (ADR-0001):
+# Core CLMM math uses Python exact arbitrary-precision integers (Q64.96, Q128.128)
+# and stdlib decimal.Decimal for boundary conversion / analytical oracle verification.
+# Standard library test runner (unittest) and CLI (argparse) are used so the project
+# runs deterministically offline with zero third-party package dependencies.

@@ -1,0 +1,116 @@
+{
+  "description": "Explicit price path crossing below tick_lower, trading out-of-range, crossing above tick_upper, trading out-of-range, and returning to P0.",
+  "fixture_sha256": "e1bacd8324b7e23e5d967e35aadef6b3f0fed989b001d1d538b7a3bee32037d4",
+  "initial_position": {
+    "amount0": "10000000000000000000",
+    "amount1": "20000000000",
+    "tick_lower": -201360,
+    "tick_upper": -199320
+  },
+  "metadata": {
+    "provenance": "Deterministic targeted boundary-crossing fixture",
+    "target_prices": [
+      "1900",
+      "1650",
+      "1600",
+      "1950",
+      "2400",
+      "2500",
+      "2000"
+    ]
+  },
+  "pool": {
+    "background_liquidity": "2000000000000000",
+    "chain_id": 1,
+    "fee_pips": 3000,
+    "initial_sqrt_price_x96": "3543191142285914205922034",
+    "pool_id": "weth-usdc-boundary-cross-3000",
+    "require_finalized": true,
+    "tick_spacing": 60,
+    "token0": {
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "decimals": 18,
+      "symbol": "WETH"
+    },
+    "token1": {
+      "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "decimals": 6,
+      "symbol": "USDC"
+    },
+    "venue": "uniswap_v3_sim"
+  },
+  "scenario_id": "boundary-crossing-roundtrip-v1",
+  "schema_version": "1.0.0",
+  "swaps": [
+    {
+      "amount_in": "1000000000000000000000000",
+      "block_number": 18500300,
+      "event_id": "path-0001",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "3453475538820956156228900",
+      "timestamp_s": 1700003600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "1000000000000000000000000",
+      "block_number": 18500600,
+      "event_id": "path-0002",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "3218263174973113236043588",
+      "timestamp_s": 1700007200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "1000000000000000000000000",
+      "block_number": 18500900,
+      "event_id": "path-0003",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "3169126500570573503741758",
+      "timestamp_s": 1700010800,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "1000000000000000000000000",
+      "block_number": 18501200,
+      "event_id": "path-0004",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "3498620926022713237135550",
+      "timestamp_s": 1700014400,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "1000000000000000000000000",
+      "block_number": 18501500,
+      "event_id": "path-0005",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "3881371428364983705067955",
+      "timestamp_s": 1700018000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "1000000000000000000000000",
+      "block_number": 18501800,
+      "event_id": "path-0006",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "3961408125713216879677197",
+      "timestamp_s": 1700021600,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "1000000000000000000000000",
+      "block_number": 18502100,
+      "event_id": "path-0007",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "3543191142285914205922034",
+      "timestamp_s": 1700025200,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    }
+  ]
+}

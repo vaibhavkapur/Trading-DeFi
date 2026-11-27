@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Stablecoin Depeg Risk Engine — Evidence-Linked Dashboard</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+    header { background: #0f172a; color: #f8fafc; padding: 20px 28px; }
+    header h1 { margin: 0 0 6px 0; font-size: 22px; }
+    header p { margin: 0; color: #cbd5e1; font-size: 13px; }
+    main { max-width: 1200px; margin: 20px auto; padding: 0 20px 40px; }
+    .disclaimer { background: #fefce8; border-left: 4px solid #ca8a04; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; font-size: 13px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; }
+    .kpi .label { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+    .kpi .value { font-size: 20px; font-weight: 700; margin-top: 6px; }
+    section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px 20px; margin-bottom: 22px; }
+    h2 { margin: 0 0 12px 0; font-size: 17px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f8fafc; color: #334155; font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; color: #ffffff; font-size: 11px; font-weight: 600; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    .evidence-json { max-height: 240px; overflow: auto; background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 6px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Stablecoin Depeg Risk Engine — Evidence-Linked Risk Dashboard</h1>
+    <p>Multi-source peg deviation, liquidity depth, venue dispersion, redemption/contagion stress &amp; alert backtests</p>
+  </header>
+  <main>
+    <div class="disclaimer">
+      <strong>Scope &amp; Limitations:</strong> Offline educational/research prototype running on synthetic deterministic fixtures.
+      Reserve attestations are point-in-time delayed snapshots and do <strong>not</strong> constitute a guarantee of solvency or redemption.
+      No live capital, funded wallets, or production credentials are used.
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="label">Latest Risk Regime</div><div class="value"><span class="badge" style="background:#ea580c">WARNING</span></div></div>
+      <div class="kpi"><div class="label">Composite Score</div><div class="value">68.640509 / 100</div></div>
+      <div class="kpi"><div class="label">Consensus Price</div><div class="value">$0.971826923</div></div>
+      <div class="kpi"><div class="label">|Peg Deviation|</div><div class="value">281.73077 bps</div></div>
+      <div class="kpi"><div class="label">Aggregate Depth</div><div class="value">$38,000,000</div></div>
+      <div class="kpi"><div class="label">Backtest False-Alert Rate</div><div class="value">0.00%</div></div>
+      <div class="kpi"><div class="label">Precision / Recall</div><div class="value">100.0% / 100.0%</div></div>
+    </div>
+
+    <section>
+      <h2>Peg Deviation Timeline (Fresh Consensus Venues)</h2>
+      
+    <svg viewBox="0 0 760 220" width="100%" height="220" role="img" aria-label="Peg deviation chart">
+      <rect x="56" y="20" width="680" height="158" fill="#f8fafc" stroke="#e2e8f0" />
+      <line x1="56" y1="153.6" x2="736" y2="153.6" stroke="#ea580c" stroke-dasharray="4 4" stroke-width="1.2"/>
+      <text x="62" y="149.6" font-size="10" fill="#ea580c">Warning 50 bps</text>
+      <line x1="56" y1="104.8" x2="736" y2="104.8" stroke="#dc2626" stroke-dasharray="4 4" stroke-width="1.2"/>
+      <text x="62" y="100.8" font-size="10" fill="#dc2626">Critical 150 bps</text>
+      <polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="56.0,176.6 192.0,138.7 328.0,174.6 464.0,112.5 600.0,67.0 736.0,40.6" />
+      <circle cx="56.0" cy="176.6" r="4.5" fill="#2563eb"><title>w01_normal: 2.92 bps (NORMAL)</title></circle><circle cx="192.0" cy="138.7" r="4.5" fill="#ea580c"><title>w02_temporary_spike: 80.50 bps (ELEVATED)</title></circle><circle cx="328.0" cy="174.6" r="4.5" fill="#2563eb"><title>w03_recovery: 6.91 bps (NORMAL)</title></circle><circle cx="464.0" cy="112.5" r="4.5" fill="#ea580c"><title>w04_sustained_onset: 134.38 bps (WARNING)</title></circle><circle cx="600.0" cy="67.0" r="4.5" fill="#dc2626"><title>w05_sustained_confirmed: 227.69 bps (WARNING)</title></circle><circle cx="736.0" cy="40.6" r="4.5" fill="#dc2626"><title>w06_sustained_deepening: 281.73 bps (WARNING)</title></circle>
+      <text x="56.0" y="206" text-anchor="middle" font-size="10" fill="#475569">w01_normal</text><text x="192.0" y="206" text-anchor="middle" font-size="10" fill="#475569">w02_temporar</text><text x="328.0" y="206" text-anchor="middle" font-size="10" fill="#475569">w03_recovery</text><text x="464.0" y="206" text-anchor="middle" font-size="10" fill="#475569">w04_sustaine</text><text x="600.0" y="206" text-anchor="middle" font-size="10" fill="#475569">w05_sustaine</text><text x="736.0" y="206" text-anchor="middle" font-size="10" fill="#475569">w06_sustaine</text>
+      <text x="12" y="30" font-size="10" fill="#475569">324 bps</text>
+      <text x="12" y="178" font-size="10" fill="#475569">0 bps</text>
+    </svg>
+    
+    </section>
+
+    <section>
+      <h2>Evidence-Linked Alerts (9)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Alert ID</th><th>Rule</th><th>Severity</th><th>Asset</th>
+            <th>Source Timestamp</th><th>Eval Timestamp</th><th>Observed</th><th>Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><code>alt_b762560d4e509917</code></td>
+              <td>PEG_DEVIATION_WARNING</td>
+              <td><span class="badge" style="background:#ea580c">WARNING</span></td>
+              <td>USDC</td>
+              <td><code>2026-11-27T13:03:52Z</code></td>
+              <td><code>2026-11-27T13:04:00Z</code></td>
+              <td>227.69231 (thr 50.0)</td>
+              <td>
+                <details>
+                  <summary>Inspect evidence</summary>
+                  <pre class="evidence-json">{
+  &quot;abs_peg_deviation_bps&quot;: 227.69231,
+  &quot;attestation_ref&quot;: {
+    &quot;attestation_id&quot;: &quot;att_int_usdc_01&quot;,
+    &quot;backing_ratio&quot;: 1.0025,
+    &quot;liquid_reserve_ratio&quot;: 0.875,
+    &quot;report_timestamp&quot;: &quot;2026-11-20T00:00:00Z&quot;
+  },
+  &quot;composite_risk_score&quot;: 66.977963,
+  &quot;consensus_price_usd&quot;: 0.977230769,
+  &quot;depth_drawdown_pct&quot;: 62.5,
+  &quot;evaluation_timestamp&quot;: &quot;2026-11-27T13:04:00Z&quot;,
+  &quot;fresh_observations&quot;: [
+    {
+      &quot;age_seconds&quot;: 8.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p4&quot;,
+      &quot;price_usd&quot;: 0.977,
+      &quot;quote_depth_usd&quot;: 0.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:52Z&quot;,
+      &quot;venue&quot;: &quot;chainlink_oracle&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 10.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p1&quot;,
+      &quot;price_usd&quot;: 0.98,
+      &quot;quote_depth_usd&quot;: 30000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:50Z&quot;,
+      &quot;venue&quot;: &quot;coinbase_spot&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 12.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p2&quot;,
+      &quot;price_usd&quot;: 0.974,
+      &quot;quote_depth_usd&quot;: 20000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:48Z&quot;,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 14.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p3&quot;,
+      &quot;price_usd&quot;: 0.976,
+      &quot;quote_depth_usd&quot;: 15000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:46Z&quot;,
+      &quot;venue&quot;: &quot;uniswap_v3_usdc_usdt&quot;
+    }
+  ],
+  &quot;fresh_pools&quot;: [
+    {
+      &quot;imbalance_ratio&quot;: 0.86,
+      &quot;observation_id&quot;: &quot;s5_pool1&quot;,
+      &quot;pool_id&quot;: &quot;curve_3pool&quot;,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:48Z&quot;,
+      &quot;usable_depth_2pct_usd&quot;: 45000000.0,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    }
+  ],
+  &quot;max_pool_imbalance_ratio&quot;: 0.86,
+  &quot;missing_venues&quot;: [],
+  &quot;quarantined_venues&quot;: [],
+  &quot;quorum_met&quot;: true,
+  &quot;risk_regime&quot;: &quot;WARNING&quot;,
+  &quot;snapshot_id&quot;: &quot;snap_462b3adf62a11e34&quot;,
+  &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:52Z&quot;,
+  &quot;stale_observations&quot;: [],
+  &quot;stale_venues&quot;: [],
+  &quot;unfinalized_venues&quot;: [],
+  &quot;venue_spread_bps&quot;: 60.0,
+  &quot;window_id&quot;: &quot;w05_sustained_confirmed&quot;
+}</pre>
+                </details>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><code>alt_94cd04698bf287f2</code></td>
+              <td>VENUE_DISPERSION_ELEVATED</td>
+              <td><span class="badge" style="background:#ea580c">WARNING</span></td>
+              <td>USDC</td>
+              <td><code>2026-11-27T13:03:52Z</code></td>
+              <td><code>2026-11-27T13:04:00Z</code></td>
+              <td>60.0 (thr 40.0)</td>
+              <td>
+                <details>
+                  <summary>Inspect evidence</summary>
+                  <pre class="evidence-json">{
+  &quot;abs_peg_deviation_bps&quot;: 227.69231,
+  &quot;attestation_ref&quot;: {
+    &quot;attestation_id&quot;: &quot;att_int_usdc_01&quot;,
+    &quot;backing_ratio&quot;: 1.0025,
+    &quot;liquid_reserve_ratio&quot;: 0.875,
+    &quot;report_timestamp&quot;: &quot;2026-11-20T00:00:00Z&quot;
+  },
+  &quot;composite_risk_score&quot;: 66.977963,
+  &quot;consensus_price_usd&quot;: 0.977230769,
+  &quot;depth_drawdown_pct&quot;: 62.5,
+  &quot;evaluation_timestamp&quot;: &quot;2026-11-27T13:04:00Z&quot;,
+  &quot;fresh_observations&quot;: [
+    {
+      &quot;age_seconds&quot;: 8.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p4&quot;,
+      &quot;price_usd&quot;: 0.977,
+      &quot;quote_depth_usd&quot;: 0.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:52Z&quot;,
+      &quot;venue&quot;: &quot;chainlink_oracle&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 10.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p1&quot;,
+      &quot;price_usd&quot;: 0.98,
+      &quot;quote_depth_usd&quot;: 30000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:50Z&quot;,
+      &quot;venue&quot;: &quot;coinbase_spot&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 12.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p2&quot;,
+      &quot;price_usd&quot;: 0.974,
+      &quot;quote_depth_usd&quot;: 20000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:48Z&quot;,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 14.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p3&quot;,
+      &quot;price_usd&quot;: 0.976,
+      &quot;quote_depth_usd&quot;: 15000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:46Z&quot;,
+      &quot;venue&quot;: &quot;uniswap_v3_usdc_usdt&quot;
+    }
+  ],
+  &quot;fresh_pools&quot;: [
+    {
+      &quot;imbalance_ratio&quot;: 0.86,
+      &quot;observation_id&quot;: &quot;s5_pool1&quot;,
+      &quot;pool_id&quot;: &quot;curve_3pool&quot;,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:48Z&quot;,
+      &quot;usable_depth_2pct_usd&quot;: 45000000.0,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    }
+  ],
+  &quot;max_pool_imbalance_ratio&quot;: 0.86,
+  &quot;missing_venues&quot;: [],
+  &quot;quarantined_venues&quot;: [],
+  &quot;quorum_met&quot;: true,
+  &quot;risk_regime&quot;: &quot;WARNING&quot;,
+  &quot;snapshot_id&quot;: &quot;snap_462b3adf62a11e34&quot;,
+  &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:52Z&quot;,
+  &quot;stale_observations&quot;: [],
+  &quot;stale_venues&quot;: [],
+  &quot;unfinalized_venues&quot;: [],
+  &quot;venue_spread_bps&quot;: 60.0,
+  &quot;window_id&quot;: &quot;w05_sustained_confirmed&quot;
+}</pre>
+                </details>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><code>alt_feda5e02827b525b</code></td>
+              <td>POOL_IMBALANCE_STRESS</td>
+              <td><span class="badge" style="background:#ea580c">WARNING</span></td>
+              <td>USDC</td>
+              <td><code>2026-11-27T13:03:52Z</code></td>
+              <td><code>2026-11-27T13:04:00Z</code></td>
+              <td>0.86 (thr 0.8)</td>
+              <td>
+                <details>
+                  <summary>Inspect evidence</summary>
+                  <pre class="evidence-json">{
+  &quot;abs_peg_deviation_bps&quot;: 227.69231,
+  &quot;attestation_ref&quot;: {
+    &quot;attestation_id&quot;: &quot;att_int_usdc_01&quot;,
+    &quot;backing_ratio&quot;: 1.0025,
+    &quot;liquid_reserve_ratio&quot;: 0.875,
+    &quot;report_timestamp&quot;: &quot;2026-11-20T00:00:00Z&quot;
+  },
+  &quot;composite_risk_score&quot;: 66.977963,
+  &quot;consensus_price_usd&quot;: 0.977230769,
+  &quot;depth_drawdown_pct&quot;: 62.5,
+  &quot;evaluation_timestamp&quot;: &quot;2026-11-27T13:04:00Z&quot;,
+  &quot;fresh_observations&quot;: [
+    {
+      &quot;age_seconds&quot;: 8.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p4&quot;,
+      &quot;price_usd&quot;: 0.977,
+      &quot;quote_depth_usd&quot;: 0.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:52Z&quot;,
+      &quot;venue&quot;: &quot;chainlink_oracle&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 10.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p1&quot;,
+      &quot;price_usd&quot;: 0.98,
+      &quot;quote_depth_usd&quot;: 30000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:50Z&quot;,
+      &quot;venue&quot;: &quot;coinbase_spot&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 12.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p2&quot;,
+      &quot;price_usd&quot;: 0.974,
+      &quot;quote_depth_usd&quot;: 20000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:48Z&quot;,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 14.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p3&quot;,
+      &quot;price_usd&quot;: 0.976,
+      &quot;quote_depth_usd&quot;: 15000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:46Z&quot;,
+      &quot;venue&quot;: &quot;uniswap_v3_usdc_usdt&quot;
+    }
+  ],
+  &quot;fresh_pools&quot;: [
+    {
+      &quot;imbalance_ratio&quot;: 0.86,
+      &quot;observation_id&quot;: &quot;s5_pool1&quot;,
+      &quot;pool_id&quot;: &quot;curve_3pool&quot;,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:48Z&quot;,
+      &quot;usable_depth_2pct_usd&quot;: 45000000.0,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    }
+  ],
+  &quot;max_pool_imbalance_ratio&quot;: 0.86,
+  &quot;missing_venues&quot;: [],
+  &quot;quarantined_venues&quot;: [],
+  &quot;quorum_met&quot;: true,
+  &quot;risk_regime&quot;: &quot;WARNING&quot;,
+  &quot;snapshot_id&quot;: &quot;snap_462b3adf62a11e34&quot;,
+  &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:52Z&quot;,
+  &quot;stale_observations&quot;: [],
+  &quot;stale_venues&quot;: [],
+  &quot;unfinalized_venues&quot;: [],
+  &quot;venue_spread_bps&quot;: 60.0,
+  &quot;window_id&quot;: &quot;w05_sustained_confirmed&quot;
+}</pre>
+                </details>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><code>alt_c86754f2acdda19e</code></td>
+              <td>DEPTH_DRAWDOWN_SEVERE</td>
+              <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+              <td>USDC</td>
+              <td><code>2026-11-27T13:03:52Z</code></td>
+              <td><code>2026-11-27T13:04:00Z</code></td>
+              <td>62.5 (thr 50.0)</td>
+              <td>
+                <details>
+                  <summary>Inspect evidence</summary>
+                  <pre class="evidence-json">{
+  &quot;abs_peg_deviation_bps&quot;: 227.69231,
+  &quot;attestation_ref&quot;: {
+    &quot;attestation_id&quot;: &quot;att_int_usdc_01&quot;,
+    &quot;backing_ratio&quot;: 1.0025,
+    &quot;liquid_reserve_ratio&quot;: 0.875,
+    &quot;report_timestamp&quot;: &quot;2026-11-20T00:00:00Z&quot;
+  },
+  &quot;composite_risk_score&quot;: 66.977963,
+  &quot;consensus_price_usd&quot;: 0.977230769,
+  &quot;depth_drawdown_pct&quot;: 62.5,
+  &quot;evaluation_timestamp&quot;: &quot;2026-11-27T13:04:00Z&quot;,
+  &quot;fresh_observations&quot;: [
+    {
+      &quot;age_seconds&quot;: 8.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p4&quot;,
+      &quot;price_usd&quot;: 0.977,
+      &quot;quote_depth_usd&quot;: 0.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:52Z&quot;,
+      &quot;venue&quot;: &quot;chainlink_oracle&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 10.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p1&quot;,
+      &quot;price_usd&quot;: 0.98,
+      &quot;quote_depth_usd&quot;: 30000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:50Z&quot;,
+      &quot;venue&quot;: &quot;coinbase_spot&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 12.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p2&quot;,
+      &quot;price_usd&quot;: 0.974,
+      &quot;quote_depth_usd&quot;: 20000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:48Z&quot;,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 14.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s5_p3&quot;,
+      &quot;price_usd&quot;: 0.976,
+      &quot;quote_depth_usd&quot;: 15000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:46Z&quot;,
+      &quot;venue&quot;: &quot;uniswap_v3_usdc_usdt&quot;
+    }
+  ],
+  &quot;fresh_pools&quot;: [
+    {
+      &quot;imbalance_ratio&quot;: 0.86,
+      &quot;observation_id&quot;: &quot;s5_pool1&quot;,
+      &quot;pool_id&quot;: &quot;curve_3pool&quot;,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:48Z&quot;,
+      &quot;usable_depth_2pct_usd&quot;: 45000000.0,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    }
+  ],
+  &quot;max_pool_imbalance_ratio&quot;: 0.86,
+  &quot;missing_venues&quot;: [],
+  &quot;quarantined_venues&quot;: [],
+  &quot;quorum_met&quot;: true,
+  &quot;risk_regime&quot;: &quot;WARNING&quot;,
+  &quot;snapshot_id&quot;: &quot;snap_462b3adf62a11e34&quot;,
+  &quot;source_timestamp&quot;: &quot;2026-11-27T13:03:52Z&quot;,
+  &quot;stale_observations&quot;: [],
+  &quot;stale_venues&quot;: [],
+  &quot;unfinalized_venues&quot;: [],
+  &quot;venue_spread_bps&quot;: 60.0,
+  &quot;window_id&quot;: &quot;w05_sustained_confirmed&quot;
+}</pre>
+                </details>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><code>alt_8b2fdc05a7f8f9bf</code></td>
+              <td>PEG_DEVIATION_WARNING</td>
+              <td><span class="badge" style="background:#ea580c">WARNING</span></td>
+              <td>USDC</td>
+              <td><code>2026-11-27T13:04:52Z</code></td>
+              <td><code>2026-11-27T13:05:00Z</code></td>
+              <td>281.73077 (thr 50.0)</td>
+              <td>
+                <details>
+                  <summary>Inspect evidence</summary>
+                  <pre class="evidence-json">{
+  &quot;abs_peg_deviation_bps&quot;: 281.73077,
+  &quot;attestation_ref&quot;: {
+    &quot;attestation_id&quot;: &quot;att_int_usdc_01&quot;,
+    &quot;backing_ratio&quot;: 1.0025,
+    &quot;liquid_reserve_ratio&quot;: 0.875,
+    &quot;report_timestamp&quot;: &quot;2026-11-20T00:00:00Z&quot;
+  },
+  &quot;composite_risk_score&quot;: 68.640509,
+  &quot;consensus_price_usd&quot;: 0.971826923,
+  &quot;depth_drawdown_pct&quot;: 68.333333,
+  &quot;evaluation_timestamp&quot;: &quot;2026-11-27T13:05:00Z&quot;,
+  &quot;fresh_observations&quot;: [
+    {
+      &quot;age_seconds&quot;: 8.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p4&quot;,
+      &quot;price_usd&quot;: 0.972,
+      &quot;quote_depth_usd&quot;: 0.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:52Z&quot;,
+      &quot;venue&quot;: &quot;chainlink_oracle&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 10.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p1&quot;,
+      &quot;price_usd&quot;: 0.975,
+      &quot;quote_depth_usd&quot;: 25000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:50Z&quot;,
+      &quot;venue&quot;: &quot;coinbase_spot&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 12.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p2&quot;,
+      &quot;price_usd&quot;: 0.968,
+      &quot;quote_depth_usd&quot;: 15000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:48Z&quot;,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 14.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p3&quot;,
+      &quot;price_usd&quot;: 0.97,
+      &quot;quote_depth_usd&quot;: 12000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:46Z&quot;,
+      &quot;venue&quot;: &quot;uniswap_v3_usdc_usdt&quot;
+    }
+  ],
+  &quot;fresh_pools&quot;: [
+    {
+      &quot;imbalance_ratio&quot;: 0.89,
+      &quot;observation_id&quot;: &quot;s6_pool1&quot;,
+      &quot;pool_id&quot;: &quot;curve_3pool&quot;,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:48Z&quot;,
+      &quot;usable_depth_2pct_usd&quot;: 38000000.0,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    }
+  ],
+  &quot;max_pool_imbalance_ratio&quot;: 0.89,
+  &quot;missing_venues&quot;: [],
+  &quot;quarantined_venues&quot;: [],
+  &quot;quorum_met&quot;: true,
+  &quot;risk_regime&quot;: &quot;WARNING&quot;,
+  &quot;snapshot_id&quot;: &quot;snap_d3fd49cbc712a608&quot;,
+  &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:52Z&quot;,
+  &quot;stale_observations&quot;: [],
+  &quot;stale_venues&quot;: [],
+  &quot;unfinalized_venues&quot;: [],
+  &quot;venue_spread_bps&quot;: 70.0,
+  &quot;window_id&quot;: &quot;w06_sustained_deepening&quot;
+}</pre>
+                </details>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><code>alt_1379a5e17f12538f</code></td>
+              <td>PEG_DEVIATION_CRITICAL</td>
+              <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+              <td>USDC</td>
+              <td><code>2026-11-27T13:04:52Z</code></td>
+              <td><code>2026-11-27T13:05:00Z</code></td>
+              <td>281.73077 (thr 150.0)</td>
+              <td>
+                <details>
+                  <summary>Inspect evidence</summary>
+                  <pre class="evidence-json">{
+  &quot;abs_peg_deviation_bps&quot;: 281.73077,
+  &quot;attestation_ref&quot;: {
+    &quot;attestation_id&quot;: &quot;att_int_usdc_01&quot;,
+    &quot;backing_ratio&quot;: 1.0025,
+    &quot;liquid_reserve_ratio&quot;: 0.875,
+    &quot;report_timestamp&quot;: &quot;2026-11-20T00:00:00Z&quot;
+  },
+  &quot;composite_risk_score&quot;: 68.640509,
+  &quot;consensus_price_usd&quot;: 0.971826923,
+  &quot;depth_drawdown_pct&quot;: 68.333333,
+  &quot;evaluation_timestamp&quot;: &quot;2026-11-27T13:05:00Z&quot;,
+  &quot;fresh_observations&quot;: [
+    {
+      &quot;age_seconds&quot;: 8.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p4&quot;,
+      &quot;price_usd&quot;: 0.972,
+      &quot;quote_depth_usd&quot;: 0.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:52Z&quot;,
+      &quot;venue&quot;: &quot;chainlink_oracle&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 10.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p1&quot;,
+      &quot;price_usd&quot;: 0.975,
+      &quot;quote_depth_usd&quot;: 25000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:50Z&quot;,
+      &quot;venue&quot;: &quot;coinbase_spot&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 12.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p2&quot;,
+      &quot;price_usd&quot;: 0.968,
+      &quot;quote_depth_usd&quot;: 15000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:48Z&quot;,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 14.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p3&quot;,
+      &quot;price_usd&quot;: 0.97,
+      &quot;quote_depth_usd&quot;: 12000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:46Z&quot;,
+      &quot;venue&quot;: &quot;uniswap_v3_usdc_usdt&quot;
+    }
+  ],
+  &quot;fresh_pools&quot;: [
+    {
+      &quot;imbalance_ratio&quot;: 0.89,
+      &quot;observation_id&quot;: &quot;s6_pool1&quot;,
+      &quot;pool_id&quot;: &quot;curve_3pool&quot;,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:48Z&quot;,
+      &quot;usable_depth_2pct_usd&quot;: 38000000.0,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    }
+  ],
+  &quot;max_pool_imbalance_ratio&quot;: 0.89,
+  &quot;missing_venues&quot;: [],
+  &quot;quarantined_venues&quot;: [],
+  &quot;quorum_met&quot;: true,
+  &quot;risk_regime&quot;: &quot;WARNING&quot;,
+  &quot;snapshot_id&quot;: &quot;snap_d3fd49cbc712a608&quot;,
+  &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:52Z&quot;,
+  &quot;stale_observations&quot;: [],
+  &quot;stale_venues&quot;: [],
+  &quot;unfinalized_venues&quot;: [],
+  &quot;venue_spread_bps&quot;: 70.0,
+  &quot;window_id&quot;: &quot;w06_sustained_deepening&quot;
+}</pre>
+                </details>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><code>alt_98e9ba74822f71b6</code></td>
+              <td>VENUE_DISPERSION_ELEVATED</td>
+              <td><span class="badge" style="background:#ea580c">WARNING</span></td>
+              <td>USDC</td>
+              <td><code>2026-11-27T13:04:52Z</code></td>
+              <td><code>2026-11-27T13:05:00Z</code></td>
+              <td>70.0 (thr 40.0)</td>
+              <td>
+                <details>
+                  <summary>Inspect evidence</summary>
+                  <pre class="evidence-json">{
+  &quot;abs_peg_deviation_bps&quot;: 281.73077,
+  &quot;attestation_ref&quot;: {
+    &quot;attestation_id&quot;: &quot;att_int_usdc_01&quot;,
+    &quot;backing_ratio&quot;: 1.0025,
+    &quot;liquid_reserve_ratio&quot;: 0.875,
+    &quot;report_timestamp&quot;: &quot;2026-11-20T00:00:00Z&quot;
+  },
+  &quot;composite_risk_score&quot;: 68.640509,
+  &quot;consensus_price_usd&quot;: 0.971826923,
+  &quot;depth_drawdown_pct&quot;: 68.333333,
+  &quot;evaluation_timestamp&quot;: &quot;2026-11-27T13:05:00Z&quot;,
+  &quot;fresh_observations&quot;: [
+    {
+      &quot;age_seconds&quot;: 8.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p4&quot;,
+      &quot;price_usd&quot;: 0.972,
+      &quot;quote_depth_usd&quot;: 0.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:52Z&quot;,
+      &quot;venue&quot;: &quot;chainlink_oracle&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 10.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p1&quot;,
+      &quot;price_usd&quot;: 0.975,
+      &quot;quote_depth_usd&quot;: 25000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:50Z&quot;,
+      &quot;venue&quot;: &quot;coinbase_spot&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 12.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p2&quot;,
+      &quot;price_usd&quot;: 0.968,
+      &quot;quote_depth_usd&quot;: 15000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:48Z&quot;,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 14.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p3&quot;,
+      &quot;price_usd&quot;: 0.97,
+      &quot;quote_depth_usd&quot;: 12000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:46Z&quot;,
+      &quot;venue&quot;: &quot;uniswap_v3_usdc_usdt&quot;
+    }
+  ],
+  &quot;fresh_pools&quot;: [
+    {
+      &quot;imbalance_ratio&quot;: 0.89,
+      &quot;observation_id&quot;: &quot;s6_pool1&quot;,
+      &quot;pool_id&quot;: &quot;curve_3pool&quot;,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:48Z&quot;,
+      &quot;usable_depth_2pct_usd&quot;: 38000000.0,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    }
+  ],
+  &quot;max_pool_imbalance_ratio&quot;: 0.89,
+  &quot;missing_venues&quot;: [],
+  &quot;quarantined_venues&quot;: [],
+  &quot;quorum_met&quot;: true,
+  &quot;risk_regime&quot;: &quot;WARNING&quot;,
+  &quot;snapshot_id&quot;: &quot;snap_d3fd49cbc712a608&quot;,
+  &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:52Z&quot;,
+  &quot;stale_observations&quot;: [],
+  &quot;stale_venues&quot;: [],
+  &quot;unfinalized_venues&quot;: [],
+  &quot;venue_spread_bps&quot;: 70.0,
+  &quot;window_id&quot;: &quot;w06_sustained_deepening&quot;
+}</pre>
+                </details>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><code>alt_389589e6d38d9dde</code></td>
+              <td>POOL_IMBALANCE_STRESS</td>
+              <td><span class="badge" style="background:#ea580c">WARNING</span></td>
+              <td>USDC</td>
+              <td><code>2026-11-27T13:04:52Z</code></td>
+              <td><code>2026-11-27T13:05:00Z</code></td>
+              <td>0.89 (thr 0.8)</td>
+              <td>
+                <details>
+                  <summary>Inspect evidence</summary>
+                  <pre class="evidence-json">{
+  &quot;abs_peg_deviation_bps&quot;: 281.73077,
+  &quot;attestation_ref&quot;: {
+    &quot;attestation_id&quot;: &quot;att_int_usdc_01&quot;,
+    &quot;backing_ratio&quot;: 1.0025,
+    &quot;liquid_reserve_ratio&quot;: 0.875,
+    &quot;report_timestamp&quot;: &quot;2026-11-20T00:00:00Z&quot;
+  },
+  &quot;composite_risk_score&quot;: 68.640509,
+  &quot;consensus_price_usd&quot;: 0.971826923,
+  &quot;depth_drawdown_pct&quot;: 68.333333,
+  &quot;evaluation_timestamp&quot;: &quot;2026-11-27T13:05:00Z&quot;,
+  &quot;fresh_observations&quot;: [
+    {
+      &quot;age_seconds&quot;: 8.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p4&quot;,
+      &quot;price_usd&quot;: 0.972,
+      &quot;quote_depth_usd&quot;: 0.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:52Z&quot;,
+      &quot;venue&quot;: &quot;chainlink_oracle&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 10.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p1&quot;,
+      &quot;price_usd&quot;: 0.975,
+      &quot;quote_depth_usd&quot;: 25000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:50Z&quot;,
+      &quot;venue&quot;: &quot;coinbase_spot&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 12.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p2&quot;,
+      &quot;price_usd&quot;: 0.968,
+      &quot;quote_depth_usd&quot;: 15000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:48Z&quot;,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 14.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p3&quot;,
+      &quot;price_usd&quot;: 0.97,
+      &quot;quote_depth_usd&quot;: 12000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:46Z&quot;,
+      &quot;venue&quot;: &quot;uniswap_v3_usdc_usdt&quot;
+    }
+  ],
+  &quot;fresh_pools&quot;: [
+    {
+      &quot;imbalance_ratio&quot;: 0.89,
+      &quot;observation_id&quot;: &quot;s6_pool1&quot;,
+      &quot;pool_id&quot;: &quot;curve_3pool&quot;,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:48Z&quot;,
+      &quot;usable_depth_2pct_usd&quot;: 38000000.0,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    }
+  ],
+  &quot;max_pool_imbalance_ratio&quot;: 0.89,
+  &quot;missing_venues&quot;: [],
+  &quot;quarantined_venues&quot;: [],
+  &quot;quorum_met&quot;: true,
+  &quot;risk_regime&quot;: &quot;WARNING&quot;,
+  &quot;snapshot_id&quot;: &quot;snap_d3fd49cbc712a608&quot;,
+  &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:52Z&quot;,
+  &quot;stale_observations&quot;: [],
+  &quot;stale_venues&quot;: [],
+  &quot;unfinalized_venues&quot;: [],
+  &quot;venue_spread_bps&quot;: 70.0,
+  &quot;window_id&quot;: &quot;w06_sustained_deepening&quot;
+}</pre>
+                </details>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><code>alt_40e4c357230552a5</code></td>
+              <td>DEPTH_DRAWDOWN_SEVERE</td>
+              <td><span class="badge" style="background:#dc2626">CRITICAL</span></td>
+              <td>USDC</td>
+              <td><code>2026-11-27T13:04:52Z</code></td>
+              <td><code>2026-11-27T13:05:00Z</code></td>
+              <td>68.333333 (thr 50.0)</td>
+              <td>
+                <details>
+                  <summary>Inspect evidence</summary>
+                  <pre class="evidence-json">{
+  &quot;abs_peg_deviation_bps&quot;: 281.73077,
+  &quot;attestation_ref&quot;: {
+    &quot;attestation_id&quot;: &quot;att_int_usdc_01&quot;,
+    &quot;backing_ratio&quot;: 1.0025,
+    &quot;liquid_reserve_ratio&quot;: 0.875,
+    &quot;report_timestamp&quot;: &quot;2026-11-20T00:00:00Z&quot;
+  },
+  &quot;composite_risk_score&quot;: 68.640509,
+  &quot;consensus_price_usd&quot;: 0.971826923,
+  &quot;depth_drawdown_pct&quot;: 68.333333,
+  &quot;evaluation_timestamp&quot;: &quot;2026-11-27T13:05:00Z&quot;,
+  &quot;fresh_observations&quot;: [
+    {
+      &quot;age_seconds&quot;: 8.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p4&quot;,
+      &quot;price_usd&quot;: 0.972,
+      &quot;quote_depth_usd&quot;: 0.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:52Z&quot;,
+      &quot;venue&quot;: &quot;chainlink_oracle&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 10.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p1&quot;,
+      &quot;price_usd&quot;: 0.975,
+      &quot;quote_depth_usd&quot;: 25000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:50Z&quot;,
+      &quot;venue&quot;: &quot;coinbase_spot&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 12.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p2&quot;,
+      &quot;price_usd&quot;: 0.968,
+      &quot;quote_depth_usd&quot;: 15000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:48Z&quot;,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    },
+    {
+      &quot;age_seconds&quot;: 14.0,
+      &quot;finality&quot;: &quot;finalized&quot;,
+      &quot;observation_id&quot;: &quot;s6_p3&quot;,
+      &quot;price_usd&quot;: 0.97,
+      &quot;quote_depth_usd&quot;: 12000000.0,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:46Z&quot;,
+      &quot;venue&quot;: &quot;uniswap_v3_usdc_usdt&quot;
+    }
+  ],
+  &quot;fresh_pools&quot;: [
+    {
+      &quot;imbalance_ratio&quot;: 0.89,
+      &quot;observation_id&quot;: &quot;s6_pool1&quot;,
+      &quot;pool_id&quot;: &quot;curve_3pool&quot;,
+      &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:48Z&quot;,
+      &quot;usable_depth_2pct_usd&quot;: 38000000.0,
+      &quot;venue&quot;: &quot;curve_3pool&quot;
+    }
+  ],
+  &quot;max_pool_imbalance_ratio&quot;: 0.89,
+  &quot;missing_venues&quot;: [],
+  &quot;quarantined_venues&quot;: [],
+  &quot;quorum_met&quot;: true,
+  &quot;risk_regime&quot;: &quot;WARNING&quot;,
+  &quot;snapshot_id&quot;: &quot;snap_d3fd49cbc712a608&quot;,
+  &quot;source_timestamp&quot;: &quot;2026-11-27T13:04:52Z&quot;,
+  &quot;stale_observations&quot;: [],
+  &quot;stale_venues&quot;: [],
+  &quot;unfinalized_venues&quot;: [],
+  &quot;venue_spread_bps&quot;: 70.0,
+  &quot;window_id&quot;: &quot;w06_sustained_deepening&quot;
+}</pre>
+                </details>
+              </td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Indicator Snapshots (6)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Window</th><th>Eval TS</th><th>Latest Source TS</th><th>Consensus USD</th>
+            <th>|Dev| bps</th><th>Spread bps</th><th>Depth USD</th><th>Max Imbalance</th>
+            <th>Score</th><th>Regime</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><code>w01_normal</code></td>
+              <td><code>2026-11-27T13:00:00Z</code></td>
+              <td><code>2026-11-27T12:59:52Z</code></td>
+              <td>0.999708333</td>
+              <td>2.91667</td>
+              <td>2.0</td>
+              <td>$110,000,000</td>
+              <td>0.52</td>
+              <td>3.591231</td>
+              <td><span class="badge" style="background:#16a34a">NORMAL</span></td>
+            </tr>
+            
+            <tr>
+              <td><code>w02_temporary_spike</code></td>
+              <td><code>2026-11-27T13:01:00Z</code></td>
+              <td><code>2026-11-27T13:00:52Z</code></td>
+              <td>0.99195</td>
+              <td>80.5</td>
+              <td>10.0</td>
+              <td>$90,000,000</td>
+              <td>0.62</td>
+              <td>25.509372</td>
+              <td><span class="badge" style="background:#ca8a04">ELEVATED</span></td>
+            </tr>
+            
+            <tr>
+              <td><code>w03_recovery</code></td>
+              <td><code>2026-11-27T13:02:00Z</code></td>
+              <td><code>2026-11-27T13:01:52Z</code></td>
+              <td>0.999308772</td>
+              <td>6.91228</td>
+              <td>3.0</td>
+              <td>$108,000,000</td>
+              <td>0.54</td>
+              <td>5.406398</td>
+              <td><span class="badge" style="background:#16a34a">NORMAL</span></td>
+            </tr>
+            
+            <tr>
+              <td><code>w04_sustained_onset</code></td>
+              <td><code>2026-11-27T13:03:00Z</code></td>
+              <td><code>2026-11-27T13:02:52Z</code></td>
+              <td>0.9865625</td>
+              <td>134.375</td>
+              <td>50.0</td>
+              <td>$52,000,000</td>
+              <td>0.82</td>
+              <td>51.118988</td>
+              <td><span class="badge" style="background:#ea580c">WARNING</span></td>
+            </tr>
+            
+            <tr>
+              <td><code>w05_sustained_confirmed</code></td>
+              <td><code>2026-11-27T13:04:00Z</code></td>
+              <td><code>2026-11-27T13:03:52Z</code></td>
+              <td>0.977230769</td>
+              <td>227.69231</td>
+              <td>60.0</td>
+              <td>$45,000,000</td>
+              <td>0.86</td>
+              <td>66.977963</td>
+              <td><span class="badge" style="background:#ea580c">WARNING</span></td>
+            </tr>
+            
+            <tr>
+              <td><code>w06_sustained_deepening</code></td>
+              <td><code>2026-11-27T13:05:00Z</code></td>
+              <td><code>2026-11-27T13:04:52Z</code></td>
+              <td>0.971826923</td>
+              <td>281.73077</td>
+              <td>70.0</td>
+              <td>$38,000,000</td>
+              <td>0.89</td>
+              <td>68.640509</td>
+              <td><span class="badge" style="background:#ea580c">WARNING</span></td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Redemption &amp; Contagion Stress Scenarios (3)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Scenario</th><th>Demand</th><th>Secondary Overflow</th><th>Deterministic Stress</th>
+            <th>MC P95 / P99</th><th>Reserve Exhaustion Day</th><th>Contagion Spillover</th><th>Boundary Flags</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><strong>Moderate Bank-Run Outflow (15% over 5 days)</strong><br/><code>moderate_redemption_15pct</code></td>
+              <td>$6.00B</td>
+              <td>$0.00B</td>
+              <td>19.60 bps ($0.9980)</td>
+              <td>20.5 / 20.7 bps</td>
+              <td>Not exhausted</td>
+              <td>DAI: -8.2 bps ($0.9992), USDT: -2.4 bps ($0.9998)</td>
+              <td><code>None</code></td>
+            </tr>
+            
+            <tr>
+              <td><strong>Severe Redemption Stress (35% over 5 days + 60% Rail Freeze)</strong><br/><code>severe_redemption_35pct_rail_freeze</code></td>
+              <td>$14.00B</td>
+              <td>$6.00B</td>
+              <td>326.52 bps ($0.9673)</td>
+              <td>526.4 / 606.5 bps</td>
+              <td>Not exhausted</td>
+              <td>DAI: -137.1 bps ($0.9863), USDT: -39.2 bps ($0.9961)</td>
+              <td><code>None</code></td>
+            </tr>
+            
+            <tr>
+              <td><strong>Extreme Boundary Run (95% Redemption + Full Rail Freeze)</strong><br/><code>extreme_boundary_95pct_run</code></td>
+              <td>$38.00B</td>
+              <td>$38.00B</td>
+              <td>3133.50 bps ($0.6866)</td>
+              <td>9442.1 / 9900.0 bps</td>
+              <td>3</td>
+              <td>DAI: -1316.1 bps ($0.8684), USDT: -376.0 bps ($0.9624)</td>
+              <td><code>RAIL_COMPLETELY_FROZEN, LIQUID_RESERVES_EXHAUSTED</code></td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Labelled Alert Backtest</h2>
+      
+        <p>
+          Fixture: <code>labelled_backtest_v1</code> |
+          TP=3, FP=0,
+          TN=9, FN=0 |
+          <strong>False-Alert Rate (FPR): 0.00%</strong> |
+          Precision: 100.0% |
+          Recall: 100.0% |
+          Transient Spikes Suppressed: 6
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Window</th><th>Ground Truth Depeg</th><th>Alert Fired</th><th>Outcome</th>
+              <th>|Dev| (bps)</th><th>Rules</th><th>Scenario Note</th>
+            </tr>
+          </thead>
+          <tbody>
+                <tr>
+                  <td><code>bt_01</code></td>
+                  <td>False</td>
+                  <td>False</td>
+                  <td><strong>TN</strong></td>
+                  <td>1.33333</td>
+                  <td><code>-</code></td>
+                  <td>Calm trading at peg</td>
+                </tr>
+                
+                <tr>
+                  <td><code>bt_02</code></td>
+                  <td>False</td>
+                  <td>False</td>
+                  <td><strong>TN</strong></td>
+                  <td>3.44444</td>
+                  <td><code>-</code></td>
+                  <td>Single-venue manipulated spike (should be quarantined)</td>
+                </tr>
+                
+                <tr>
+                  <td><code>bt_03</code></td>
+                  <td>False</td>
+                  <td>False</td>
+                  <td><strong>TN</strong></td>
+                  <td>67.39815</td>
+                  <td><code>-</code></td>
+                  <td>Transient 1-window broad dip (should be suppressed by persistence)</td>
+                </tr>
+                
+                <tr>
+                  <td><code>bt_04</code></td>
+                  <td>False</td>
+                  <td>False</td>
+                  <td><strong>TN</strong></td>
+                  <td>5.91453</td>
+                  <td><code>-</code></td>
+                  <td>Mean reversion back to peg</td>
+                </tr>
+                
+                <tr>
+                  <td><code>bt_05</code></td>
+                  <td>False</td>
+                  <td>False</td>
+                  <td><strong>TN</strong></td>
+                  <td>4.88889</td>
+                  <td><code>-</code></td>
+                  <td>Stale bad feed ignored while fresh venues stay at peg</td>
+                </tr>
+                
+                <tr>
+                  <td><code>bt_06</code></td>
+                  <td>False</td>
+                  <td>False</td>
+                  <td><strong>TN</strong></td>
+                  <td>24.77876</td>
+                  <td><code>-</code></td>
+                  <td>Minor volatility within normal band (~25 bps)</td>
+                </tr>
+                
+                <tr>
+                  <td><code>bt_07</code></td>
+                  <td>False</td>
+                  <td>False</td>
+                  <td><strong>TN</strong></td>
+                  <td>100.05747</td>
+                  <td><code>-</code></td>
+                  <td>Depeg onset tick 1 (not yet persistent; building breach)</td>
+                </tr>
+                
+                <tr>
+                  <td><code>bt_08</code></td>
+                  <td>True</td>
+                  <td>True</td>
+                  <td><strong>TP</strong></td>
+                  <td>204.02778</td>
+                  <td><code>PEG_DEVIATION_WARNING</code></td>
+                  <td>Confirmed sustained depeg (2nd consecutive window &gt;= 50 bps)</td>
+                </tr>
+                
+                <tr>
+                  <td><code>bt_09</code></td>
+                  <td>True</td>
+                  <td>True</td>
+                  <td><strong>TP</strong></td>
+                  <td>307.7193</td>
+                  <td><code>PEG_DEVIATION_WARNING, PEG_DEVIATION_CRITICAL, VENUE_DISPERSION_ELEVATED, POOL_IMBALANCE_STRESS, DEPTH_DRAWDOWN_SEVERE</code></td>
+                  <td>Severe sustained depeg</td>
+                </tr>
+                
+                <tr>
+                  <td><code>bt_10</code></td>
+                  <td>True</td>
+                  <td>True</td>
+                  <td><strong>TP</strong></td>
+                  <td>184.12698</td>
+                  <td><code>PEG_DEVIATION_WARNING, PEG_DEVIATION_CRITICAL, POOL_IMBALANCE_STRESS, DEPTH_DRAWDOWN_SEVERE</code></td>
+                  <td>Continued depeg under liquidity stress</td>
+                </tr>
+                
+                <tr>
+                  <td><code>bt_11</code></td>
+                  <td>False</td>
+                  <td>False</td>
+                  <td><strong>TN</strong></td>
+                  <td>27.40594</td>
+                  <td><code>-</code></td>
+                  <td>Stabilization back within peg tolerance</td>
+                </tr>
+                
+                <tr>
+                  <td><code>bt_12</code></td>
+                  <td>False</td>
+                  <td>False</td>
+                  <td><strong>TN</strong></td>
+                  <td>2.33333</td>
+                  <td><code>-</code></td>
+                  <td>Full peg recovery</td>
+                </tr>
+                </tbody>
+        </table>
+        
+    </section>
+
+    <section>
+      <h2>Runtime &amp; Configuration Provenance</h2>
+      <details>
+        <summary>View runtime &amp; configuration metadata</summary>
+        <pre class="evidence-json">{
+  &quot;alerts_emitted&quot;: 9,
+  &quot;backtest_false_alert_rate&quot;: 0.0,
+  &quot;backtest_precision&quot;: 1.0,
+  &quot;backtest_recall&quot;: 1.0,
+  &quot;baseline_within_tolerance&quot;: true,
+  &quot;config_version&quot;: &quot;2026.11.1&quot;,
+  &quot;diagnostic_counters&quot;: {
+    &quot;alerts_emitted&quot;: 28,
+    &quot;attestations_ingested&quot;: 25,
+    &quot;manipulated_outliers_quarantined&quot;: 1,
+    &quot;missing_venues_detected&quot;: 2,
+    &quot;pools_ingested&quot;: 26,
+    &quot;prices_ingested&quot;: 100,
+    &quot;quorum_failures&quot;: 0,
+    &quot;replays_executed&quot;: 1,
+    &quot;snapshots_computed&quot;: 25,
+    &quot;stale_pools_rejected&quot;: 0,
+    &quot;stale_prices_rejected&quot;: 1,
+    &quot;stress_scenarios_executed&quot;: 3,
+    &quot;transient_spikes_suppressed&quot;: 18,
+    &quot;unfinalized_rejected&quot;: 0
+  },
+  &quot;reference_run_id&quot;: &quot;run_1cd511f86f311109&quot;,
+  &quot;replay_exact_match&quot;: true,
+  &quot;runtime_metadata&quot;: {
+    &quot;api_backend&quot;: &quot;stdlib-http&quot;,
+    &quot;config&quot;: {
+      &quot;config_version&quot;: &quot;2026.11.1&quot;,
+      &quot;environment&quot;: &quot;offline-simulation&quot;,
+      &quot;max_pool_age_seconds&quot;: 120,
+      &quot;max_price_age_seconds&quot;: 60,
+      &quot;min_fresh_venues&quot;: 2,
+      &quot;require_finalized_onchain&quot;: true,
+      &quot;schema_version&quot;: &quot;1.0.0&quot;,
+      &quot;seed&quot;: 20261127,
+      &quot;supported_stablecoins&quot;: [
+        &quot;DAI&quot;,
+        &quot;USDC&quot;,
+        &quot;USDT&quot;
+      ]
+    },
+    &quot;platform&quot;: &quot;macOS-26.5.1-arm64-arm-64bit&quot;,
+    &quot;python_version&quot;: &quot;3.9.6&quot;,
+    &quot;tabular_backend&quot;: &quot;stdlib-csv&quot;
+  },
+  &quot;schema_version&quot;: &quot;1.0.0&quot;,
+  &quot;stress_scenarios_count&quot;: 3,
+  &quot;timeline_run_id&quot;: &quot;run_8bf4211b258c2e7e&quot;,
+  &quot;timeline_windows&quot;: 6,
+  &quot;transient_spikes_suppressed&quot;: 6
+}</pre>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

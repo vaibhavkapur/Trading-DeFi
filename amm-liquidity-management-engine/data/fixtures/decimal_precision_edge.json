@@ -1,0 +1,67 @@
+{
+  "description": "Asymmetric 8-decimal WBTC vs 6-decimal USDC pool with dust and medium swaps testing rounding precision and non-negative integer invariants.",
+  "fixture_sha256": "300ee9254400cf0c560da5cc4b23624611197bceb0ea63d5a06d1fe6536079de",
+  "initial_position": {
+    "amount0": "200000000",
+    "amount1": "120000000000",
+    "tick_lower": 62760,
+    "tick_upper": 65160
+  },
+  "metadata": {
+    "provenance": "Deterministic decimal-asymmetry precision fixture"
+  },
+  "pool": {
+    "background_liquidity": "0",
+    "chain_id": 1,
+    "fee_pips": 3000,
+    "initial_sqrt_price_x96": "1940685714182491852533977682922",
+    "pool_id": "wbtc-usdc-8-6-precision",
+    "require_finalized": true,
+    "tick_spacing": 60,
+    "token0": {
+      "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+      "decimals": 8,
+      "symbol": "WBTC"
+    },
+    "token1": {
+      "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "decimals": 6,
+      "symbol": "USDC"
+    },
+    "venue": "uniswap_v3_sim"
+  },
+  "scenario_id": "decimal-precision-wbtc8-usdc6-v1",
+  "schema_version": "1.0.0",
+  "swaps": [
+    {
+      "amount_in": "1000",
+      "block_number": 18500050,
+      "event_id": "dust-btc-1",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700001000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    },
+    {
+      "amount_in": "5000000000",
+      "block_number": 18500100,
+      "event_id": "med-usdc-2",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700002000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": false
+    },
+    {
+      "amount_in": "10000000",
+      "block_number": 18500150,
+      "event_id": "med-btc-3",
+      "finality": "finalized",
+      "sqrt_price_limit_x96": "0",
+      "timestamp_s": 1700003000,
+      "venue": "uniswap_v3_sim",
+      "zero_for_one": true
+    }
+  ]
+}

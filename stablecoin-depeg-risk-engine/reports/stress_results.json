@@ -1,0 +1,118 @@
+{
+  "results": [
+    {
+      "assumptions_note": "Synthetic stylized redemption/contagion simulation using assumed capacity, haircut, and liquidity shrink parameters; not a solvency guarantee or live execution forecast.",
+      "boundary_flags": [],
+      "contagion_impacts": [
+        {
+          "exposure_weight": 0.42,
+          "projected_depeg_bps": 8.232,
+          "projected_price_usd": 0.999177,
+          "target_stablecoin": "DAI"
+        },
+        {
+          "exposure_weight": 0.12,
+          "projected_depeg_bps": 2.352,
+          "projected_price_usd": 0.999765,
+          "target_stablecoin": "USDT"
+        }
+      ],
+      "deterministic_depeg_bps": 19.6,
+      "deterministic_stressed_price_usd": 0.99804,
+      "effective_primary_capacity_usd": 16000000000.0,
+      "horizon_days": 5,
+      "liquid_reserve_shortfall_usd": 0.0,
+      "mc_max_depeg_bps": 20.909,
+      "mc_mean_depeg_bps": 19.5793,
+      "mc_p95_depeg_bps": 20.484,
+      "mc_p99_depeg_bps": 20.6746,
+      "monte_carlo_trials": 200,
+      "name": "Moderate Bank-Run Outflow (15% over 5 days)",
+      "queue_overflow_to_secondary_usd": 0.0,
+      "reserve_exhaustion_day": null,
+      "result_id": "str_78218aaf4b2e14d5",
+      "scenario_id": "moderate_redemption_15pct",
+      "seed": 20261127,
+      "stablecoin": "USDC",
+      "total_redemption_demand_usd": 6000000000.0
+    },
+    {
+      "assumptions_note": "Synthetic stylized redemption/contagion simulation using assumed capacity, haircut, and liquidity shrink parameters; not a solvency guarantee or live execution forecast.",
+      "boundary_flags": [],
+      "contagion_impacts": [
+        {
+          "exposure_weight": 0.42,
+          "projected_depeg_bps": 137.1368,
+          "projected_price_usd": 0.986286,
+          "target_stablecoin": "DAI"
+        },
+        {
+          "exposure_weight": 0.12,
+          "projected_depeg_bps": 39.1819,
+          "projected_price_usd": 0.996082,
+          "target_stablecoin": "USDT"
+        }
+      ],
+      "deterministic_depeg_bps": 326.5161,
+      "deterministic_stressed_price_usd": 0.967348,
+      "effective_primary_capacity_usd": 8000000000.0,
+      "horizon_days": 5,
+      "liquid_reserve_shortfall_usd": 0.0,
+      "mc_max_depeg_bps": 841.3958,
+      "mc_mean_depeg_bps": 337.7406,
+      "mc_p95_depeg_bps": 526.386,
+      "mc_p99_depeg_bps": 606.5186,
+      "monte_carlo_trials": 200,
+      "name": "Severe Redemption Stress (35% over 5 days + 60% Rail Freeze)",
+      "queue_overflow_to_secondary_usd": 6000000000.0,
+      "reserve_exhaustion_day": null,
+      "result_id": "str_5ef2c43fb0a71f10",
+      "scenario_id": "severe_redemption_35pct_rail_freeze",
+      "seed": 20261127,
+      "stablecoin": "USDC",
+      "total_redemption_demand_usd": 14000000000.0
+    },
+    {
+      "assumptions_note": "Synthetic stylized redemption/contagion simulation using assumed capacity, haircut, and liquidity shrink parameters; not a solvency guarantee or live execution forecast.",
+      "boundary_flags": [
+        "RAIL_COMPLETELY_FROZEN",
+        "LIQUID_RESERVES_EXHAUSTED"
+      ],
+      "contagion_impacts": [
+        {
+          "exposure_weight": 0.42,
+          "projected_depeg_bps": 1316.0685,
+          "projected_price_usd": 0.868393,
+          "target_stablecoin": "DAI"
+        },
+        {
+          "exposure_weight": 0.12,
+          "projected_depeg_bps": 376.0196,
+          "projected_price_usd": 0.962398,
+          "target_stablecoin": "USDT"
+        }
+      ],
+      "deterministic_depeg_bps": 3133.4965,
+      "deterministic_stressed_price_usd": 0.68665,
+      "effective_primary_capacity_usd": 0.0,
+      "horizon_days": 3,
+      "liquid_reserve_shortfall_usd": 6000000000.0,
+      "mc_max_depeg_bps": 9900.0,
+      "mc_mean_depeg_bps": 3776.1399,
+      "mc_p95_depeg_bps": 9442.0816,
+      "mc_p99_depeg_bps": 9900.0,
+      "monte_carlo_trials": 200,
+      "name": "Extreme Boundary Run (95% Redemption + Full Rail Freeze)",
+      "queue_overflow_to_secondary_usd": 38000000000.0,
+      "reserve_exhaustion_day": 3,
+      "result_id": "str_62d575edbbc184d5",
+      "scenario_id": "extreme_boundary_95pct_run",
+      "seed": 20261127,
+      "stablecoin": "USDC",
+      "total_redemption_demand_usd": 38000000000.0
+    }
+  ],
+  "run_id": "run_8bf4211b258c2e7e",
+  "schema_version": "1.0.0",
+  "seed": 20261127
+}

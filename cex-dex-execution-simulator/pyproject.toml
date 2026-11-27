@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=58.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cex-dex-execution-simulator"
+version = "0.1.0"
+description = "Offline discrete-event CEX-DEX cross-venue execution, settlement delay, and inventory risk simulator."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Trading-DeFi Research"}
+]
+# Core simulation engine uses Python stdlib only for offline reproducibility.
+dependencies = []
+
+[project.optional-dependencies]
+simpy = ["simpy>=4.1.1,<5.0"]
+polars = ["polars>=1.9.0,<2.0"]
+dev = ["pytest>=8.3.0,<9.0"]
+all = [
+    "simpy>=4.1.1,<5.0",
+    "polars>=1.9.0,<2.0",
+    "pytest>=8.3.0,<9.0",
+]
+
+[project.scripts]
+cex-dex-sim = "cex_dex_sim.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
